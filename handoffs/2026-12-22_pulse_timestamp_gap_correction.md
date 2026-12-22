@@ -48,7 +48,7 @@ None improves the win rate enough to compensate for reduced pace and negative ex
 
 ## Decision
 
-Do not promote a PULSE stop setting from this sweep. It is useful as a correct costed stress result, not as a profitable candidate. The separate compact 1m Supertrend Pine candidate remains the closer fit to the requested 1m / confirmed 10m–20m HA setup, but its NQ samples are short and source-sensitive. Neither candidate has reached the requested long-run accuracy, payoff, drawdown, or risk-ratio targets. No TradingView compilation or broker fill certification is claimed.
+Do not promote a PULSE stop setting from this sweep. It is useful as a correct costed stress result, not as a profitable candidate. The compact [1m Supertrend Pine candidate](../pine/icarus_free_1m_supertrend_candidate.pine) is the closer fit to the requested 1m / confirmed 10m–20m HA setup, but its NQ samples are short and source-sensitive. Neither candidate has reached the requested long-run accuracy, payoff, drawdown, or risk-ratio targets. No TradingView compilation or broker fill certification is claimed.
 
 ## Reproduction and provenance
 

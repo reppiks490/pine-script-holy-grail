@@ -1,29 +1,36 @@
 # Pine Script Holy Grail — Research Workshop
 
-This repository is the shared handoff point for improving the ICARUS Pine strategy and building an evidence-backed 1-minute NQ scalp system.
+This repository is the shared handoff for a standard-OHLC NQ scalp strategy with confirmed higher-timeframe Supertrend context. Pine is the deployment target; Python and archived bars are the research harness.
 
 ## Trading objective
 
-Use standard OHLC candles for entries and execution, with confirmed 10-minute and 20-minute Heikin Ashi Supertrends shown as context. The longer-term design goal is to use higher-timeframe Supertrend direction to guide 1-minute entries, while testing how overnight movement into the 8:30 ET premarket and regular session affects that direction.
+- Execute on standard OHLC, with the main design goal of 1-minute entries guided by confirmed 10-minute and 20-minute Heikin Ashi Supertrends and higher-timeframe direction.
+- Include overnight movement into the 08:30 ET premarket as context, while testing overnight context separately from overnight execution.
+- Reach 160–200 completed trades/year, at least 13 NQ points on the target leg, high long-run accuracy, low drawdown, and a strong payoff distribution.
+- The practical PF range previously stated was 2.1–3.7; the latest 9:1 profit-to-loss request is recorded as a more demanding PF≈9 stretch goal.
+- Treat every target as unmet until it survives realistic costs and a locked, untouched forward holdout.
 
-The target is 95% long-run trade accuracy with enough trades and out-of-sample evidence to judge whether that estimate is credible. Practical screening targets are 160–200 completed trades per year (about 3–4 per week), at least 13 NQ points on the target leg, PF 2.1–3.7, and low drawdown. A 97% outcome is a stretch only if both trade count and independent evidence support it.
+## Current evidence (2026-12-22)
 
-No target counts as met until it survives chronological holdout and a separate stress period with realistic costs and conservative intrabar fills.
+The closest measured volume/accuracy profile is the 10-minute PULSE standard-OHLC candidate: TP1 13, SL 100, one NQ-equivalent contract, five-vote gate, cycle/session-bias modifiers off, TIDE off, and a 240-minute entry gap. With $2.50 per-side commission, two ticks of adverse slippage, and 5-minute bar magnifier inputs:
+
+| Period | Trades | Win rate | PF | Net | Max DD |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Train | 198 | 90.91% | 1.501 | +$15,240 | $3,520 |
+| Chronological holdout | 171 | 91.23% | 2.067 | +$20,535 | $3,645 |
+
+Trade pace was 192/year in train and 177/year in holdout. This clears the relaxed win-rate and volume marks on that tape, but misses 95% accuracy and PF 2.1 slightly. The holdout was reused during broad screening and is now a development holdout, not a clean final test. Average loss was about five to seven average wins.
+
+Important stress results: the same profile on the raw 5-minute MNQ tape at $2/point lost $217 overall (PF 0.972; 410 trades). On a separate recent Yahoo NQ tape it produced 27 trades, 92.59% wins and PF 1.983, but its first half lost $410 (PF 0.872) and its later 14 trades all won. That short feed is not independent long-run proof.
+
+The separate 1-minute Supertrend rider screen used standard OHLC entries with confirmed 10m/20m/60m context. It did not meet the accuracy/PF goals on a 16-session sample. Finer 30s/1s checks preserved trade outcomes on their small overlaps; they do not establish tick-perfect fills.
 
 ## Research layout
 
-- `handoffs/`: dated agent and review handoffs.
-- `docs/GOAL_SPEC.md`: test contract.
-- `docs/DATA_SOURCES.md`: provenance and coverage.
-- `pine/`: reviewed Pine deliverable.
-- `research/`: reproducible experiments and summaries. Raw user data stays outside this public repository.
+- `pine/`: runnable Pine candidates and experimental ports.
+- `research/`: runners, parameter specs, and derived aggregate results. Raw user bars are not included.
+- `handoffs/`: dated audits, ablations, provenance, and next steps.
+- `docs/GOAL_SPEC.md`: evaluation contract.
+- `docs/DATA_SOURCES.md`: data ranges, sources, and limitations.
 
-## Current evidence
-
-The Python port now matches all 215 literal Pine input defaults it models. Evolved SMC/family discounts are directional and LTF reads preserve Pine's one-bar helper offset. The 5-minute tape still cannot reproduce the Pine 2-minute LTF context.
-
-On the corrected 10-minute standard-OHLC baseline, 13-point TP / 100-point stop / one contract produces 183 train trades (91.8%, PF 1.747, $4,770 DD) and 173 holdout trades (89.6%, PF 1.686, $3,900 DD). Frequency is near target, but PF and 95% accuracy are not met. A naive all-session version had negative train expectancy and high drawdown, so overnight-informed RTH filters need direct testing.
-
-Your GitHub chart archive includes standard NQ 1-minute data from 2026-08-30 through 2026-09-22, plus overlapping duplicates and Heikin Ashi exports. It supports a recent 1-minute check, not long-run proof. Other assets have 1-minute slices too. Higher-timeframe exports cover longer periods and will be used for cross-asset robustness checks.
-
-Start with [the goal contract](docs/GOAL_SPEC.md), [data audit](docs/DATA_SOURCES.md), and [the initial research handoff](handoffs/2026-12-22_initial_review.md).
+Start with the [deep research handoff](handoffs/2026-12-22_deep_research_update.md), the [goal contract](docs/GOAL_SPEC.md), and the [data audit](docs/DATA_SOURCES.md).

@@ -106,8 +106,8 @@ class PinePythonOrderModelTests(unittest.TestCase):
             bar(t0930, 100, 101, 99, 100),
             # Gap from the 100 close to a 120 open. Pine's pre-attached
             # relative stop is ~10.5 points from fill and is touched at 108.
-            # The simulator recalculates from the actual fill and ST line 90,
-            # leaving the first-bar stop at 90, so it does not stop here.
+            # The simulator checks Pine's attached relative stop first,
+            # then rebases the bracket from the observed fill on later bars.
             bar(t0931, 120, 122, 108, 121),
             bar(t0932, 121, 122, 120, 121),
         ]

@@ -1,0 +1,79 @@
+[
+  {
+    "tf_minutes": 10,
+    "label": "PULSE_10m_conf5_nobias_cycleoff_TP13_SL100_gap240",
+    "settings": {
+      "tp1_pts": 13,
+      "tp2_pts": 39,
+      "sl_pts": 100,
+      "tp1_split_pct": 50,
+      "qty_contracts": 1,
+      "tpsl_mode": "Fixed Points",
+      "evo_mode": "Evolved",
+      "use_real_ohlc": true,
+      "use_tide": false,
+      "use_adaptive_threshold": false,
+      "conf_min_votes": 5,
+      "use_cycle": false,
+      "use_session_bias": false,
+      "overnight_context_end": "0830",
+      "arm_max_chase_atr": 0.75,
+      "use_session": true,
+      "use_entry_window": true,
+      "use_eod_flat": true
+    },
+    "tune": {
+      "trades": 0,
+      "closed_pieces": 0,
+      "closed_piece_win_rate": 0.0,
+      "trades_per_year": 0.0,
+      "trades_per_week": 0.0,
+      "median_trades_per_week": 0,
+      "weeks_below_3": 1,
+      "weeks_observed": 1,
+      "win_rate": 0.0,
+      "win_rate_wilson95": [
+        0.0,
+        0.0
+      ],
+      "net": 0,
+      "expectancy": 0.0,
+      "profit_factor": null,
+      "average_win": 0.0,
+      "average_loss": 0.0,
+      "max_drawdown": 0.0,
+      "sharpe_daily": 0.0,
+      "sortino_daily": 0.0,
+      "calmar_daily": 0.0,
+      "mean_hold_minutes": 0.0,
+      "positive_week_rate": 0.0
+    },
+    "signals": 27,
+    "holdout": {
+      "trades": 27,
+      "closed_pieces": 27,
+      "closed_piece_win_rate": 92.5925925925926,
+      "trades_per_year": 139.15649191572757,
+      "trades_per_week": 2.6669279764821168,
+      "median_trades_per_week": 3,
+      "weeks_below_3": 4,
+      "weeks_observed": 11,
+      "win_rate": 92.5925925925926,
+      "win_rate_wilson95": [
+        76.63,
+        97.94
+      ],
+      "net": 3160.0,
+      "expectancy": 117.03703703703704,
+      "profit_factor": 1.9828926905132194,
+      "average_win": 255.0,
+      "average_loss": -1607.5,
+      "max_drawdown": 3215.0,
+      "sharpe_daily": 2.5937796901289834,
+      "sortino_daily": 2.9951048962569966,
+      "calmar_daily": 5.065774027460391,
+      "mean_hold_minutes": 7.037037037037037,
+      "positive_week_rate": 90.9090909090909
+    }
+  }
+]

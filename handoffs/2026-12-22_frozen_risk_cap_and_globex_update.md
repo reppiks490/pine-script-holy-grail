@@ -22,6 +22,8 @@ The December base row was asserted against the separately saved six-trade Yahoo 
 
 The 20-point cap cuts recent-sample close drawdown substantially but does not improve win rate, and it drops September accuracy from 93.75% to 56.25%. This is not a stable improvement. The 80-point setting that looked strongest in September is the same setting whose single December loss cost $1,615 after fees and slippage.
 
+The confidence bounds are wide: September's 15/16 baseline wins have a Wilson 95% interval of 71.7–98.9%; December's 5/6 wins have 43.6–97.0%; the filtered 3/3 December trades have 43.9–100%. Those samples do not support a 92% long-run accuracy claim.
+
 ## 13-point target check
 
 At the 80-point cap, the September 20m-HA-only row is 15/16 (93.75%), PF 10.929, +$3,475, and $350 max trade-close drawdown. On the recent Yahoo tape, the same row is 5/6 (83.33%), PF 0.789, -$340, and $1,615 drawdown. Tightening the cap to 20 points changes the recent Yahoo row to 5/6, PF 3.072, +$860, and $415 drawdown, while September is only 11/16 (68.75%), PF 1.352. The apparent stop improvement does not transfer across these two short samples.

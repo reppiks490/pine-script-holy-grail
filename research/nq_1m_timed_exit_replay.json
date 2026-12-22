@@ -1,0 +1,2283 @@
+{
+  "locked_profile": {
+    "1m_supertrend_atr_length": 14,
+    "1m_supertrend_factor": 3.5,
+    "commission_usd_per_side": 2.5,
+    "confirmed_20m_ha_gate": true,
+    "entry_cooldown_minutes": 360,
+    "initial_risk_cap_points": 80.0,
+    "point_value_usd_per_point": 20.0,
+    "slippage_ticks_per_market_side": 2,
+    "target_points": 20.0
+  },
+  "results": [
+    {
+      "full": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 348.4375,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 5575.0,
+        "profit_factor": 16.928571428571427,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "stop": 1,
+        "target": 15
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 61.0,
+      "max_hold_minutes": null,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 327.27272727272725,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 3600.0,
+        "profit_factor": 11.285714285714286,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "stop": 1,
+        "target": 10
+      },
+      "variant": "bracket_only"
+    },
+    {
+      "full": {
+        "average_loss_usd": -155.0,
+        "average_win_usd": 367.72727272727275,
+        "expectancy_usd_per_trade": 204.375,
+        "max_trade_close_drawdown_usd": 415.0,
+        "net_usd": 3270.0,
+        "profit_factor": 5.219354838709678,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 68.75,
+        "win_rate_wilson95_lower": 44.40435583474066,
+        "wins": 11
+      },
+      "full_exit_reasons": {
+        "target": 9,
+        "time_exit": 7
+      },
+      "later": {
+        "average_loss_usd": -315.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 253.0,
+        "max_trade_close_drawdown_usd": 315.0,
+        "net_usd": 1265.0,
+        "profit_factor": 5.015873015873016,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 80.0,
+        "win_rate_wilson95_lower": 37.55346297625253,
+        "wins": 4
+      },
+      "later_exit_reasons": {
+        "target": 4,
+        "time_exit": 1
+      },
+      "max_actual_hold_minutes": 5.0,
+      "max_hold_minutes": 5,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -115.0,
+        "average_win_usd": 352.14285714285717,
+        "expectancy_usd_per_trade": 182.27272727272728,
+        "max_trade_close_drawdown_usd": 415.0,
+        "net_usd": 2005.0,
+        "profit_factor": 5.358695652173913,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 63.63636363636363,
+        "win_rate_wilson95_lower": 35.38011745078489,
+        "wins": 7
+      },
+      "train_exit_reasons": {
+        "target": 5,
+        "time_exit": 6
+      },
+      "variant": "max_hold_5m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -426.6666666666667,
+        "average_win_usd": 365.0,
+        "expectancy_usd_per_trade": 216.5625,
+        "max_trade_close_drawdown_usd": 660.0,
+        "net_usd": 3465.0,
+        "profit_factor": 3.70703125,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 81.25,
+        "win_rate_wilson95_lower": 56.99111903802586,
+        "wins": 13
+      },
+      "full_exit_reasons": {
+        "target": 12,
+        "time_exit": 4
+      },
+      "later": {
+        "average_loss_usd": -660.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 184.0,
+        "max_trade_close_drawdown_usd": 660.0,
+        "net_usd": 920.0,
+        "profit_factor": 2.393939393939394,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 80.0,
+        "win_rate_wilson95_lower": 37.55346297625253,
+        "wins": 4
+      },
+      "later_exit_reasons": {
+        "target": 4,
+        "time_exit": 1
+      },
+      "max_actual_hold_minutes": 10.0,
+      "max_hold_minutes": 10,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -310.0,
+        "average_win_usd": 351.6666666666667,
+        "expectancy_usd_per_trade": 231.36363636363637,
+        "max_trade_close_drawdown_usd": 410.0,
+        "net_usd": 2545.0,
+        "profit_factor": 5.104838709677419,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 81.81818181818181,
+        "win_rate_wilson95_lower": 52.30194380391559,
+        "wins": 9
+      },
+      "train_exit_reasons": {
+        "target": 8,
+        "time_exit": 3
+      },
+      "variant": "max_hold_10m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -410.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 344.6875,
+        "max_trade_close_drawdown_usd": 410.0,
+        "net_usd": 5515.0,
+        "profit_factor": 14.451219512195122,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "target": 15,
+        "time_exit": 1
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 15.0,
+      "max_hold_minutes": 15,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -410.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 321.8181818181818,
+        "max_trade_close_drawdown_usd": 410.0,
+        "net_usd": 3540.0,
+        "profit_factor": 9.634146341463415,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "target": 10,
+        "time_exit": 1
+      },
+      "variant": "max_hold_15m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -345.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 348.75,
+        "max_trade_close_drawdown_usd": 345.0,
+        "net_usd": 5580.0,
+        "profit_factor": 17.17391304347826,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "target": 15,
+        "time_exit": 1
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 20.0,
+      "max_hold_minutes": 20,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -345.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 327.72727272727275,
+        "max_trade_close_drawdown_usd": 345.0,
+        "net_usd": 3605.0,
+        "profit_factor": 11.44927536231884,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "target": 10,
+        "time_exit": 1
+      },
+      "variant": "max_hold_20m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -240.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 355.3125,
+        "max_trade_close_drawdown_usd": 240.0,
+        "net_usd": 5685.0,
+        "profit_factor": 24.6875,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "target": 15,
+        "time_exit": 1
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 30.0,
+      "max_hold_minutes": 30,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -240.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 337.27272727272725,
+        "max_trade_close_drawdown_usd": 240.0,
+        "net_usd": 3710.0,
+        "profit_factor": 16.458333333333332,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "target": 10,
+        "time_exit": 1
+      },
+      "variant": "max_hold_30m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -60.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 366.5625,
+        "max_trade_close_drawdown_usd": 60.0,
+        "net_usd": 5865.0,
+        "profit_factor": 98.75,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "target": 15,
+        "time_exit": 1
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 45.0,
+      "max_hold_minutes": 45,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -60.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 353.6363636363636,
+        "max_trade_close_drawdown_usd": 60.0,
+        "net_usd": 3890.0,
+        "profit_factor": 65.83333333333333,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "target": 10,
+        "time_exit": 1
+      },
+      "variant": "max_hold_45m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -115.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 363.125,
+        "max_trade_close_drawdown_usd": 115.0,
+        "net_usd": 5810.0,
+        "profit_factor": 51.52173913043478,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "target": 15,
+        "time_exit": 1
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 60.0,
+      "max_hold_minutes": 60,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -115.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 348.6363636363636,
+        "max_trade_close_drawdown_usd": 115.0,
+        "net_usd": 3835.0,
+        "profit_factor": 34.34782608695652,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "target": 10,
+        "time_exit": 1
+      },
+      "variant": "max_hold_60m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 348.4375,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 5575.0,
+        "profit_factor": 16.928571428571427,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "stop": 1,
+        "target": 15
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 61.0,
+      "max_hold_minutes": 90,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 327.27272727272725,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 3600.0,
+        "profit_factor": 11.285714285714286,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "stop": 1,
+        "target": 10
+      },
+      "variant": "max_hold_90m"
+    },
+    {
+      "full": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 348.4375,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 5575.0,
+        "profit_factor": 16.928571428571427,
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 93.75,
+        "win_rate_wilson95_lower": 71.67126242970107,
+        "wins": 15
+      },
+      "full_exit_reasons": {
+        "stop": 1,
+        "target": 15
+      },
+      "later": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 100.0,
+        "win_rate_wilson95_lower": 56.55175352168252,
+        "wins": 5
+      },
+      "later_exit_reasons": {
+        "target": 5
+      },
+      "max_actual_hold_minutes": 61.0,
+      "max_hold_minutes": 120,
+      "median_actual_hold_minutes": 4.0,
+      "train": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "expectancy_usd_per_trade": 327.27272727272725,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 3600.0,
+        "profit_factor": 11.285714285714286,
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "win_rate_pct": 90.9090909090909,
+        "win_rate_wilson95_lower": 62.26415635484044,
+        "wins": 10
+      },
+      "train_exit_reasons": {
+        "stop": 1,
+        "target": 10
+      },
+      "variant": "max_hold_120m"
+    }
+  ],
+  "source": {
+    "native_20m_ha": {
+      "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+      "duplicate_timestamps": 0,
+      "first_utc": "2025-07-31T22:00:00+00:00",
+      "last_utc": "2026-09-22T02:00:00+00:00",
+      "max_gap_seconds": 205200,
+      "median_gap_seconds": 1200,
+      "non_monotone_timestamps": 0,
+      "off_nq_tick_ohlc_values": 44868,
+      "ohlc_violations": 0,
+      "path": "/workspace/user_nq_chart_exports/NQ1!_9.csv",
+      "rows": 20196,
+      "sha256": "791b48fbe0c50397537d39c25a91fd509093fb722ba4835cc3abc739c8f6817c"
+    },
+    "native_60m_standard": {
+      "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+      "duplicate_timestamps": 0,
+      "first_utc": "2023-01-02T23:00:00+00:00",
+      "last_utc": "2026-09-22T01:00:00+00:00",
+      "max_gap_seconds": 266400,
+      "median_gap_seconds": 3600,
+      "non_monotone_timestamps": 0,
+      "off_nq_tick_ohlc_values": 0,
+      "ohlc_violations": 0,
+      "path": "/workspace/user_nq_chart_exports/NQ1!_60.csv",
+      "rows": 21967,
+      "sha256": "0d78edafee6ed71b5ecb8b6b72179531deb4447755f15cb3d77ad9631c9326e5"
+    },
+    "nq_1m": {
+      "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+      "duplicate_timestamps": 0,
+      "first_utc": "2026-08-30T22:00:00+00:00",
+      "last_utc": "2026-09-22T01:47:00+00:00",
+      "max_gap_seconds": 176460,
+      "median_gap_seconds": 60,
+      "non_monotone_timestamps": 0,
+      "off_nq_tick_ohlc_values": 0,
+      "ohlc_violations": 0,
+      "path": "/workspace/user_nq_chart_exports/NQ1!_1_3.csv",
+      "rows": 22068,
+      "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d"
+    }
+  },
+  "source_interpretation": "F4DE's public site says time-based stops are superior to price-based stops but gives no duration or exact rule. This is a simple time-limit proxy only, not a faithful method port.",
+  "split": {
+    "last": "2026-09-21",
+    "later_first": "2026-09-15",
+    "method": "chronological 70/30 split over observed ET RTH dates",
+    "rth_sessions": 16,
+    "train_first": "2026-08-31"
+  },
+  "status": "development_ablation_only_not_a_fde_strategy_replication",
+  "time_exit_definition": "At the first available 1m open whose timestamp is at least the configured hold duration after entry, close at market with 2 ticks adverse slippage. On that boundary open, a stop gap fills from the worse open and a target gap fills only at its limit; subsequent intrabar extremes are ignored. A timed exit suppresses a same-open reversal.",
+  "trades": {
+    "bracket_only": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29624.25,
+        "exit_reason": "stop",
+        "exit_ts_utc": 1788791880,
+        "hold_minutes": 61.0,
+        "net_usd": -350.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_10m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29420.0,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788183960,
+        "hold_minutes": 10.0,
+        "net_usd": -210.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29627.25,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788788820,
+        "hold_minutes": 10.0,
+        "net_usd": -410.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29204.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1789056300,
+        "hold_minutes": 10.0,
+        "net_usd": 5.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29657.25,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1789654200,
+        "hold_minutes": 10.0,
+        "net_usd": -660.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_120m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29624.25,
+        "exit_reason": "stop",
+        "exit_ts_utc": 1788791880,
+        "hold_minutes": 61.0,
+        "net_usd": -350.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_15m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29627.25,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788789120,
+        "hold_minutes": 15.0,
+        "net_usd": -410.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_20m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29624.0,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788789420,
+        "hold_minutes": 20.0,
+        "net_usd": -345.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_30m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29618.75,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788790020,
+        "hold_minutes": 30.0,
+        "net_usd": -240.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_45m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29609.75,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788790920,
+        "hold_minutes": 45.0,
+        "net_usd": -60.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_5m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29399.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788183660,
+        "hold_minutes": 5.0,
+        "net_usd": 200.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29183.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788275520,
+        "hold_minutes": 5.0,
+        "net_usd": 290.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29065.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788356160,
+        "hold_minutes": 5.0,
+        "net_usd": -30.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29618.25,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788531480,
+        "hold_minutes": 5.0,
+        "net_usd": -260.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29614.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788788520,
+        "hold_minutes": 5.0,
+        "net_usd": -155.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29205.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1789056000,
+        "hold_minutes": 5.0,
+        "net_usd": -15.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29674.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1789653900,
+        "hold_minutes": 5.0,
+        "net_usd": -315.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_60m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29612.5,
+        "exit_reason": "time_exit",
+        "exit_ts_utc": 1788791820,
+        "hold_minutes": 60.0,
+        "net_usd": -115.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ],
+    "max_hold_90m": [
+      {
+        "direction": "short",
+        "entry_price": 29409.75,
+        "entry_ts_utc": 1788183360,
+        "exit_price": 29389.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788184020,
+        "hold_minutes": 11.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29198.25,
+        "entry_ts_utc": 1788275220,
+        "exit_price": 29178.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788275700,
+        "hold_minutes": 8.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29064.25,
+        "entry_ts_utc": 1788355860,
+        "exit_price": 29044.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788356220,
+        "hold_minutes": 6.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29344.25,
+        "entry_ts_utc": 1788445200,
+        "exit_price": 29364.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788445380,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29605.5,
+        "entry_ts_utc": 1788531180,
+        "exit_price": 29585.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788531600,
+        "hold_minutes": 7.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29607.0,
+        "entry_ts_utc": 1788788220,
+        "exit_price": 29624.25,
+        "exit_reason": "stop",
+        "exit_ts_utc": 1788791880,
+        "hold_minutes": 61.0,
+        "net_usd": -350.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29634.75,
+        "entry_ts_utc": 1788874320,
+        "exit_price": 29614.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788874320,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29505.0,
+        "entry_ts_utc": 1788963540,
+        "exit_price": 29485.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1788963660,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29205.0,
+        "entry_ts_utc": 1789055700,
+        "exit_price": 29185.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789056420,
+        "hold_minutes": 12.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29434.5,
+        "entry_ts_utc": 1789134300,
+        "exit_price": 29454.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789134360,
+        "hold_minutes": 1.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29031.25,
+        "entry_ts_utc": 1789398360,
+        "exit_price": 29051.25,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789398360,
+        "hold_minutes": 0.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29363.0,
+        "entry_ts_utc": 1789481460,
+        "exit_price": 29343.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789481580,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29448.5,
+        "entry_ts_utc": 1789581240,
+        "exit_price": 29468.5,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789581480,
+        "hold_minutes": 4.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 29690.0,
+        "entry_ts_utc": 1789653600,
+        "exit_price": 29710.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789654440,
+        "hold_minutes": 14.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "short",
+        "entry_price": 29773.0,
+        "entry_ts_utc": 1789739940,
+        "exit_price": 29753.0,
+        "exit_reason": "target",
+        "exit_ts_utc": 1789740060,
+        "hold_minutes": 2.0,
+        "net_usd": 395.0
+      },
+      {
+        "direction": "long",
+        "entry_price": 30556.75,
+        "entry_ts_utc": 1790002860,
+        "exit_price": 30576.75,
+        "exit_reason": "target",
+        "exit_ts_utc": 1790003040,
+        "hold_minutes": 3.0,
+        "net_usd": 395.0
+      }
+    ]
+  }
+}

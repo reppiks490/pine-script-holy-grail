@@ -355,7 +355,7 @@ def open_trade(signal: Signal, bar: Bar, target_pts: float, max_risk_pts: float,
 def close_trade(pos: dict[str, Any], ts: int, fill: float, reason: str,
                 *, slippage_ticks: int, point_value: float) -> Trade:
     slip = slippage_ticks * 0.25
-    if reason in ("stop", "supertrend_flip", "session_close"):
+    if reason in ("stop", "supertrend_flip", "session_close", "time_exit"):
         fill -= pos["direction"] * slip
     gross = (fill - pos["entry"]) * pos["direction"] * point_value
     return Trade(pos["direction"], pos["entry_ts"], pos["entry"], ts,
@@ -379,6 +379,27 @@ def touch_exit(pos: dict[str, Any], bar: Bar, *, slippage_ticks: int,
     return None
 
 
+def time_exit_at_open(pos: dict[str, Any], bar: Bar, *, slippage_ticks: int,
+                      point_value: float) -> Trade:
+    """Close at the first available open after a holding-time limit.
+
+    At the boundary open, preserve a stop gap at the worse open and a target
+    gap at the requested limit. Later intrabar extremes are deliberately not
+    considered after the time exit has fired.
+    """
+    long = pos["direction"] > 0
+    if (long and bar.o <= pos["stop"]) or (not long and bar.o >= pos["stop"]):
+        return close_trade(pos, bar.ts, bar.o, "stop",
+                           slippage_ticks=slippage_ticks,
+                           point_value=point_value)
+    if (long and bar.o >= pos["target"]) or (not long and bar.o <= pos["target"]):
+        return close_trade(pos, bar.ts, pos["target"], "target",
+                           slippage_ticks=0, point_value=point_value)
+    return close_trade(pos, bar.ts, bar.o, "time_exit",
+                       slippage_ticks=slippage_ticks,
+                       point_value=point_value)
+
+
 def simulate(raw_bars: list[Bar], signals: dict[int, Signal],
              st_context: dict[int, tuple[int | None, float | None]],
              target_pts: float, max_risk_pts: float, gates: tuple[int, ...],
@@ -387,7 +408,10 @@ def simulate(raw_bars: list[Bar], signals: dict[int, Signal],
              cooldown_minutes: int = 0,
              one_entry_per_session: bool = False,
              active_session_days: set[date] | None = None,
-             execution_subbars: dict[int, list[Bar]] | None = None) -> list[Trade]:
+             execution_subbars: dict[int, list[Bar]] | None = None,
+             max_hold_minutes: int | None = None) -> list[Trade]:
+    if max_hold_minutes is not None and max_hold_minutes <= 0:
+        raise ValueError("max_hold_minutes must be positive or None")
     rth_bars, _ = rth_calendar(raw_bars)
     trades: list[Trade] = []
     pos: dict[str, Any] | None = None
@@ -405,9 +429,18 @@ def simulate(raw_bars: list[Bar], signals: dict[int, Signal],
         if active_session_days is not None and et_datetime(bar.ts).date() not in active_session_days:
             continue
         current_sig = signals.get(bar.ts)
+        time_closed_this_bar = False
+        if (pos is not None and max_hold_minutes is not None
+                and bar.ts - pos["entry_ts"] >= max_hold_minutes * 60):
+            trades.append(time_exit_at_open(
+                pos, bar, slippage_ticks=slippage_ticks,
+                point_value=point_value))
+            pos = None
+            pending_flip = None
+            time_closed_this_bar = True
         # A confirmed trend flip exits at the next available 1m open. If the
         # new direction passes the same HTF gate, reverse at that open.
-        if pos is not None and pending_flip is not None:
+        if not time_closed_this_bar and pos is not None and pending_flip is not None:
             trades.append(close_trade(pos, bar.ts, bar.o, "supertrend_flip",
                                       slippage_ticks=slippage_ticks,
                                       point_value=point_value))
@@ -420,7 +453,7 @@ def simulate(raw_bars: list[Bar], signals: dict[int, Signal],
                 last_entry_ts = bar.ts
                 last_entry_day = et_datetime(bar.ts).date()
             pending_flip = None
-        elif pos is None and i > 0:
+        elif not time_closed_this_bar and pos is None and i > 0:
             candidate = signals.get(bar.ts - 60)
             if candidate is not None and gate_pass(candidate, gates) and entry_allowed(bar.ts):
                 pos = open_trade(candidate, bar, target_pts, max_risk_pts,

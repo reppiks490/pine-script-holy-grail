@@ -1,0 +1,1387 @@
+{
+  "self_tests": [
+    "pivot_is_confirmed_only_after_two_right_bars",
+    "active_stop_wins_same_bar_stop_and_target",
+    "tp_be_and_trail_changes_apply_from_next_bar",
+    "next_open_fill_has_two_ticks_adverse_slippage",
+    "gap_stop_fills_from_open_before_slippage",
+    "forced_terminal_exit_records_pnl",
+    "pivot_confirmation_waits_for_two_right_bars",
+    "ledger_enforces_next_recorded_bar_open_entry"
+  ],
+  "sources": {
+    "MNQ_5m_long_proxy": {
+      "bars": 140609,
+      "events": {
+        "all_rth_confirmation_signals": 10219,
+        "ambiguous_dual_pivots_skipped": 268,
+        "bars": 140609,
+        "confirmed_pivot_highs": 19484,
+        "confirmed_pivot_lows": 19386,
+        "eligible_entries_scheduled": 834,
+        "filled_entries": 834,
+        "next_open_entry_index_checks_passed": 834,
+        "signals_ignored_while_occupied": 351,
+        "signals_rejected_cooldown": 9029,
+        "signals_rejected_next_open_outside_rth": 27762,
+        "signals_without_next_bar": 1,
+        "source_selected_signals": 37977,
+        "terminal_trades": 834,
+        "trade_count_reconciles": 1,
+        "two_right_bar_confirmation_checks_passed": 834
+      },
+      "metrics": {
+        "full": {
+          "accounting_check": {
+            "trades_equal_terminal_results": true,
+            "win_plus_loss_plus_zero_equals_trades": true
+          },
+          "exit_reasons": {
+            "rth_close": 147,
+            "stop_after_tp1": 62,
+            "stop_after_tp2": 64,
+            "stop_gap": 32,
+            "stop_initial": 485,
+            "tp3": 44
+          },
+          "expectancy_net_usd_per_trade": -6.6,
+          "losses_net_after_costs": 583,
+          "max_closed_equity_drawdown_usd": 7358.0,
+          "net_usd": -5508.0,
+          "observed_iso_weeks": 105,
+          "profit_factor_net_after_costs": 0.8441007061887038,
+          "sessions": 515,
+          "sum_negative_net_trade_pnl_abs_usd": 35330.5,
+          "sum_positive_net_trade_pnl_usd": 29822.5,
+          "terminal_results": 834,
+          "trades": 834,
+          "trades_per_observed_iso_week": 7.942857142857143,
+          "weekly_trade_counts": [
+            {
+              "iso_week": 38,
+              "iso_year": 2024,
+              "trades": 2
+            },
+            {
+              "iso_week": 39,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 40,
+              "iso_year": 2024,
+              "trades": 7
+            },
+            {
+              "iso_week": 41,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 42,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 43,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 44,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 45,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 46,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 47,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 48,
+              "iso_year": 2024,
+              "trades": 6
+            },
+            {
+              "iso_week": 49,
+              "iso_year": 2024,
+              "trades": 10
+            },
+            {
+              "iso_week": 50,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 51,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 52,
+              "iso_year": 2024,
+              "trades": 6
+            },
+            {
+              "iso_week": 1,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 2,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 3,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 4,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 5,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 6,
+              "iso_year": 2025,
+              "trades": 6
+            },
+            {
+              "iso_week": 7,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 8,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 9,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 10,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 11,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 12,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 13,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 14,
+              "iso_year": 2025,
+              "trades": 6
+            },
+            {
+              "iso_week": 15,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 16,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 17,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 18,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 19,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 20,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 21,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 22,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 23,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 24,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 25,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 26,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 27,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 28,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 29,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 30,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 31,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 32,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 33,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 34,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 35,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 36,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 37,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 38,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 39,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 40,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 41,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 42,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 43,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 44,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 45,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 46,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 47,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 48,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 49,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 50,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 51,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 52,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 1,
+              "iso_year": 2026,
+              "trades": 5
+            },
+            {
+              "iso_week": 2,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 3,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 4,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 5,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 6,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 7,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 8,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 9,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 10,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 11,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 12,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 13,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 14,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 15,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 16,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 17,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 18,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 19,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 20,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 21,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 22,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 23,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 24,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 25,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 26,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 27,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 28,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 29,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 30,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 31,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 32,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 33,
+              "iso_year": 2026,
+              "trades": 5
+            },
+            {
+              "iso_week": 34,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 35,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 36,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 37,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 38,
+              "iso_year": 2026,
+              "trades": 9
+            }
+          ],
+          "win_rate_pct": 29.976019184652277,
+          "win_rate_wilson_95_pct": {
+            "high_pct": 33.17144165812629,
+            "low_pct": 26.96421449929013
+          },
+          "wins_net_after_costs": 250
+        },
+        "later": {
+          "accounting_check": {
+            "trades_equal_terminal_results": true,
+            "win_plus_loss_plus_zero_equals_trades": true
+          },
+          "exit_reasons": {
+            "rth_close": 46,
+            "stop_after_tp1": 15,
+            "stop_after_tp2": 21,
+            "stop_gap": 9,
+            "stop_initial": 149,
+            "tp3": 8
+          },
+          "expectancy_net_usd_per_trade": -16.86,
+          "losses_net_after_costs": 174,
+          "max_closed_equity_drawdown_usd": 4968.5,
+          "net_usd": -4182.5,
+          "observed_iso_weeks": 32,
+          "profit_factor_net_after_costs": 0.698068940624436,
+          "sessions": 155,
+          "sum_negative_net_trade_pnl_abs_usd": 13852.5,
+          "sum_positive_net_trade_pnl_usd": 9670.0,
+          "terminal_results": 248,
+          "trades": 248,
+          "trades_per_observed_iso_week": 7.75,
+          "weekly_trade_counts": [
+            {
+              "iso_week": 7,
+              "iso_year": 2026,
+              "trades": 2
+            },
+            {
+              "iso_week": 8,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 9,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 10,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 11,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 12,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 13,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 14,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 15,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 16,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 17,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 18,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 19,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 20,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 21,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 22,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 23,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 24,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 25,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 26,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 27,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 28,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 29,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 30,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 31,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 32,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 33,
+              "iso_year": 2026,
+              "trades": 5
+            },
+            {
+              "iso_week": 34,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 35,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 36,
+              "iso_year": 2026,
+              "trades": 7
+            },
+            {
+              "iso_week": 37,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 38,
+              "iso_year": 2026,
+              "trades": 9
+            }
+          ],
+          "win_rate_pct": 29.838709677419356,
+          "win_rate_wilson_95_pct": {
+            "high_pct": 35.80557496948353,
+            "low_pct": 24.486904089257195
+          },
+          "wins_net_after_costs": 74
+        },
+        "train": {
+          "accounting_check": {
+            "trades_equal_terminal_results": true,
+            "win_plus_loss_plus_zero_equals_trades": true
+          },
+          "exit_reasons": {
+            "rth_close": 101,
+            "stop_after_tp1": 47,
+            "stop_after_tp2": 43,
+            "stop_gap": 23,
+            "stop_initial": 336,
+            "tp3": 36
+          },
+          "expectancy_net_usd_per_trade": -2.26,
+          "losses_net_after_costs": 409,
+          "max_closed_equity_drawdown_usd": 3694.0,
+          "net_usd": -1325.5,
+          "observed_iso_weeks": 74,
+          "profit_factor_net_after_costs": 0.9382856876804172,
+          "sessions": 360,
+          "sum_negative_net_trade_pnl_abs_usd": 21478.0,
+          "sum_positive_net_trade_pnl_usd": 20152.5,
+          "terminal_results": 586,
+          "trades": 586,
+          "trades_per_observed_iso_week": 7.918918918918919,
+          "weekly_trade_counts": [
+            {
+              "iso_week": 38,
+              "iso_year": 2024,
+              "trades": 2
+            },
+            {
+              "iso_week": 39,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 40,
+              "iso_year": 2024,
+              "trades": 7
+            },
+            {
+              "iso_week": 41,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 42,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 43,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 44,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 45,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 46,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 47,
+              "iso_year": 2024,
+              "trades": 8
+            },
+            {
+              "iso_week": 48,
+              "iso_year": 2024,
+              "trades": 6
+            },
+            {
+              "iso_week": 49,
+              "iso_year": 2024,
+              "trades": 10
+            },
+            {
+              "iso_week": 50,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 51,
+              "iso_year": 2024,
+              "trades": 9
+            },
+            {
+              "iso_week": 52,
+              "iso_year": 2024,
+              "trades": 6
+            },
+            {
+              "iso_week": 1,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 2,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 3,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 4,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 5,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 6,
+              "iso_year": 2025,
+              "trades": 6
+            },
+            {
+              "iso_week": 7,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 8,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 9,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 10,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 11,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 12,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 13,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 14,
+              "iso_year": 2025,
+              "trades": 6
+            },
+            {
+              "iso_week": 15,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 16,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 17,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 18,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 19,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 20,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 21,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 22,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 23,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 24,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 25,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 26,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 27,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 28,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 29,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 30,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 31,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 32,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 33,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 34,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 35,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 36,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 37,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 38,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 39,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 40,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 41,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 42,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 43,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 44,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 45,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 46,
+              "iso_year": 2025,
+              "trades": 10
+            },
+            {
+              "iso_week": 47,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 48,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 49,
+              "iso_year": 2025,
+              "trades": 8
+            },
+            {
+              "iso_week": 50,
+              "iso_year": 2025,
+              "trades": 9
+            },
+            {
+              "iso_week": 51,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 52,
+              "iso_year": 2025,
+              "trades": 7
+            },
+            {
+              "iso_week": 1,
+              "iso_year": 2026,
+              "trades": 5
+            },
+            {
+              "iso_week": 2,
+              "iso_year": 2026,
+              "trades": 6
+            },
+            {
+              "iso_week": 3,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 4,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 5,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 6,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 7,
+              "iso_year": 2026,
+              "trades": 7
+            }
+          ],
+          "win_rate_pct": 30.034129692832764,
+          "win_rate_wilson_95_pct": {
+            "high_pct": 33.86584419879829,
+            "low_pct": 26.46247852238676
+          },
+          "wins_net_after_costs": 176
+        }
+      },
+      "sessions": 515,
+      "terminal_exit_reasons": {
+        "rth_close": 147,
+        "stop_after_tp1": 62,
+        "stop_after_tp2": 64,
+        "stop_gap": 32,
+        "stop_initial": 485,
+        "tp3": 44
+      },
+      "weekly": {
+        "observed_weeks": 105,
+        "total_trades": 834,
+        "trades_per_observed_week": 7.942857142857143,
+        "weeks_with_at_least_3_trades": 104
+      }
+    },
+    "NQ_1m_short": {
+      "bars": 22068,
+      "events": {
+        "all_rth_confirmation_signals": 1666,
+        "ambiguous_dual_pivots_skipped": 56,
+        "bars": 22068,
+        "confirmed_pivot_highs": 3221,
+        "confirmed_pivot_lows": 3163,
+        "eligible_entries_scheduled": 31,
+        "filled_entries": 31,
+        "next_open_entry_index_checks_passed": 31,
+        "signals_ignored_while_occupied": 44,
+        "signals_rejected_cooldown": 1591,
+        "signals_rejected_next_open_outside_rth": 4533,
+        "source_selected_signals": 6199,
+        "terminal_trades": 31,
+        "trade_count_reconciles": 1,
+        "two_right_bar_confirmation_checks_passed": 31
+      },
+      "metrics": {
+        "full": {
+          "accounting_check": {
+            "trades_equal_terminal_results": true,
+            "win_plus_loss_plus_zero_equals_trades": true
+          },
+          "exit_reasons": {
+            "stop_after_tp1": 4,
+            "stop_after_tp2": 2,
+            "stop_gap": 1,
+            "stop_initial": 22,
+            "tp3": 2
+          },
+          "expectancy_net_usd_per_trade": -119.35,
+          "losses_net_after_costs": 26,
+          "max_closed_equity_drawdown_usd": 4180.0,
+          "net_usd": -3700.0,
+          "observed_iso_weeks": 4,
+          "profit_factor_net_after_costs": 0.5197923426346528,
+          "sessions": 16,
+          "sum_negative_net_trade_pnl_abs_usd": 7705.0,
+          "sum_positive_net_trade_pnl_usd": 4005.0,
+          "terminal_results": 31,
+          "trades": 31,
+          "trades_per_observed_iso_week": 7.75,
+          "weekly_trade_counts": [
+            {
+              "iso_week": 36,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 37,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 38,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 39,
+              "iso_year": 2026,
+              "trades": 2
+            }
+          ],
+          "win_rate_pct": 16.129032258064516,
+          "win_rate_wilson_95_pct": {
+            "high_pct": 32.63435395879326,
+            "low_pct": 7.0926244433653
+          },
+          "wins_net_after_costs": 5
+        },
+        "later": {
+          "accounting_check": {
+            "trades_equal_terminal_results": true,
+            "win_plus_loss_plus_zero_equals_trades": true
+          },
+          "exit_reasons": {
+            "stop_after_tp2": 1,
+            "stop_gap": 1,
+            "stop_initial": 7,
+            "tp3": 1
+          },
+          "expectancy_net_usd_per_trade": -92.5,
+          "losses_net_after_costs": 7,
+          "max_closed_equity_drawdown_usd": 1715.0,
+          "net_usd": -925.0,
+          "observed_iso_weeks": 2,
+          "profit_factor_net_after_costs": 0.5960698689956332,
+          "sessions": 5,
+          "sum_negative_net_trade_pnl_abs_usd": 2290.0,
+          "sum_positive_net_trade_pnl_usd": 1365.0,
+          "terminal_results": 10,
+          "trades": 10,
+          "trades_per_observed_iso_week": 5.0,
+          "weekly_trade_counts": [
+            {
+              "iso_week": 38,
+              "iso_year": 2026,
+              "trades": 8
+            },
+            {
+              "iso_week": 39,
+              "iso_year": 2026,
+              "trades": 2
+            }
+          ],
+          "win_rate_pct": 30.0,
+          "win_rate_wilson_95_pct": {
+            "high_pct": 60.322185253885465,
+            "low_pct": 10.7791267406301
+          },
+          "wins_net_after_costs": 3
+        },
+        "train": {
+          "accounting_check": {
+            "trades_equal_terminal_results": true,
+            "win_plus_loss_plus_zero_equals_trades": true
+          },
+          "exit_reasons": {
+            "stop_after_tp1": 4,
+            "stop_after_tp2": 1,
+            "stop_initial": 15,
+            "tp3": 1
+          },
+          "expectancy_net_usd_per_trade": -132.14,
+          "losses_net_after_costs": 19,
+          "max_closed_equity_drawdown_usd": 3255.0,
+          "net_usd": -2775.0,
+          "observed_iso_weeks": 3,
+          "profit_factor_net_after_costs": 0.48753462603878117,
+          "sessions": 11,
+          "sum_negative_net_trade_pnl_abs_usd": 5415.0,
+          "sum_positive_net_trade_pnl_usd": 2640.0,
+          "terminal_results": 21,
+          "trades": 21,
+          "trades_per_observed_iso_week": 7.0,
+          "weekly_trade_counts": [
+            {
+              "iso_week": 36,
+              "iso_year": 2026,
+              "trades": 10
+            },
+            {
+              "iso_week": 37,
+              "iso_year": 2026,
+              "trades": 9
+            },
+            {
+              "iso_week": 38,
+              "iso_year": 2026,
+              "trades": 2
+            }
+          ],
+          "win_rate_pct": 9.523809523809524,
+          "win_rate_wilson_95_pct": {
+            "high_pct": 28.91413907391826,
+            "low_pct": 2.6518767438074518
+          },
+          "wins_net_after_costs": 2
+        }
+      },
+      "sessions": 16,
+      "terminal_exit_reasons": {
+        "stop_after_tp1": 4,
+        "stop_after_tp2": 2,
+        "stop_gap": 1,
+        "stop_initial": 22,
+        "tp3": 2
+      },
+      "weekly": {
+        "observed_weeks": 4,
+        "total_trades": 31,
+        "trades_per_observed_week": 7.75,
+        "weeks_with_at_least_3_trades": 3
+      }
+    }
+  }
+}

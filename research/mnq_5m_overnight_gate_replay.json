@@ -1,0 +1,616 @@
+{
+  "study": "Predeclared overnight direction context on locked 5m MNQ proxy; no tuning.",
+  "gates": {
+    "baseline": "No overnight gate; identical locked comparison.",
+    "overnight_direction": "Permit an RTH entry only when its direction matches the prior 18:00\u201308:30 ET net price move; exits are never gated.",
+    "overnight_direction_and_range": "Same direction alignment and abs overnight move >= 0.25 * median RTH high-low range over the previous 20 completed sessions; exits are never gated."
+  },
+  "feature_definition": "Overnight move = last 5m close before 08:30 ET minus first 5m open at/after 18:00 ET on the preceding calendar day. The minimum-range gate uses only the prior 20 complete RTH sessions.",
+  "scope": "5m MNQ OHLC with NQ-equivalent dollar economics. This does not validate 1m NQ.",
+  "source_sha256": {
+    "mnq_5m_data": "2fba11ce4e0a0297602630a8642ac1e67e3d59691beb22d4799d8842d945b486",
+    "baseline_runner": "59ebf6bee617a6b72eeb41c41890a4035857e2668ffcb80f05f6986a49cee4bd",
+    "overnight_runner": "1575912821e6859eef2468d93a9fa6dc0f2c1804c5d98655eef2d2824d3de496"
+  },
+  "tape": {
+    "rows": 140609,
+    "context": {
+      "observed_20m_buckets": 35161,
+      "children_per_20m_histogram": {
+        "1": 4,
+        "2": 6,
+        "3": 11,
+        "4": 35140
+      },
+      "incomplete_observed_20m_buckets": 21
+    }
+  },
+  "feature_dates": 514,
+  "metrics": {
+    "baseline": {
+      "full": {
+        "start_utc": "2024-09-20T04:00:00+00:00",
+        "end_exclusive_utc": "2026-09-18T21:00:00+00:00",
+        "sessions": 514,
+        "trades": 259,
+        "trades_per_session": 0.5038910505836576,
+        "trades_per_5_sessions": 2.519455252918288,
+        "wins": 196,
+        "losses": 63,
+        "win_rate_pct": 75.67567567567568,
+        "net_usd": -5970.0,
+        "expectancy_usd_per_trade": -23.05019305019305,
+        "profit_factor": 0.9284086820961746,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1323.6507936507937,
+        "max_trade_close_drawdown_usd": 13535.0,
+        "exit_reasons": {
+          "stop": 52,
+          "session_close": 11,
+          "target": 196
+        },
+        "wilson95_win_rate_pct": [
+          70.1,
+          80.5
+        ],
+        "max_daily_close_drawdown_usd": 13535.0,
+        "max_daily_close_drawdown_pct_of_initial": 13.535,
+        "sharpe_daily": -0.33338318066781997,
+        "sortino_daily": -0.372417695304475,
+        "calmar_daily": -0.22108157995052377,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 365,
+        "trades_per_elapsed_week": 2.4879638629995995,
+        "observed_calendar_weeks": 105,
+        "median_trades_per_calendar_week": 2,
+        "weeks_below_three": 55,
+        "calendar_weeks_by_trade_count": {
+          "0": 2,
+          "1": 16,
+          "2": 37,
+          "3": 36,
+          "4": 9,
+          "5": 5
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 19,
+          "internal_rth_gaps": 5,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 5,
+          "dual_touch_open_inside_bracket": 5,
+          "target_touch_without_trade_through": 4,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 115,
+          "relative_first_stop_differs": 32,
+          "dual_touches_on_entry_bar": 5,
+          "net_delta_if_all_ambiguous_targets_first_usd": 10050.0,
+          "net_if_all_ambiguous_targets_first_usd": 4080.0
+        }
+      },
+      "train": {
+        "start_utc": "2024-09-20T04:00:00+00:00",
+        "end_exclusive_utc": "2025-10-01T00:00:00+00:00",
+        "sessions": 264,
+        "trades": 125,
+        "trades_per_session": 0.4734848484848485,
+        "trades_per_5_sessions": 2.367424242424242,
+        "wins": 94,
+        "losses": 31,
+        "win_rate_pct": 75.2,
+        "net_usd": -1710.0,
+        "expectancy_usd_per_trade": -13.68,
+        "profit_factor": 0.9559732234809475,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1252.9032258064517,
+        "max_trade_close_drawdown_usd": 13535.0,
+        "exit_reasons": {
+          "stop": 25,
+          "session_close": 6,
+          "target": 94
+        },
+        "wilson95_win_rate_pct": [
+          66.95,
+          81.94
+        ],
+        "max_daily_close_drawdown_usd": 13535.0,
+        "max_daily_close_drawdown_pct_of_initial": 13.535,
+        "sharpe_daily": -0.19754787374074315,
+        "sortino_daily": -0.2225041761515766,
+        "calmar_daily": -0.12278145597723568,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 1065,
+        "trades_per_elapsed_week": 2.328159645232816,
+        "observed_calendar_weeks": 55,
+        "median_trades_per_calendar_week": 2,
+        "weeks_below_three": 32,
+        "calendar_weeks_by_trade_count": {
+          "0": 2,
+          "1": 10,
+          "2": 20,
+          "3": 18,
+          "4": 4,
+          "5": 1
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 10,
+          "internal_rth_gaps": 3,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 1,
+          "dual_touch_open_inside_bracket": 1,
+          "target_touch_without_trade_through": 2,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 38,
+          "relative_first_stop_differs": 24,
+          "dual_touches_on_entry_bar": 1,
+          "net_delta_if_all_ambiguous_targets_first_usd": 2010.0,
+          "net_if_all_ambiguous_targets_first_usd": 300.0
+        }
+      },
+      "later": {
+        "start_utc": "2025-10-01T00:00:00+00:00",
+        "end_exclusive_utc": "2026-09-18T21:00:00+00:00",
+        "sessions": 250,
+        "trades": 134,
+        "trades_per_session": 0.536,
+        "trades_per_5_sessions": 2.68,
+        "wins": 102,
+        "losses": 32,
+        "win_rate_pct": 76.11940298507463,
+        "net_usd": -4260.0,
+        "expectancy_usd_per_trade": -31.791044776119403,
+        "profit_factor": 0.9043771043771044,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1392.1875,
+        "max_trade_close_drawdown_usd": 12175.0,
+        "exit_reasons": {
+          "target": 102,
+          "stop": 27,
+          "session_close": 5
+        },
+        "wilson95_win_rate_pct": [
+          68.24,
+          82.55
+        ],
+        "max_daily_close_drawdown_usd": 12175.0,
+        "max_daily_close_drawdown_pct_of_initial": 12.175,
+        "sharpe_daily": -0.46041577811488893,
+        "sortino_daily": -0.5117214290809242,
+        "calmar_daily": -0.36216790648246544,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 365,
+        "trades_per_elapsed_week": 2.6581650726177823,
+        "observed_calendar_weeks": 51,
+        "median_trades_per_calendar_week": 3,
+        "weeks_below_three": 25,
+        "calendar_weeks_by_trade_count": {
+          "1": 6,
+          "2": 19,
+          "3": 18,
+          "4": 4,
+          "5": 4
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 9,
+          "internal_rth_gaps": 2,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 4,
+          "dual_touch_open_inside_bracket": 4,
+          "target_touch_without_trade_through": 2,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 77,
+          "relative_first_stop_differs": 8,
+          "dual_touches_on_entry_bar": 4,
+          "net_delta_if_all_ambiguous_targets_first_usd": 8040.0,
+          "net_if_all_ambiguous_targets_first_usd": 3780.0
+        }
+      }
+    },
+    "overnight_direction": {
+      "full": {
+        "start_utc": "2024-09-20T04:00:00+00:00",
+        "end_exclusive_utc": "2026-09-18T21:00:00+00:00",
+        "sessions": 514,
+        "trades": 186,
+        "trades_per_session": 0.36186770428015563,
+        "trades_per_5_sessions": 1.8093385214007782,
+        "wins": 140,
+        "losses": 46,
+        "win_rate_pct": 75.26881720430107,
+        "net_usd": -5100.0,
+        "expectancy_usd_per_trade": -27.419354838709676,
+        "profit_factor": 0.9155629139072847,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1313.0434782608695,
+        "max_trade_close_drawdown_usd": 11745.0,
+        "exit_reasons": {
+          "target": 140,
+          "session_close": 8,
+          "stop": 38
+        },
+        "wilson95_win_rate_pct": [
+          68.6,
+          80.92
+        ],
+        "max_daily_close_drawdown_usd": 11745.0,
+        "max_daily_close_drawdown_pct_of_initial": 11.745,
+        "sharpe_daily": -0.33509383904514306,
+        "sortino_daily": -0.3738147140350813,
+        "calmar_daily": -0.2176474802223795,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 365,
+        "trades_per_elapsed_week": 1.7867230830807936,
+        "observed_calendar_weeks": 105,
+        "median_trades_per_calendar_week": 2,
+        "weeks_below_three": 77,
+        "calendar_weeks_by_trade_count": {
+          "0": 17,
+          "1": 27,
+          "2": 33,
+          "3": 20,
+          "4": 7,
+          "5": 1
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 19,
+          "internal_rth_gaps": 5,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 5,
+          "dual_touch_open_inside_bracket": 5,
+          "target_touch_without_trade_through": 4,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 80,
+          "relative_first_stop_differs": 23,
+          "dual_touches_on_entry_bar": 5,
+          "net_delta_if_all_ambiguous_targets_first_usd": 10050.0,
+          "net_if_all_ambiguous_targets_first_usd": 4950.0
+        }
+      },
+      "train": {
+        "start_utc": "2024-09-20T04:00:00+00:00",
+        "end_exclusive_utc": "2025-10-01T00:00:00+00:00",
+        "sessions": 264,
+        "trades": 83,
+        "trades_per_session": 0.3143939393939394,
+        "trades_per_5_sessions": 1.571969696969697,
+        "wins": 64,
+        "losses": 19,
+        "win_rate_pct": 77.10843373493977,
+        "net_usd": 1355.0,
+        "expectancy_usd_per_trade": 16.325301204819276,
+        "profit_factor": 1.0566353187042843,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1259.2105263157894,
+        "max_trade_close_drawdown_usd": 10720.0,
+        "exit_reasons": {
+          "target": 64,
+          "session_close": 3,
+          "stop": 16
+        },
+        "wilson95_win_rate_pct": [
+          66.99,
+          84.83
+        ],
+        "max_daily_close_drawdown_usd": 10720.0,
+        "max_daily_close_drawdown_pct_of_initial": 10.72,
+        "sharpe_daily": 0.197056949324468,
+        "sortino_daily": 0.22430217726420212,
+        "calmar_daily": 0.12283989558857597,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 1065,
+        "trades_per_elapsed_week": 1.5458980044345898,
+        "observed_calendar_weeks": 55,
+        "median_trades_per_calendar_week": 2,
+        "weeks_below_three": 45,
+        "calendar_weeks_by_trade_count": {
+          "0": 12,
+          "1": 15,
+          "2": 18,
+          "3": 8,
+          "4": 2
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 10,
+          "internal_rth_gaps": 3,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 1,
+          "dual_touch_open_inside_bracket": 1,
+          "target_touch_without_trade_through": 2,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 22,
+          "relative_first_stop_differs": 17,
+          "dual_touches_on_entry_bar": 1,
+          "net_delta_if_all_ambiguous_targets_first_usd": 2010.0,
+          "net_if_all_ambiguous_targets_first_usd": 3365.0
+        }
+      },
+      "later": {
+        "start_utc": "2025-10-01T00:00:00+00:00",
+        "end_exclusive_utc": "2026-09-18T21:00:00+00:00",
+        "sessions": 250,
+        "trades": 103,
+        "trades_per_session": 0.412,
+        "trades_per_5_sessions": 2.06,
+        "wins": 76,
+        "losses": 27,
+        "win_rate_pct": 73.7864077669903,
+        "net_usd": -6455.0,
+        "expectancy_usd_per_trade": -62.66990291262136,
+        "profit_factor": 0.8230294722412611,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1350.9259259259259,
+        "max_trade_close_drawdown_usd": 11745.0,
+        "exit_reasons": {
+          "target": 76,
+          "stop": 22,
+          "session_close": 5
+        },
+        "wilson95_win_rate_pct": [
+          64.55,
+          81.31
+        ],
+        "max_daily_close_drawdown_usd": 11745.0,
+        "max_daily_close_drawdown_pct_of_initial": 11.745,
+        "sharpe_daily": -0.7815572491145348,
+        "sortino_daily": -0.8613685517492563,
+        "calmar_daily": -0.5688693811869207,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 365,
+        "trades_per_elapsed_week": 2.043216436415161,
+        "observed_calendar_weeks": 51,
+        "median_trades_per_calendar_week": 2,
+        "weeks_below_three": 33,
+        "calendar_weeks_by_trade_count": {
+          "0": 6,
+          "1": 12,
+          "2": 15,
+          "3": 12,
+          "4": 5,
+          "5": 1
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 9,
+          "internal_rth_gaps": 2,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 4,
+          "dual_touch_open_inside_bracket": 4,
+          "target_touch_without_trade_through": 2,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 58,
+          "relative_first_stop_differs": 6,
+          "dual_touches_on_entry_bar": 4,
+          "net_delta_if_all_ambiguous_targets_first_usd": 8040.0,
+          "net_if_all_ambiguous_targets_first_usd": 1585.0
+        }
+      }
+    },
+    "overnight_direction_and_range": {
+      "full": {
+        "start_utc": "2024-09-20T04:00:00+00:00",
+        "end_exclusive_utc": "2026-09-18T21:00:00+00:00",
+        "sessions": 514,
+        "trades": 111,
+        "trades_per_session": 0.21595330739299612,
+        "trades_per_5_sessions": 1.0797665369649805,
+        "wins": 84,
+        "losses": 27,
+        "win_rate_pct": 75.67567567567568,
+        "net_usd": -4140.0,
+        "expectancy_usd_per_trade": -37.2972972972973,
+        "profit_factor": 0.8890675241157556,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1382.2222222222222,
+        "max_trade_close_drawdown_usd": 13100.0,
+        "exit_reasons": {
+          "session_close": 3,
+          "target": 84,
+          "stop": 24
+        },
+        "wilson95_win_rate_pct": [
+          66.92,
+          82.71
+        ],
+        "max_daily_close_drawdown_usd": 13100.0,
+        "max_daily_close_drawdown_pct_of_initial": 13.1,
+        "sharpe_daily": -0.3420892989717727,
+        "sortino_daily": -0.3803028728079466,
+        "calmar_daily": -0.15840377746710146,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 365,
+        "trades_per_elapsed_week": 1.0662702269998283,
+        "observed_calendar_weeks": 105,
+        "median_trades_per_calendar_week": 1,
+        "weeks_below_three": 95,
+        "calendar_weeks_by_trade_count": {
+          "0": 39,
+          "1": 33,
+          "2": 23,
+          "3": 8,
+          "4": 2
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 19,
+          "internal_rth_gaps": 5,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 4,
+          "dual_touch_open_inside_bracket": 4,
+          "target_touch_without_trade_through": 3,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 55,
+          "relative_first_stop_differs": 11,
+          "dual_touches_on_entry_bar": 4,
+          "net_delta_if_all_ambiguous_targets_first_usd": 8040.0,
+          "net_if_all_ambiguous_targets_first_usd": 3900.0
+        }
+      },
+      "train": {
+        "start_utc": "2024-09-20T04:00:00+00:00",
+        "end_exclusive_utc": "2025-10-01T00:00:00+00:00",
+        "sessions": 264,
+        "trades": 40,
+        "trades_per_session": 0.15151515151515152,
+        "trades_per_5_sessions": 0.7575757575757576,
+        "wins": 31,
+        "losses": 9,
+        "win_rate_pct": 77.5,
+        "net_usd": 155.0,
+        "expectancy_usd_per_trade": 3.875,
+        "profit_factor": 1.0128205128205128,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1343.3333333333333,
+        "max_trade_close_drawdown_usd": 5375.0,
+        "exit_reasons": {
+          "session_close": 1,
+          "target": 31,
+          "stop": 8
+        },
+        "wilson95_win_rate_pct": [
+          62.5,
+          87.68
+        ],
+        "max_daily_close_drawdown_usd": 5375.0,
+        "max_daily_close_drawdown_pct_of_initial": 5.375,
+        "sharpe_daily": 0.03177258999126792,
+        "sortino_daily": 0.03597227864814046,
+        "calmar_daily": 0.028025163718867634,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 1170,
+        "trades_per_elapsed_week": 0.7450110864745011,
+        "observed_calendar_weeks": 55,
+        "median_trades_per_calendar_week": 0,
+        "weeks_below_three": 54,
+        "calendar_weeks_by_trade_count": {
+          "0": 28,
+          "1": 16,
+          "2": 10,
+          "4": 1
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 10,
+          "internal_rth_gaps": 3,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 0,
+          "dual_touch_open_inside_bracket": 0,
+          "target_touch_without_trade_through": 1,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 13,
+          "relative_first_stop_differs": 7,
+          "dual_touches_on_entry_bar": 0,
+          "net_delta_if_all_ambiguous_targets_first_usd": 0,
+          "net_if_all_ambiguous_targets_first_usd": 155.0
+        }
+      },
+      "later": {
+        "start_utc": "2025-10-01T00:00:00+00:00",
+        "end_exclusive_utc": "2026-09-18T21:00:00+00:00",
+        "sessions": 250,
+        "trades": 71,
+        "trades_per_session": 0.284,
+        "trades_per_5_sessions": 1.42,
+        "wins": 53,
+        "losses": 18,
+        "win_rate_pct": 74.64788732394366,
+        "net_usd": -4295.0,
+        "expectancy_usd_per_trade": -60.49295774647887,
+        "profit_factor": 0.8297661514070551,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -1401.6666666666667,
+        "max_trade_close_drawdown_usd": 13100.0,
+        "exit_reasons": {
+          "target": 53,
+          "stop": 16,
+          "session_close": 2
+        },
+        "wilson95_win_rate_pct": [
+          63.45,
+          83.32
+        ],
+        "max_daily_close_drawdown_usd": 13100.0,
+        "max_daily_close_drawdown_pct_of_initial": 13.1,
+        "sharpe_daily": -0.6139026026652953,
+        "sortino_daily": -0.6775917776570118,
+        "calmar_daily": -0.33936043351639883,
+        "worst_trade_usd": -1615.0,
+        "minimum_entry_gap_minutes": 365,
+        "trades_per_elapsed_week": 1.40843074743181,
+        "observed_calendar_weeks": 51,
+        "median_trades_per_calendar_week": 1,
+        "weeks_below_three": 42,
+        "calendar_weeks_by_trade_count": {
+          "0": 12,
+          "1": 17,
+          "2": 13,
+          "3": 8,
+          "4": 1
+        },
+        "execution_diagnostics": {
+          "early_end_dates": 9,
+          "internal_rth_gaps": 2,
+          "gaps_while_position_open": 0,
+          "missed_next_open_entries": 0,
+          "dual_touch_stop_first": 4,
+          "dual_touch_open_inside_bracket": 4,
+          "target_touch_without_trade_through": 2,
+          "same_open_reversals": 0,
+          "entry_bar_exits": 42,
+          "relative_first_stop_differs": 4,
+          "dual_touches_on_entry_bar": 4,
+          "net_delta_if_all_ambiguous_targets_first_usd": 8040.0,
+          "net_if_all_ambiguous_targets_first_usd": 3745.0
+        }
+      }
+    }
+  },
+  "gate_diagnostics": {
+    "baseline": {
+      "eligible_aligned_htf": 259,
+      "gate_pass": 259
+    },
+    "overnight_direction": {
+      "eligible_aligned_htf": 272,
+      "gate_reject": 86,
+      "gate_pass": 186
+    },
+    "overnight_direction_and_range": {
+      "eligible_aligned_htf": 280,
+      "gate_reject": 169,
+      "gate_pass": 111
+    }
+  },
+  "baseline_replay_parity": {
+    "full": {
+      "trades": true,
+      "wins": true,
+      "losses": true,
+      "net_usd": true,
+      "profit_factor": true
+    },
+    "train": {
+      "trades": true,
+      "wins": true,
+      "losses": true,
+      "net_usd": true,
+      "profit_factor": true
+    },
+    "later": {
+      "trades": true,
+      "wins": true,
+      "losses": true,
+      "net_usd": true,
+      "profit_factor": true
+    }
+  },
+  "limitations": [
+    "Development proxy only: MNQ 5m signals and bars differ from NQ 1m execution.",
+    "The later split was already used by workshop research and is not untouched validation.",
+    "The gates are fixed and not tuned; five-minute OHLC cannot resolve within-bar execution order.",
+    "Overnight bars provide price range/move only; the source tape does not establish trade size or queue position."
+  ]
+}

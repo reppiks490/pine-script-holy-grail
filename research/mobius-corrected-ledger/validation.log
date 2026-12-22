@@ -1,0 +1,5 @@
+Syntax check: python -m py_compile mobius_reversal_ledger.py — passed.
+Replay run: python mobius_reversal_ledger.py — exit 0.
+Built-in event/exit checks: 8 passed; names are in results.json.
+Independent output reconciliation: CSV rows equal filled and terminal trades (NQ 31/31; MNQ 834/834); sequential trade IDs; each terminal row has reason and bar-close bookkeeping timestamp; all entry timestamps are at least 360 minutes apart; all trades exit on their entry ET date.
+Stop-first, gap-stop, next-bar entry, and no-partial behavior are documented and exercised in the runner checks.

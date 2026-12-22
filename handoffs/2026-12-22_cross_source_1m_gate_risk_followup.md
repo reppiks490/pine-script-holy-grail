@@ -62,4 +62,4 @@ The local 1-second NQ OHLC export covers one complete RTH session. The frozen ca
 
 No setting in this follow-up supports a long-run claim of 92% accuracy, at least three trades every week, PF 9, or 9:1 profit-to-loss quality. The compact candidate remains experimental and has not been compiled or run in TradingView. No Pine default is changed from these short, conflicting samples.
 
-Reproducible local outputs: /workspace/nq_1m_20mha_cap_sensitivity.py and its JSON, /workspace/nq_1m_gate_sensitivity.py and its JSON, /workspace/nq_1m_candidate_1s_overlap_replay.json, and /workspace/mnq_pulse_stop_cap_sweep.py plus its JSON/Markdown outputs. Raw user data remains outside this repository.
+Reproducible runners are research/nq_1m_20mha_cap_sensitivity.py and research/nq_1m_gate_sensitivity.py in this repository. They require the user CSV files at their documented workspace paths; raw user bars remain outside this repository. Local outputs include the corresponding sensitivity JSON files, /workspace/nq_1m_candidate_1s_overlap_replay.json, and /workspace/mnq_pulse_stop_cap_sweep.py plus its JSON/Markdown outputs.

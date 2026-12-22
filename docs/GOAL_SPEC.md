@@ -2,36 +2,37 @@
 
 ## Strategy design
 
-1. Primary chart: 1-minute NQ, with entry and exit prices based on regular OHLC.
-2. Context: confirmed higher-timeframe Supertrends, including 10-minute and 20-minute Heikin Ashi for display/context.
-3. Session research: compare RTH-only entries, premarket entries, and overnight-informed RTH rules. Measure overnight context separately from overnight execution.
-4. Test both-direction signals and exits on causal data. No pivot backdating, intrabar lookahead, or fill at prices unavailable after confirmation.
-5. Test exact fills with 1-minute or finer data when available; label 5-minute fills as coarser proxies.
-6. Compare NQ against other futures and asset classes with normalized metrics; do not apply a 13 NQ-point target unchanged to unrelated contracts.
+1. Primary deployment chart: 1-minute NQ, with entries and exits derived from regular OHLC.
+2. Confirmed higher-timeframe context includes 10-minute and 20-minute Heikin Ashi Supertrends, plus higher-timeframe Supertrend direction. HA values may inform direction; executable prices remain standard OHLC.
+3. Compare RTH-only indicators, overnight-informed RTH rules, and overnight execution separately. Include overnight action through 08:30 ET as a researchable context.
+4. Use causal signal timing: no pivot backdating, intrabar lookahead, or fills at unavailable prices. Confirmed signals enter at the next executable price.
+5. Use 1-minute or finer data to resolve exits when available. Label 5-minute fills as coarser proxies; tick-chart OHLC is not full market depth or queue-position data.
+6. Compare futures and other assets with instrument-normalized risk/targets. Do not apply 13 NQ points unchanged to unrelated contracts.
 
 ## Performance targets
 
-- Long-run accuracy goal: 95%.
-- Screening volume: 160–200 completed trades/year (about 3–4/week).
-- Minimum target leg: 13 NQ points.
-- Profit factor target: 2.1–3.7.
-- Keep peak-to-trough drawdown small and report dollars, points, and percentage of equity.
-- Report net expectancy, average win/loss, reward/risk, weekly trade distribution, and uncertainty alongside win rate.
-- Treat 97% as a stretch only if sample size and out-of-sample evidence support it.
+- Long-run accuracy goal: 95%; an earlier relaxed screen accepted 87% or 85% if trade count remained in band.
+- Screening volume: 160–200 completed trades/year, about 3–4 per week.
+- Minimum target leg: 13 NQ points; pursue larger targets when higher accuracy is not supported.
+- Practical profit-factor goal: 2.1–3.7. Latest stretch request is approximately 9:1 gross profit-to-loss ratio (PF 9).
+- Keep peak-to-trough drawdown low and report dollars, points, and percentage of equity.
+- Report net expectancy, average win/loss, reward/risk, weekly trade distribution, uncertainty, and loss streak/tail exposure with every headline win rate.
+- Treat a high win rate with losses many times larger than wins as insufficient evidence of a strong payoff profile.
 
 ## Validation rules
 
-- Freeze chronological train/holdout boundaries before tuning. Legacy studies used 2025-10-01 UTC; the short 1-minute export requires a new preregistered split.
-- Report train, holdout, and recent stress windows separately.
-- Apply realistic commission and slippage. Current research stress costs are $2.50/side and two ticks; Pine Properties differ and must be reported separately.
-- Resolve stop/target collisions conservatively using the finest available intrabar tape.
+- Freeze chronological train/holdout boundaries before tuning. Historical studies use 2025-10-01 UTC; the 1-minute export has a short, separate 70/30 session split.
+- Report train, development holdout, and separate recent stress windows individually. Once candidate selection sees a holdout, it cannot be called an untouched final test.
+- Apply realistic costs. Current futures research stress uses $2.50 commission per side and two ticks adverse slippage. Report instrument point value separately; MNQ and NQ dollar P&L differ by 10× per point.
+- Resolve stop/target collisions conservatively; stop wins same-bar ties unless finer data proves otherwise.
 - Track equity drawdown, not only trade outcomes.
-- Cached bracket sweeps are screening only. Fully replay each finalist because exit timing affects later signal eligibility.
-- Record data SHA, range, timeframe, sessions, source, continuous-contract/roll treatment, and point scaling.
-- Keep failed configurations and ablations in dated handoffs.
+- Treat cached bracket sweeps as screening only. Fully replay finalists because exit timing changes future signal eligibility.
+- Record data hash, range, timeframe, session boundaries, source, contract-roll treatment, and point scaling.
+- Publish code and derived aggregates only; keep raw proprietary bars out of the public repository.
+- Pine code must be independently compiled and checked in TradingView; Python parity is not Pine compilation or live-fill certification.
 
 ## Evidence labels
 
-- **Measured**: exact full replay on named data and settings.
-- **Screening**: cached or reduced replay for candidate ranking.
-- **Unverified**: not checked against Pine or the relevant holdout.
+- **Measured**: full replay on named data, instrument scaling, costs, and settings.
+- **Screening**: cached/reduced replay used to rank possible configurations.
+- **Unverified**: Pine compilation, live execution, or parity has not been checked for that claim.

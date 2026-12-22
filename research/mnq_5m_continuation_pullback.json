@@ -8798,16 +8798,16 @@
   },
   "source_sha256": {
     "/workspace/mnq_5m_standard_raw_2024-09-20_to_2026-09-18.csv": "2fba11ce4e0a0297602630a8642ac1e67e3d59691beb22d4799d8842d945b486",
-    "/workspace/work/pine-100tick-audit-path-fix/pine/icarus_free_1m_supertrend_candidate.pine": "b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b",
+    "/workspace/pine-script-holy-grail/pine/icarus_free_1m_supertrend_candidate.pine": "b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b",
     "/workspace/mnq_5m_supertrend_locked_proxy.py": "59ebf6bee617a6b72eeb41c41890a4035857e2668ffcb80f05f6986a49cee4bd",
     "/workspace/mnq_5m_supertrend_locked_proxy.json": "02dc83d64d8d38e34c62f9bb330978c84224343cb4756e318955ea2f6e88131d",
     "/workspace/nq_1m_supertrend_ride_research.py": "eaf484b9d726409f4230e863ad866676ab2a4021b9dc6ad87d0dcb99e658bf4f",
     "/workspace/trading_research.py": "105d4e806bcf29ac744f607f00385fbf0cd08f09e66c3bdd26a7c53f66cff243",
     "/workspace/icarus-engine/icarus_engine/pine/ta.py": "cf492b8717e2bae0467c00b3d782c1f54f07bb017cc28207a233e066d97d4a18",
-    "/workspace/work/pine-100tick-audit-path-fix/research/mnq_5m_continuation_pullback.py": "62e1f5d52238de49c9d4fc5985cb88d6951a57811dc5aa1d4909570b9f6fbb77",
-    "/workspace/work/pine-100tick-audit-path-fix/research/mnq_5m_continuation_trade_ledger.csv": "1e526002d5497d21504e4351a6e6799f2eaf8a169e746f22678234b94d2e6f0e"
+    "/workspace/pine-script-holy-grail/research/mnq_5m_continuation_pullback.py": "6c25c7dfc052213422ec0eb73ef10a9642ae73965589ba75480846c7a93874bd",
+    "/workspace/pine-script-holy-grail/research/mnq_5m_continuation_trade_ledger.csv": "66386584568b63802ee6b90688398d72d86458b2e1c77c8176530d75ab0376a4"
   },
   "outputs": {
-    "ledger_csv": "/workspace/work/pine-100tick-audit-path-fix/research/mnq_5m_continuation_trade_ledger.csv"
+    "ledger_csv": "/workspace/pine-script-holy-grail/research/mnq_5m_continuation_trade_ledger.csv"
   }
 }

@@ -54,9 +54,9 @@ Run:
 python -B research/mnq_5m_continuation_pullback.py
 ```
 
-- Runner: [`mnq_5m_continuation_pullback.py`](research/mnq_5m_continuation_pullback.py) — SHA-256 `62e1f5d52238de49c9d4fc5985cb88d6951a57811dc5aa1d4909570b9f6fbb77`
-- Results: [`mnq_5m_continuation_pullback.json`](research/mnq_5m_continuation_pullback.json) — SHA-256 `82d9759f2c1f6ce6896e1440855679ea1b51af37f8eb983ca73a5836df6dcded`
-- Trade ledger: [`mnq_5m_continuation_trade_ledger.csv`](research/mnq_5m_continuation_trade_ledger.csv) — SHA-256 `1e526002d5497d21504e4351a6e6799f2eaf8a169e746f22678234b94d2e6f0e`
+- Runner: [`mnq_5m_continuation_pullback.py`](research/mnq_5m_continuation_pullback.py) — SHA-256 `6c25c7dfc052213422ec0eb73ef10a9642ae73965589ba75480846c7a93874bd`
+- Results: [`mnq_5m_continuation_pullback.json`](research/mnq_5m_continuation_pullback.json) — SHA-256 `bbb1b8713af542ce303b2c943da5c3dd09404136df90b87436f4a5b5dcd0c30f`
+- Trade ledger: [`mnq_5m_continuation_trade_ledger.csv`](research/mnq_5m_continuation_trade_ledger.csv) — SHA-256 `66386584568b63802ee6b90688398d72d86458b2e1c77c8176530d75ab0376a4`
 
 | Source | SHA-256 |
 |---|---|

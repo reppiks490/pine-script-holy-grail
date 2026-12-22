@@ -289,7 +289,7 @@ def main():
     with ledger_path.open("w", newline="", encoding="utf-8") as fh:
         writer = csv.DictWriter(fh, fieldnames=list(trade_rows[0].keys()) if trade_rows else [
             "strategy", "direction", "entry_utc", "entry_price", "exit_utc", "exit_price",
-            "exit_reason", "net_usd", "net_points_nq_economics"])
+            "exit_reason", "net_usd", "net_points_nq_economics"], lineterminator="\n")
         writer.writeheader()
         writer.writerows(trade_rows)
 

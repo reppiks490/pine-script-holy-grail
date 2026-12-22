@@ -244,3 +244,9 @@ No research conclusion is final until the relevant agent output is read, local s
 - Replayed the contained 100-tick OHLC audit: 12 trades / 11 wins, 91.67%, PF 12.414, +$3,995, $350 closed-trade DD. 100-tick contained-bar handling changed 0 trades and corroborated 11 targets. This is the same development sample, not independent tick-trade data; it cannot establish queue fills or exact intrabar sequencing.
 - Added the independent cross-asset data inventory and fixed 5m MNQ continuation handoff/runner/results/ledger. The EMA20 reclaim rule increased frequency to 4.28 trades/week but returned 70.40% wins, PF 0.804, -$30,145, and $32,580 daily DD; it is rejected. Inventory finds no later untouched NQ/MNQ 1m-or-finer holdout.
 - Current candidate Pine SHA-256: `b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b`. No raw market bars are added to the repo.
+
+
+### 2026-12-22 12:37 UTC — continuation artifact line-ending regression
+
+- The published continuation runner initially regenerated its trade ledger with CRLF despite the committed ledger being LF, making `git diff --check` report every row after a replay. Added a red/green regression covering both the writer configuration and generated artifact, then set `csv.DictWriter(lineterminator="\n")`. Replayed the runner; the ledger now stays LF and both regressions pass. This is output formatting only; metrics and trade ledger values are unchanged.
+- Final test count is now 11/11. Current continuation runner SHA-256 `6c25c7dfc052213422ec0eb73ef10a9642ae73965589ba75480846c7a93874bd`, result JSON SHA-256 `bbb1b8713af542ce303b2c943da5c3dd09404136df90b87436f4a5b5dcd0c30f`, ledger SHA-256 `66386584568b63802ee6b90688398d72d86458b2e1c77c8176530d75ab0376a4`.

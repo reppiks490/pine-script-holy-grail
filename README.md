@@ -47,3 +47,10 @@ The compact Free-plan 1-minute Supertrend candidate, 4,800-case base screen, and
 ## Cross-asset breadth audit correction — 2026-12-22
 
 The earlier 3-of-6/4-of-6 stock-breadth result that appeared to show a perfect short holdout and PF 10.66 has now been replayed from the pinned stock CSV members with completed-bar joins. It returns 14/17 wins (82.4%, PF 1.463) for 3-of-6; training is 9/12 (75.0%, PF 0.941), and the later slice is only 5/5. The 4-of-6 version returns 11/15 wins and PF 0.998. The original code/result artifact was not retained, so the earlier high-score figures are unverified. See the [reproducible audit](handoffs/2026-12-22_nq_1m_bats_breadth_audit.md).
+
+
+## Independent recent-feed 1m stress update — 2026-12-22
+
+The frozen 1m Supertrend(14, 3.5) / 20m-HA gate, TP20, risk-cap80 profile returned 5/6 wins (83.33%), PF 1.223, +$360, and $1,615 max trade-close drawdown on six separate Yahoo NQ=F RTH sessions. The predeclared Globex-direction gate retained 3/3 target winners but had complete 18:00–08:30 context on only three of six sessions; the next partial week had no trade. A 20-point risk cap lowered recent-sample drawdown to $415 and raised PF to 4.759, but the same fixed signals fell to 9/16 wins (56.25%) on the already-screened September NQ1! tape. No default changed. These short, different-source samples do not establish the requested long-run edge.
+
+See the [frozen risk-cap and Globex handoff](handoffs/2026-12-22_frozen_risk_cap_and_globex_update.md), [fixed Yahoo replay](handoffs/2026-12-22_nq_yahoo_1m_fixed_replay.md), [Globex replay](handoffs/2026-12-22_nq_yahoo_1m_globex_filter.md), and the [risk-cap results](research/risk_cap_sensitivity_20261222.json). The Pine candidate remains uncompiled in TradingView.

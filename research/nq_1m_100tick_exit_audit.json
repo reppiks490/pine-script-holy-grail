@@ -1,0 +1,277 @@
+{
+  "study": "Frozen 1m NQ ICARUS candidate. Partial 100-tick execution audit on development data.",
+  "inputs": {
+    "atr": 14,
+    "factor": 3.5,
+    "gate": "confirmed native 20m HA",
+    "target_points": 20,
+    "cap_points": 80,
+    "spacing_minutes": 360,
+    "contracts": 1,
+    "tick_size": 0.25,
+    "fee_per_side_usd": 2.5,
+    "slippage_ticks": 2,
+    "point_value": 20.0
+  },
+  "sources": [
+    {
+      "file": "icarus_free_1m_supertrend_candidate.pine",
+      "sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f"
+    },
+    {
+      "file": "user_nq_chart_exports/NQ1!_1_3.csv",
+      "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d"
+    },
+    {
+      "file": "user_nq_chart_exports/NQ1!_9.csv",
+      "sha256": "791b48fbe0c50397537d39c25a91fd509093fb722ba4835cc3abc739c8f6817c"
+    },
+    {
+      "file": "user_nq_chart_exports/NQ1!_60.csv",
+      "sha256": "0d78edafee6ed71b5ecb8b6b72179531deb4447755f15cb3d77ad9631c9326e5"
+    },
+    {
+      "file": "user_nq_tick_exports/NQ_100tick.csv",
+      "sha256": "ec0cc7561c5d64522927565e631cb84e3b2e1f6aac08e72d619a8c0291597b12"
+    },
+    {
+      "file": "icarus_1m_st_mtf_grid.py",
+      "sha256": "2775d04edf7d405f1888c17f6a4c16d804934ec6647ffd990c8e0e6644901bf4"
+    },
+    {
+      "file": "nq_1m_supertrend_ride_research.py",
+      "sha256": "eaf484b9d726409f4230e863ad866676ab2a4021b9dc6ad87d0dcb99e658bf4f"
+    }
+  ],
+  "tick_export": {
+    "rows": 40003,
+    "first_start_et": "2026-09-03T10:31:35.523020-04:00",
+    "last_start_et": "2026-09-22T02:05:57.166001-04:00"
+  },
+  "coverage": {
+    "whole_minute_start_et": "2026-09-03T10:32:00-04:00",
+    "whole_minute_end_exclusive_et": "2026-09-21T21:48:00-04:00",
+    "first_rth_open_et": "2026-09-03T10:32:00-04:00",
+    "last_rth_close_et": "2026-09-21T16:00:00-04:00",
+    "rth_dates": 13,
+    "full_390_minute_dates": 11,
+    "rth_totals": {
+      "minutes": 4828,
+      "starts": 27917,
+      "contained": 23158,
+      "minutes_with_contained": 4466,
+      "possible_crossers_excluded": 4759,
+      "naive_start_bucket_out_of_range": 1488,
+      "assumed_end_timestamp_out_of_range": 1329,
+      "contained_out_of_range": 0,
+      "contained_exact_ohlc": 9
+    },
+    "rth_by_date": {
+      "2026-09-03": {
+        "minutes": 328,
+        "starts": 1748,
+        "contained": 1420,
+        "minutes_with_contained": 325,
+        "possible_crossers_excluded": 328,
+        "naive_start_bucket_out_of_range": 90,
+        "assumed_end_timestamp_out_of_range": 89,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-04": {
+        "minutes": 390,
+        "starts": 2437,
+        "contained": 2047,
+        "minutes_with_contained": 388,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 100,
+        "assumed_end_timestamp_out_of_range": 99,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 1
+      },
+      "2026-09-07": {
+        "minutes": 210,
+        "starts": 183,
+        "contained": 38,
+        "minutes_with_contained": 32,
+        "possible_crossers_excluded": 145,
+        "naive_start_bucket_out_of_range": 106,
+        "assumed_end_timestamp_out_of_range": 15,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-08": {
+        "minutes": 390,
+        "starts": 2533,
+        "contained": 2143,
+        "minutes_with_contained": 385,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 107,
+        "assumed_end_timestamp_out_of_range": 106,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-09": {
+        "minutes": 390,
+        "starts": 2409,
+        "contained": 2019,
+        "minutes_with_contained": 377,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 105,
+        "assumed_end_timestamp_out_of_range": 101,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-10": {
+        "minutes": 390,
+        "starts": 2738,
+        "contained": 2348,
+        "minutes_with_contained": 387,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 109,
+        "assumed_end_timestamp_out_of_range": 108,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-11": {
+        "minutes": 390,
+        "starts": 2504,
+        "contained": 2114,
+        "minutes_with_contained": 376,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 123,
+        "assumed_end_timestamp_out_of_range": 117,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-14": {
+        "minutes": 390,
+        "starts": 1440,
+        "contained": 1054,
+        "minutes_with_contained": 308,
+        "possible_crossers_excluded": 386,
+        "naive_start_bucket_out_of_range": 155,
+        "assumed_end_timestamp_out_of_range": 117,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 1
+      },
+      "2026-09-15": {
+        "minutes": 390,
+        "starts": 1876,
+        "contained": 1486,
+        "minutes_with_contained": 364,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 128,
+        "assumed_end_timestamp_out_of_range": 122,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 2
+      },
+      "2026-09-16": {
+        "minutes": 390,
+        "starts": 2989,
+        "contained": 2599,
+        "minutes_with_contained": 365,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 119,
+        "assumed_end_timestamp_out_of_range": 110,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 0
+      },
+      "2026-09-17": {
+        "minutes": 390,
+        "starts": 2216,
+        "contained": 1826,
+        "minutes_with_contained": 384,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 111,
+        "assumed_end_timestamp_out_of_range": 111,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 1
+      },
+      "2026-09-18": {
+        "minutes": 390,
+        "starts": 2302,
+        "contained": 1912,
+        "minutes_with_contained": 386,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 116,
+        "assumed_end_timestamp_out_of_range": 115,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 2
+      },
+      "2026-09-21": {
+        "minutes": 390,
+        "starts": 2542,
+        "contained": 2152,
+        "minutes_with_contained": 389,
+        "possible_crossers_excluded": 390,
+        "naive_start_bucket_out_of_range": 119,
+        "assumed_end_timestamp_out_of_range": 119,
+        "contained_out_of_range": 0,
+        "contained_exact_ohlc": 2
+      }
+    }
+  },
+  "audit": {
+    "dual_touch_minutes": 0,
+    "contained_target": 11,
+    "contained_stop": 0,
+    "fallback_target": 0,
+    "fallback_stop": 1,
+    "fallback_no_contained_bars": 1,
+    "first_bar_stop_differs_from_fill_based": 10,
+    "active_minutes": 120,
+    "active_minutes_with_contained": 70,
+    "active_minutes_exact_high_low": 34,
+    "first_contained_hit_through_target": 10,
+    "any_contained_through_target": 11
+  },
+  "matches_archived_1m_replay": true,
+  "exit_minutes_without_contained_bars_et": [
+    "2026-09-07T10:38:00-04:00"
+  ],
+  "baseline_1m": {
+    "sessions": 13,
+    "trades": 12,
+    "trades_per_session": 0.9230769230769231,
+    "trades_per_5_sessions": 4.615384615384615,
+    "wins": 11,
+    "losses": 1,
+    "win_rate_pct": 91.66666666666667,
+    "net_usd": 3995.0,
+    "expectancy_usd_per_trade": 332.9166666666667,
+    "profit_factor": 12.414285714285715,
+    "average_win_usd": 395.0,
+    "average_loss_usd": -350.0,
+    "max_trade_close_drawdown_usd": 350.0,
+    "exit_reasons": {
+      "target": 11,
+      "stop": 1
+    }
+  },
+  "partial_100tick_with_1m_fallback": {
+    "sessions": 13,
+    "trades": 12,
+    "trades_per_session": 0.9230769230769231,
+    "trades_per_5_sessions": 4.615384615384615,
+    "wins": 11,
+    "losses": 1,
+    "win_rate_pct": 91.66666666666667,
+    "net_usd": 3995.0,
+    "expectancy_usd_per_trade": 332.9166666666667,
+    "profit_factor": 12.414285714285715,
+    "average_win_usd": 395.0,
+    "average_loss_usd": -350.0,
+    "max_trade_close_drawdown_usd": 350.0,
+    "exit_reasons": {
+      "target": 11,
+      "stop": 1
+    }
+  },
+  "changed_trades_at_minute_precision": 0,
+  "limitations": [
+    "100-tick OHLC aggregates are not trade-by-trade NQ tape. Exact fills and queue position are unobserved.",
+    "Only bars with the next timestamp inside the same minute qualify. Missing triggers use 1m OHLC. Dual touches use stop first.",
+    "September inputs participated in selection. No independent returns, native TradingView parity or live performance inferred."
+  ]
+}

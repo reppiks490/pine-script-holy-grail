@@ -34,6 +34,18 @@ The lowest cap reduces drawdown on the recent feed and badly reduces win rate on
 
 At TP20 / risk cap80, adding a 60-minute standard-candle gate changed the September tape to 11/11 winners and +$4,345, with PF undefined because it had no losing trades. On the separate Yahoo tape it produced 3/4 wins, PF 0.734 and -$430. Combining 10m and 20m HA gates plus 60m standard yielded 9/9 wins on the September tape but only three trades per five sessions; the same combined gate returned 3/4 wins and -$430 on Yahoo. These small samples do not establish a stable filter.
 
+The separate 10m PULSE Evolved / Standard-OHLC lead was also replayed on the two-year MNQ 5m tape, with only the stop input varied. This feed has no 2m bars, so it uses neutral 2m context and is a stress test rather than an exact reproduction of the reported 10m run.
+
+| Stop | Trades | Win rate | PF | Net | Max DD | Late-half win rate / PF / net |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 20 points | 425 | 60.00% | 0.922 | -$5,525 | $10,915 | 60.40% / 0.937 / -$2,090 |
+| 40 points | 479 | 75.99% | 1.004 | +$385 | $9,445 | 74.79% / 0.939 / -$2,905 |
+| 60 points | 486 | 81.89% | 0.978 | -$2,245 | $11,790 | 82.16% / 0.990 / -$485 |
+| 80 points | 490 | 84.08% | 0.895 | -$12,295 | $16,805 | 83.82% / 0.855 / -$8,735 |
+| 100 points | 488 | 86.48% | 0.951 | -$5,585 | $17,900 | 85.42% / 0.872 / -$7,645 |
+
+None of these stop caps met the requested accuracy and profitability together. The 40-point cap was nearly break-even overall. Wider caps increased win rate while keeping PF below one and producing large drawdowns.
+
 ## Higher-resolution check
 
 The local 1-second NQ OHLC export covers one complete RTH session. The frozen candidate made one trade; the 1-second replay confirmed the same 20-point target and +$395 net as the 1-minute replay, with a more precise exit timestamp. The file contains 51,828 bars and only 44–60 one-second bars per minute. It is sparse OHLC, not a continuous transaction feed. The individual-tick export covers about five minutes outside RTH. Neither source proves a top/bottom tick fill or queue priority.
@@ -50,4 +62,4 @@ The local 1-second NQ OHLC export covers one complete RTH session. The frozen ca
 
 No setting in this follow-up supports a long-run claim of 92% accuracy, at least three trades every week, PF 9, or 9:1 profit-to-loss quality. The compact candidate remains experimental and has not been compiled or run in TradingView. No Pine default is changed from these short, conflicting samples.
 
-Reproducible local outputs: /workspace/nq_1m_20mha_cap_sensitivity.py and its JSON, /workspace/nq_1m_gate_sensitivity.py and its JSON, and /workspace/nq_1m_candidate_1s_overlap_replay.json. Raw user data remains outside this repository.
+Reproducible local outputs: /workspace/nq_1m_20mha_cap_sensitivity.py and its JSON, /workspace/nq_1m_gate_sensitivity.py and its JSON, /workspace/nq_1m_candidate_1s_overlap_replay.json, and /workspace/mnq_pulse_stop_cap_sweep.py plus its JSON/Markdown outputs. Raw user data remains outside this repository.

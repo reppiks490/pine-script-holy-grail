@@ -1,0 +1,179 @@
+{
+  "study": "Frozen 20m HA lead on independent Yahoo NQ=F 1m snapshot; no tuning",
+  "profile": {
+    "entry": "confirmed 1m Supertrend flip; next 1m open",
+    "base_supertrend_atr": 14,
+    "base_supertrend_factor": 3.5,
+    "htf_gate": "20m Heikin-Ashi Supertrend direction must match entry; 20m HA reconstructed from this 1m standard-OHLC tape",
+    "htf_supertrend_atr": 14,
+    "htf_supertrend_factor": 3.5,
+    "htf_aggregation": "UTC epoch-aligned 20m bins; use only the most recent 20m bar whose end is at or before the 1m bar open",
+    "target_points": 20,
+    "initial_risk_cap_points": 80,
+    "trail": "1m Supertrend line, updated from each completed bar for the next bar",
+    "minimum_entry_spacing_minutes": 360,
+    "session": "RTH only, 09:30\u201316:00 America/New_York; flatten at last observed RTH bar",
+    "same_bar_priority": "stop before target",
+    "contracts": 1,
+    "point_value_usd_per_point": 20,
+    "commission_usd_per_side": 2.5,
+    "market_fill_slippage_ticks_per_side": 2,
+    "take_profit_fill": "resting limit at target, no exit slippage"
+  },
+  "source": {
+    "path": "/workspace/nq_yahoo_NQF_1m_2026-12-14_to_latest.csv",
+    "archive_member": "Yahoo Finance Chart API: symbol NQ=F, interval=1m, range=8d",
+    "sha256": "0dfa8911343390c89ea82b1e904981b4f5118519ac6a9b878bfe61a7c30d9ed0",
+    "rows": 8298,
+    "first_utc": "2026-12-14T05:00:00+00:00",
+    "last_utc": "2026-12-22T06:42:00+00:00",
+    "median_gap_seconds": 60,
+    "max_gap_seconds": 177060,
+    "duplicate_timestamps": 0,
+    "non_monotone_timestamps": 0,
+    "ohlc_violations": 0,
+    "off_nq_tick_ohlc_values": 0,
+    "raw_response_sha256": "6097e3b9f91a4029d936aa275401a85e83153c9b6896698e3507327515476557",
+    "capture_note": "Fetched 2026-12-22 UTC; minute-aligned rows retained; incomplete/misaligned timestamps filtered; exact final bar 06:42 UTC.",
+    "provider_meta_timezone": "America/New_York"
+  },
+  "coverage": {
+    "first_utc": "2026-12-14T05:00:00+00:00",
+    "last_utc": "2026-12-22T06:42:00+00:00",
+    "rth_sessions_et": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "number_of_rth_sessions": 6
+  },
+  "metrics_all": {
+    "sessions": 6,
+    "trades": 6,
+    "trades_per_session": 1.0,
+    "trades_per_5_sessions": 5.0,
+    "wins": 5,
+    "losses": 1,
+    "win_rate_pct": 83.33333333333333,
+    "net_usd": 360.0,
+    "expectancy_usd_per_trade": 60.0,
+    "profit_factor": 1.2229102167182662,
+    "average_win_usd": 395.0,
+    "average_loss_usd": -1615.0,
+    "max_trade_close_drawdown_usd": 1615.0,
+    "exit_reasons": {
+      "stop": 1,
+      "target": 5
+    }
+  },
+  "calendar_weeks": {
+    "2026-W51": {
+      "trades": 5,
+      "wins": 4,
+      "losses": 1,
+      "net_usd": -35.0,
+      "sessions": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18"
+      ],
+      "win_rate_pct": 80.0
+    },
+    "2026-W52": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "net_usd": 395.0,
+      "sessions": [
+        "2026-12-21"
+      ],
+      "win_rate_pct": 100.0
+    }
+  },
+  "trades": [
+    {
+      "side": "short",
+      "entry_et": "2026-12-14T09:59:00-05:00",
+      "exit_et": "2026-12-14T10:02:00-05:00",
+      "entry_price": 26563.0,
+      "exit_price": 26643.5,
+      "exit_reason": "stop",
+      "gross_points": -80.5,
+      "net_points_after_costs": -80.75,
+      "net_usd": -1615.0,
+      "win": false
+    },
+    {
+      "side": "long",
+      "entry_et": "2026-12-15T10:24:00-05:00",
+      "exit_et": "2026-12-15T10:24:00-05:00",
+      "entry_price": 26359.5,
+      "exit_price": 26379.5,
+      "exit_reason": "target",
+      "gross_points": 20.0,
+      "net_points_after_costs": 19.75,
+      "net_usd": 395.0,
+      "win": true
+    },
+    {
+      "side": "long",
+      "entry_et": "2026-12-16T10:06:00-05:00",
+      "exit_et": "2026-12-16T10:06:00-05:00",
+      "entry_price": 26330.25,
+      "exit_price": 26350.25,
+      "exit_reason": "target",
+      "gross_points": 20.0,
+      "net_points_after_costs": 19.75,
+      "net_usd": 395.0,
+      "win": true
+    },
+    {
+      "side": "long",
+      "entry_et": "2026-12-17T12:42:00-05:00",
+      "exit_et": "2026-12-17T12:49:00-05:00",
+      "entry_price": 27563.0,
+      "exit_price": 27583.0,
+      "exit_reason": "target",
+      "gross_points": 20.0,
+      "net_points_after_costs": 19.75,
+      "net_usd": 395.0,
+      "win": true
+    },
+    {
+      "side": "long",
+      "entry_et": "2026-12-18T10:23:00-05:00",
+      "exit_et": "2026-12-18T10:24:00-05:00",
+      "entry_price": 27728.0,
+      "exit_price": 27748.0,
+      "exit_reason": "target",
+      "gross_points": 20.0,
+      "net_points_after_costs": 19.75,
+      "net_usd": 395.0,
+      "win": true
+    },
+    {
+      "side": "short",
+      "entry_et": "2026-12-21T11:16:00-05:00",
+      "exit_et": "2026-12-21T11:18:00-05:00",
+      "entry_price": 28056.75,
+      "exit_price": 28036.75,
+      "exit_reason": "target",
+      "gross_points": 20.0,
+      "net_points_after_costs": 19.75,
+      "net_usd": 395.0,
+      "win": true
+    }
+  ],
+  "limits": [
+    "Separate short recent vendor/sample period; not continuous with the September NQ1! tape.",
+    "Only six completed RTH sessions are in this snapshot, so calendar-week frequency and win-rate estimates are highly uncertain.",
+    "Yahoo NQ=F contract/roll construction was not independently established.",
+    "OHLC-based stop/target simulation cannot resolve intrabar ordering beyond the conservative stop-first rule."
+  ],
+  "trade_timestamp_note": "ET timestamps are the 1-minute bar opening timestamps; bracket exits are intrabar touches within the named bar and do not reveal the exact fill time."
+}

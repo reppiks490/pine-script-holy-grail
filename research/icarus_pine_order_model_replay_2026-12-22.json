@@ -9,7 +9,8 @@
     "cooldown_minutes": 360,
     "entry_chart_session": "RTH bars only; extended-hours data supplies 1m and HTF signal context",
     "early_close_overrides_et": {
-      "2026-09-07": "13:00"
+      "2026-09-07": "13:00",
+      "2026-11-27": "13:00"
     }
   },
   "costs": {
@@ -68,7 +69,7 @@
       "archive_path": "user_multi_chart_exports.zip",
       "archive_sha256": "f003a8f6b045adecc1c89e44ce02b2154a98734f1b34d56f1e34a44c014a1444"
     },
-    "pine_source_sha256": "d6671bbad0908c7a7303b41f3850c5c4e66b3558af28159c434bfb94a76fcc29",
+    "pine_source_sha256": "d504a7f55fc34fab7ea20ccf43a7c0459a727edc45028862187397377427c33b",
     "simulator_sha256": "54dc635a18e43f668c91d22dc6859f00b1ce346103fd7f0509f67264a20a89a7",
     "signal_builder_sha256": "2775d04edf7d405f1888c17f6a4c16d804934ec6647ffd990c8e0e6644901bf4"
   },

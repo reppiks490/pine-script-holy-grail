@@ -1,0 +1,175 @@
+{
+  "kaggle": {
+    "development/mnq_1m.csv": {
+      "complete_390min_rth_dates": 289,
+      "first_utc": "2024-09-15 22:00:00+00:00",
+      "last_utc": "2025-11-12 23:59:00+00:00",
+      "rows": 411252,
+      "rth_dates": 299,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "cad4660172dc2fd99eaa1baf9f9aff21adf60e433494f5ad9f7a6338d2314292"
+    },
+    "development/nq_1m.csv": {
+      "complete_390min_rth_dates": 306,
+      "first_utc": "2024-09-15 22:00:00+00:00",
+      "last_utc": "2025-12-12 01:51:00+00:00",
+      "rows": 439166,
+      "rth_dates": 320,
+      "rth_internal_missing_minutes": 5,
+      "sha256": "5e8198dc553ee962ed8a9f1e9f29bcf2df1d5b94e647d4323e6e7fa89c1995aa"
+    },
+    "sealed/mnq_1m.csv": {
+      "complete_390min_rth_dates": 453,
+      "first_utc": "2022-11-16 23:00:00+00:00",
+      "last_utc": "2024-09-13 20:59:00+00:00",
+      "rows": 646633,
+      "rth_dates": 471,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "7af6124256967004f05e62095f16e2662fb2b95b741582fec6f0073e61c9e33a"
+    },
+    "sealed/nq_1m.csv": {
+      "complete_390min_rth_dates": 423,
+      "first_utc": "2022-12-26 23:00:00+00:00",
+      "last_utc": "2024-09-13 20:59:00+00:00",
+      "rows": 609409,
+      "rth_dates": 444,
+      "rth_internal_missing_minutes": 25,
+      "sha256": "135cac62da63536d0afbd6459b9292434df7e3defcccaa9e5b2b1cb0596fd40b"
+    }
+  },
+  "mbo": {
+    "mbo_0824/nq_1m.csv": {
+      "complete_390min_rth_dates": 1,
+      "first_utc": "2026-08-23 22:00:00+00:00",
+      "last_utc": "2026-08-24 20:59:00+00:00",
+      "rows": 1380,
+      "rth_dates": 1,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "ff6b59926cf1931d20e716a00ea72d4a1eccb321d85c0a5f1a0ff7202d13eddc"
+    },
+    "mbo_0824/nq_trades.csv": {
+      "rows": 368559,
+      "sha256": "0a984a85554ab9a9d7085c16f638bba2b0c0be8475f3e1ba90859d0d7ad6b152"
+    }
+  },
+  "minutes": {
+    "replay26/minutes/es_1m.csv": {
+      "complete_390min_rth_dates": 171,
+      "first_utc": "2026-01-01 23:00:00+00:00",
+      "last_utc": "2026-09-11 20:59:00+00:00",
+      "rows": 244842,
+      "rth_dates": 178,
+      "rth_internal_missing_minutes": 11,
+      "sha256": "6693c5f442174afe74992c1aba9b7f5f59120ca9109e77670b0cbe9ce17508e4"
+    },
+    "replay26/minutes/nq_1m.csv": {
+      "complete_390min_rth_dates": 170,
+      "first_utc": "2026-01-01 23:00:00+00:00",
+      "last_utc": "2026-09-11 20:59:00+00:00",
+      "rows": 244792,
+      "rth_dates": 178,
+      "rth_internal_missing_minutes": 10,
+      "sha256": "fb090d4cdc1f1c19306050f8589d62d12a66b7575961e51da23717f961808ca2"
+    }
+  },
+  "paired22": {
+    "paired22/es_1m.csv": {
+      "complete_390min_rth_dates": 250,
+      "first_utc": "2022-01-02 23:00:00+00:00",
+      "last_utc": "2022-12-30 21:59:00+00:00",
+      "rows": 354009,
+      "rth_dates": 258,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "6dbc25c9f288ee43eb86b69445584106ce075b505ddb1b6be4892714476b4cce"
+    },
+    "paired22/nq_1m.csv": {
+      "complete_390min_rth_dates": 250,
+      "first_utc": "2022-01-02 23:00:00+00:00",
+      "last_utc": "2022-12-30 21:59:00+00:00",
+      "rows": 354000,
+      "rth_dates": 258,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "55ef4fa278c32a6c155ba08a5ff0bff3e0f8ed0dcd4759cb49a2f9fa7368ad15"
+    }
+  },
+  "seconds": {
+    "replay26/seconds/es_1m.csv": {
+      "complete_390min_rth_dates": 152,
+      "first_utc": "2026-01-01 23:00:00+00:00",
+      "last_utc": "2026-08-11 23:59:00+00:00",
+      "rows": 216489,
+      "rth_dates": 157,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "cd10ac4d0d28751674778f161f498584e083158b113b8cf912b5d97f4e56c5c3"
+    },
+    "replay26/seconds/nq_1m.csv": {
+      "complete_390min_rth_dates": 152,
+      "first_utc": "2026-01-01 23:00:00+00:00",
+      "last_utc": "2026-08-11 23:59:00+00:00",
+      "rows": 216431,
+      "rth_dates": 157,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "a87f3054bf60f374b6a2e5eaa8c8f742015d783f5b3c6d2541ba82971b1c03fc"
+    }
+  },
+  "summer": {
+    "replay26/summer/nq_1m.csv": {
+      "complete_390min_rth_dates": 37,
+      "first_utc": "2026-06-30 22:00:00+00:00",
+      "last_utc": "2026-08-21 20:59:00+00:00",
+      "rows": 52079,
+      "rth_dates": 38,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "7408fa81ff0af2a6aab945e49a33b6b83ab37d7bb0cade9475160eca05e52f18"
+    }
+  },
+  "ticks": {
+    "replay26/ticks/es_1m.csv": {
+      "complete_390min_rth_dates": 59,
+      "first_utc": "2026-09-07 15:00:00+00:00",
+      "last_utc": "2026-12-21 21:59:00+00:00",
+      "rows": 90829,
+      "rth_dates": 67,
+      "rth_internal_missing_minutes": 88,
+      "sha256": "f7f6142fcf4919375d0da98087ae03aa3e9c84fd5a4108fe38e89828bd677e85"
+    },
+    "replay26/ticks/nq_1m.csv": {
+      "complete_390min_rth_dates": 60,
+      "first_utc": "2026-09-06 22:00:00+00:00",
+      "last_utc": "2026-12-21 21:59:00+00:00",
+      "rows": 93271,
+      "rth_dates": 68,
+      "rth_internal_missing_minutes": 102,
+      "sha256": "5fd812a882f561a64e47c8914c99c7cb31b71f7ad85cdc733b69eef7e6d50b7c"
+    }
+  },
+  "topstep": {
+    "replay26/topstep/es_1m.csv": {
+      "complete_390min_rth_dates": 59,
+      "first_utc": "2026-01-20 15:58:00+00:00",
+      "last_utc": "2026-04-15 23:29:00+00:00",
+      "rows": 83924,
+      "rth_dates": 61,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "d3aed51071774b6b48ff96d012653dde27a0a067354eaa9ef2f48d770bf7bf4e"
+    },
+    "replay26/topstep/mnq_1m.csv": {
+      "complete_390min_rth_dates": 60,
+      "first_utc": "2026-01-20 13:27:00+00:00",
+      "last_utc": "2026-04-15 23:29:00+00:00",
+      "rows": 84075,
+      "rth_dates": 61,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "3fab27552306e9f118d65c2bd240ab8c6e6200df2ddf92a0abb78d15645414b4"
+    },
+    "replay26/topstep/nq_1m.csv": {
+      "complete_390min_rth_dates": 59,
+      "first_utc": "2026-01-20 15:56:00+00:00",
+      "last_utc": "2026-04-15 23:29:00+00:00",
+      "rows": 83918,
+      "rth_dates": 61,
+      "rth_internal_missing_minutes": 0,
+      "sha256": "be3ebaf7141b9c5c81538f68ff1b3c038e860c51590a56c31fc48663a3345987"
+    }
+  }
+}

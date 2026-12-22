@@ -30,7 +30,7 @@ OUTPUT = Path(__file__).resolve().parent / "icarus_pine_order_model_replay_2026-
 HANDOFF = Path(__file__).resolve().parents[1] / "handoffs/2026-12-22_pine_order_model_finalist_replay.md"
 START_EQUITY = 100_000.0
 SESSIONS_PER_YEAR = 252
-EARLY_CLOSES = {date(2026, 9, 7): 13 * 60}
+EARLY_CLOSES = {date(2026, 9, 7): 13 * 60, date(2026, 11, 27): 13 * 60}
 
 
 def sha256(path: Path) -> str:

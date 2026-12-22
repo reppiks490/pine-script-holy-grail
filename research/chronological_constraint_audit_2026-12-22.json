@@ -1,0 +1,236 @@
+{
+  "status": "recount_of_previously_screened_development_grid",
+  "interpretation": "Counts describe settings already selected from a short 16-session NQ sample. The 5-session later split was previously examined during development and is not an untouched final test. A normalized five-session pace does not prove at least three trades in every calendar week.",
+  "criteria": {
+    "chronological_splits": {
+      "sessions": 16,
+      "train_sessions": 11,
+      "holdout_sessions": 5,
+      "train_last": "2026-09-14",
+      "holdout_first": "2026-09-15",
+      "holdout_last": "2026-09-21"
+    },
+    "pace_floor": "at least 3 trades per 5 observed RTH sessions in both splits",
+    "profit_factor_floor": 2.1,
+    "accuracy_floors_pct": [
+      80.0,
+      85.0,
+      90.0,
+      92.0,
+      95.0
+    ],
+    "split_metrics_required_individually": true
+  },
+  "input": {
+    "grid_path": "/workspace/pine-script-holy-grail/research/icarus_1m_st_mtf_grid_14400.csv.gz",
+    "grid_sha256": "3c2de750dc32c68bb5d27167b2dda5b0f0c28ed11addd68a0ef3aa6610c7851f",
+    "summary_path": "/workspace/pine-script-holy-grail/research/icarus_1m_st_mtf_grid_14400_summary.json",
+    "summary_sha256": "e67fc4c0ca40e2d47eb74e3f752afd7b707227058a27819e5ab3275cb03d55f6",
+    "rows": 14400
+  },
+  "counts": {
+    "all_rows": 14400,
+    "pace_at_least_3_per_5_sessions_both_splits": 13720,
+    "pace_and_profit_factor_over_1_both_splits": 1447,
+    "joint_accuracy_pf_pace": {
+      "accuracy_at_least_80_pct_pf_at_least_2_1_pace_at_least_3": 41,
+      "accuracy_at_least_85_pct_pf_at_least_2_1_pace_at_least_3": 5,
+      "accuracy_at_least_90_pct_pf_at_least_2_1_pace_at_least_3": 0,
+      "accuracy_at_least_92_pct_pf_at_least_2_1_pace_at_least_3": 0,
+      "accuracy_at_least_95_pct_pf_at_least_2_1_pace_at_least_3": 0
+    }
+  },
+  "all_candidates_at_least_85_pct_pf_2_1_and_pace_3": [
+    {
+      "config": {
+        "atr_length": 10,
+        "factor": 3.5,
+        "gate": "none",
+        "target_points": 15.0,
+        "risk_cap_points": 80.0,
+        "cooldown_minutes": 240
+      },
+      "train": {
+        "trades": 20,
+        "wins": 18,
+        "win_rate_pct": 90.0,
+        "wilson_95_lower_pct": 69.89663547715128,
+        "trades_per_5_sessions": 9.090909090909092,
+        "profit_factor": 7.640287769784172,
+        "net_usd": 4615.0,
+        "max_trade_close_drawdown_usd": 365.0
+      },
+      "holdout": {
+        "trades": 8,
+        "wins": 7,
+        "win_rate_pct": 87.5,
+        "wilson_95_lower_pct": 52.911181778714656,
+        "trades_per_5_sessions": 8.0,
+        "profit_factor": 2.1758241758241756,
+        "net_usd": 1070.0,
+        "max_trade_close_drawdown_usd": 910.0
+      },
+      "all_sessions": {
+        "trades": 28,
+        "wins": 25,
+        "win_rate_pct": 89.28571428571429,
+        "profit_factor": 4.542056074766355,
+        "net_usd": 5685.0,
+        "max_trade_close_drawdown_usd": 910.0
+      }
+    },
+    {
+      "config": {
+        "atr_length": 10,
+        "factor": 3.5,
+        "gate": "none",
+        "target_points": 15.0,
+        "risk_cap_points": 100.0,
+        "cooldown_minutes": 240
+      },
+      "train": {
+        "trades": 20,
+        "wins": 18,
+        "win_rate_pct": 90.0,
+        "wilson_95_lower_pct": 69.89663547715128,
+        "trades_per_5_sessions": 9.090909090909092,
+        "profit_factor": 7.640287769784172,
+        "net_usd": 4615.0,
+        "max_trade_close_drawdown_usd": 365.0
+      },
+      "holdout": {
+        "trades": 8,
+        "wins": 7,
+        "win_rate_pct": 87.5,
+        "wilson_95_lower_pct": 52.911181778714656,
+        "trades_per_5_sessions": 8.0,
+        "profit_factor": 2.1758241758241756,
+        "net_usd": 1070.0,
+        "max_trade_close_drawdown_usd": 910.0
+      },
+      "all_sessions": {
+        "trades": 28,
+        "wins": 25,
+        "win_rate_pct": 89.28571428571429,
+        "profit_factor": 4.542056074766355,
+        "net_usd": 5685.0,
+        "max_trade_close_drawdown_usd": 910.0
+      }
+    },
+    {
+      "config": {
+        "atr_length": 10,
+        "factor": 3.5,
+        "gate": "none",
+        "target_points": 15.0,
+        "risk_cap_points": 60.0,
+        "cooldown_minutes": 240
+      },
+      "train": {
+        "trades": 20,
+        "wins": 17,
+        "win_rate_pct": 85.0,
+        "wilson_95_lower_pct": 63.9581135259243,
+        "trades_per_5_sessions": 9.090909090909092,
+        "profit_factor": 2.6256544502617802,
+        "net_usd": 3105.0,
+        "max_trade_close_drawdown_usd": 1580.0
+      },
+      "holdout": {
+        "trades": 8,
+        "wins": 7,
+        "win_rate_pct": 87.5,
+        "wilson_95_lower_pct": 52.911181778714656,
+        "trades_per_5_sessions": 8.0,
+        "profit_factor": 2.1758241758241756,
+        "net_usd": 1070.0,
+        "max_trade_close_drawdown_usd": 910.0
+      },
+      "all_sessions": {
+        "trades": 28,
+        "wins": 24,
+        "win_rate_pct": 85.71428571428571,
+        "profit_factor": 2.480496453900709,
+        "net_usd": 4175.0,
+        "max_trade_close_drawdown_usd": 1580.0
+      }
+    },
+    {
+      "config": {
+        "atr_length": 14,
+        "factor": 4.0,
+        "gate": "none",
+        "target_points": 20.0,
+        "risk_cap_points": 80.0,
+        "cooldown_minutes": 240
+      },
+      "train": {
+        "trades": 20,
+        "wins": 17,
+        "win_rate_pct": 85.0,
+        "wilson_95_lower_pct": 63.9581135259243,
+        "trades_per_5_sessions": 9.090909090909092,
+        "profit_factor": 2.5727969348659006,
+        "net_usd": 4105.0,
+        "max_trade_close_drawdown_usd": 1615.0
+      },
+      "holdout": {
+        "trades": 7,
+        "wins": 6,
+        "win_rate_pct": 85.71428571428571,
+        "wilson_95_lower_pct": 48.68721707256811,
+        "trades_per_5_sessions": 7.0,
+        "profit_factor": 2.1160714285714284,
+        "net_usd": 1250.0,
+        "max_trade_close_drawdown_usd": 1120.0
+      },
+      "all_sessions": {
+        "trades": 27,
+        "wins": 23,
+        "win_rate_pct": 85.18518518518519,
+        "profit_factor": 2.435656836461126,
+        "net_usd": 5355.0,
+        "max_trade_close_drawdown_usd": 1615.0
+      }
+    },
+    {
+      "config": {
+        "atr_length": 14,
+        "factor": 4.0,
+        "gate": "none",
+        "target_points": 20.0,
+        "risk_cap_points": 100.0,
+        "cooldown_minutes": 240
+      },
+      "train": {
+        "trades": 20,
+        "wins": 17,
+        "win_rate_pct": 85.0,
+        "wilson_95_lower_pct": 63.9581135259243,
+        "trades_per_5_sessions": 9.090909090909092,
+        "profit_factor": 2.2308970099667773,
+        "net_usd": 3705.0,
+        "max_trade_close_drawdown_usd": 2015.0
+      },
+      "holdout": {
+        "trades": 7,
+        "wins": 6,
+        "win_rate_pct": 85.71428571428571,
+        "wilson_95_lower_pct": 48.68721707256811,
+        "trades_per_5_sessions": 7.0,
+        "profit_factor": 2.1160714285714284,
+        "net_usd": 1250.0,
+        "max_trade_close_drawdown_usd": 1120.0
+      },
+      "all_sessions": {
+        "trades": 27,
+        "wins": 23,
+        "win_rate_pct": 85.18518518518519,
+        "profit_factor": 2.1997578692493946,
+        "net_usd": 4955.0,
+        "max_trade_close_drawdown_usd": 2015.0
+      }
+    }
+  ],
+  "conclusion": "No row in this 14,400-setting grid satisfies at least 90% wins, PF 2.1, and the three-per-five-session pace in both chronological splits."
+}

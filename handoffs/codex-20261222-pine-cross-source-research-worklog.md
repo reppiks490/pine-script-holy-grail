@@ -176,3 +176,33 @@ No research conclusion is final until the relevant agent output is read, local s
 - Committed the 30-file research/code update to the user workshop repo and pushed `main`: commit `f954f84d75560df56d488fbf3a5913c9ba7cd15b` (`Add cross-source Pine parity research`). No raw market CSV was staged.
 - Fetched `origin/main` and SHA-256-compared nine exact remote paths: Pine candidate, README, static tests, cross-source handoff, macro handoff, macro runner/JSON, Yahoo 30-day JSON, and worklog. All remote bytes matched local bytes. Remote head equals the pushed commit and worktree is clean.
 - The main update contains the candidate (271 lines, four `request.security`, eight plot/marker calls), seven static tests, selected-grid and overnight/cross-asset/risk/multires evidence, macro event audit, and 30-day provider-429 evidence. User goal remains unqualified; no TradingView compiler or emulator run was available.
+
+
+### 2026-12-22 11:35 UTC — joint chronological grid constraint recount
+
+- Refreshed the owner-actions coordination bus and reserved `research/chronological_constraint_audit.py`, its derived JSON, a dated handoff, README, and this worklog in UPDATE event `20261222T113545Z-grid-constraint-audit`. The event was committed and pushed to owner-actions main at `415e26d6` before writing those Pine-repository paths.
+- Recounted all 14,400 existing NQ 1m grid rows with independent train and later-split thresholds. 13,720 rows meet the ≥3 trades per five RTH sessions pace in each split; 1,447 also have PF >1 in both. Joint accuracy/PF2.1/pace counts: 41 at ≥80% wins, 5 at ≥85%, and zero at ≥90%, ≥92% or ≥95% in both splits.
+- The five ≥85% near-misses have only 7–8 later-split trades. Best later win rate is 7/8 (87.5%) at PF 2.176; its Wilson 95% lower bound is 52.9%. This does not meet the current 90–92% goal or the PF≈9 stretch goal. All splits are from 16 NQ RTH sessions (11 train / 5 later); the later slice had already been seen during screening and is not untouched validation.
+- Runner: `research/chronological_constraint_audit.py`; derived result: `research/chronological_constraint_audit_2026-12-22.json`; narrative: `handoffs/2026-12-22_chronological_constraint_audit.md`. It reads the committed compressed grid and records grid/summary hashes. No raw bars are copied or modified.
+
+
+### 2026-12-22 11:39 UTC — pasted Mobius indicator audit
+
+- Reserved the archival Mobius audit handoff, README, and worklog in coordination UPDATE `20261222T113910Z-mobius-audit-handoff`. The owner-actions repo had two concurrent retention refreshes after my local read; I fetched and rebased the unique event before pushing owner-actions main at `1745e0dd`.
+- Added `handoffs/2026-12-22_original_mobius_script_audit.md`. The pasted indicator is distinct from the attached PULSE v4 text and from the current Supertrend strategy. The audit found a single trade-state record is overwritten by each new pivot; TP1/TP2 markers do not book partials; same-bar TP/stop/trail ordering has OHLC ambiguity; and the pivot-close “Study” entry backdates across confirmation.
+- One approximate default-only replay on the 16-session standard NQ tape counted 1,519 RTH signals, 673 A+ RTH signals, and 3,338 overwritten records across all sessions. Those counts are not accuracy/PnL results and were not used to promote a filter. The source has no portfolio ledger, costs, or fill-quality model. The current compact candidate does not include Mobius zones.
+
+
+### 2026-12-22 11:42 UTC — predeclared two-year MNQ session-window screen
+
+- Archived the long-span 5m MNQ session-window variant in `research/mnq_5m_session_window_screen.py`, JSON, and dated handoff. The code changes only entry-time eligibility from a frozen Supertrend(14,3.5) + completed 20m HA profile; target20, stop cap80, 360m spacing, costs and execution policy are unchanged.
+- Re-ran the runner from the Pine repository checkout after adapting output paths. Baseline control reconciles at 259 trades, 196 wins, -$5,970 net, PF 0.928; all three new windows are negative in training. Later best accuracy is 83.54% with 1.57/week and PF1.242; best later PF1.273 has 83.33% and 1.79/week. No window is promoted.
+- Input is 140,609 MNQ 5m OHLC bars / 514 observed RTH sessions. P&L uses NQ $20/point for comparison and should not be interpreted as MNQ-sized profit. It does not validate the 1m NQ candidate, and the later split was previously used in development.
+
+
+### 2026-12-22 11:44 UTC — accessible data inventory
+
+- Reserved `handoffs/2026-12-22_accessible_nq_es_data_inventory.md`, README and worklog in coordination UPDATE `20261222T114430Z-accessible-data-inventory`. Owner-actions received competing retention refreshes; fetched/rebased the unique event and pushed main at `03e17b82`.
+- Confirmed from local file/hash inspection that no additional NQ 1m RTH dates exist beyond the 16-session export or six complete recent Yahoo sessions. NQ 30s/10s/1s are overlap only (the 1s file is one sparse RTH session); NQ 1000-tick bars add June dates but are tick-count OHLC, not a continuous raw trade/quote feed. Recent Yahoo NQ 5m is newer but coarse.
+- Found an ES1! 1m standard-OHLC export with 22,049 bars over the same Aug 30–Sep 21 date window. A frozen, no-tuning ES profile transfer check is now delegated; ES had previously appeared as a context/gate in project research, so it is not pristine in every possible sense.
+- The Icarus feed manifest's NQ/MNQ/ES/MES entries through Oct 23 are unselected, have `source: null`, report a root-policy error, and have no accessible files matching their hashes. No Databento request or provider spend occurred.

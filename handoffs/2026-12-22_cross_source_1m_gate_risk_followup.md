@@ -1,5 +1,7 @@
 # Cross-source 1m candidate and provenance follow-up — 2026-12-22
 
+> **PULSE stop-cap correction:** the manual stop-cap table later in this file is superseded. That runner did not enforce the stated four-hour entry gap and used EMA/PERCENTRANK context instead of PULSE Supertrend/DMI context. The corrected timestamp-shifted and gap-enforced results are in the [PULSE correction handoff](2026-12-22_pulse_timestamp_gap_correction.md).
+
 ## Frozen compact candidate
 
 The current lean Pine lead uses confirmed 1-minute Supertrend flips on regular OHLC, a confirmed 20-minute Heikin Ashi direction gate, a 20-point target, an 80-point initial risk cap, and a 360-minute minimum entry gap. The chart is limited to RTH entries and flattens at the RTH close. Replay costs are one NQ contract, $2.50 per side, and two ticks of adverse market/stop slippage.

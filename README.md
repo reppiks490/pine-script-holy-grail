@@ -23,7 +23,7 @@ Trade pace was 192/year in train and 177/year in holdout. This clears the relaxe
 
 Important stress results: a separate recorded-CORE 5-minute MNQ profile shared the headline overrides but also changed several active base inputs from the current PULSE Pine defaults; it lost $217 at $2/point (PF 0.972; 410 trades). On a separate recent Yahoo NQ tape, the exact 10-minute profile produced 27 trades, 92.59% wins and PF 1.983, but its first 13 trades lost $410 (PF 0.872) and its later 14 trades all won. That short feed is not independent long-run proof.
 
-The separate 1-minute Supertrend rider screen used standard OHLC entries with confirmed 10m/20m/60m context. It did not meet the accuracy/PF goals on a 16-session sample. Finer 30s/1s checks preserved trade outcomes on their small overlaps; they do not establish tick-perfect fills.
+The separate 1-minute Supertrend rider screen used standard OHLC entries with confirmed 10m/20m/60m context. It did not meet the accuracy/PF goals on a 16-session sample. Finer 30s/1s checks preserved trade outcomes on their small overlaps; they do not establish tick-perfect fills. The 10m PULSE script's 10m/20m HA plots are display-only. The new 1m Pine rider is experimental, has not been compiled in TradingView, and its native broker-emulator fills can differ from the conservative Python ledger.
 
 ## Research layout
 

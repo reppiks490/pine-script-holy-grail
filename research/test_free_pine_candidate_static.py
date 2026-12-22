@@ -1,4 +1,5 @@
 from pathlib import Path
+import math
 import re
 import unittest
 
@@ -9,6 +10,20 @@ if not SOURCE.exists():
 
 
 class FreePineCandidateStaticTests(unittest.TestCase):
+    def test_simulated_one_nq_contract_is_affordable(self):
+        declaration = SOURCE.read_text().split(")\n", 1)[0]
+        def number(name, default):
+            m = re.search(rf"\b{name}\s*=\s*([\d.]+)", declaration)
+            return float(m[1]) if m else default
+
+        # Pine v6 defaults to 100% margin. A 30,000 point NQ contract
+        # represents $600,000 of exposure, even for a one-contract order.
+        capital = number("initial_capital", 0)
+        for margin in ("margin_long", "margin_short"):
+            required = 30_000 * 20 * number(margin, 100) / 100
+            self.assertGreater(required, 0)
+            self.assertLess(required, capital, margin)
+
     def test_strategy_entries_have_fill_alert_messages(self):
         pine = SOURCE.read_text()
         self.assertNotIn("alertcondition(", pine)
@@ -54,7 +69,7 @@ class FreePineCandidateStaticTests(unittest.TestCase):
 
     def test_early_close_flattening_uses_explicit_et_schedule(self):
         pine = SOURCE.read_text()
-        self.assertIn('input.string("2026-09-07@13:00"', pine)
+        self.assertIn('input.string("2026-09-07@13:00;2026-11-27@13:00"', pine)
         self.assertIn("f_rth_close_timestamp(earlyCloseSchedule)", pine)
         self.assertIn("time_close < effectiveRthCloseTs", pine)
         self.assertIn("time_close >= effectiveRthCloseTs", pine)
@@ -78,6 +93,18 @@ class FreePineCandidateStaticTests(unittest.TestCase):
         end = pine.index("// Trail from a completed 1m bar", start)
         end_of_day = pine[start:end]
         self.assertLess(end_of_day.index("strategy.cancel_all()"), end_of_day.index("if strategy.position_size != 0"))
+
+
+    def test_stop_tick_rounding_matches_research_model_at_float_boundary(self):
+        pine = SOURCE.read_text()
+        model = (ROOT / "research" / "nq_1m_supertrend_ride_research.py").read_text()
+        self.assertIn("math.ceil(risk / syminfo.mintick - 1e-10)", pine)
+        self.assertIn("math.ceil(risk_points / tick - 1e-10)", model)
+
+        # Treat a ratio less than 1e-10 above an integer as float noise.
+        ratio = 12 + 5e-11
+        self.assertEqual(math.ceil(ratio), 13)
+        self.assertEqual(math.ceil(ratio - 1e-10), 12)
 
 
 if __name__ == "__main__":

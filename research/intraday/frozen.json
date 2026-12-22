@@ -1,0 +1,1137 @@
+{
+  "distinct_signal_specs": 1191248,
+  "nonempty": 845270,
+  "exit_policies": 36,
+  "weekly_limits": [
+    0,
+    4
+  ],
+  "nominal_pairs": 85769856,
+  "unique_40plus_streams": 769909,
+  "counts": {
+    "minimum40": 27716724,
+    "count_band": 4334292,
+    "high_hit": 500,
+    "earlier_tier": 74167,
+    "high_pf": 258,
+    "both": 80,
+    "weekly_band": 57564,
+    "strict": 0,
+    "strict_no_count": 32
+  },
+  "shortlist": {
+    "balanced": {
+      "score": 12.618839395046233,
+      "config_id": 158479,
+      "exit_id": 3,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Break 5",
+        "clock": "Min 570-585",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        60,
+        180,
+        0
+      ],
+      "stream": "da24c834938d6115f55affccbba961a1",
+      "discovery": {
+        "trades": 181,
+        "wins": 169,
+        "win_pct": 93.37,
+        "net_usd": 28515,
+        "gross_positive_usd": 43095,
+        "gross_negative_usd": -14580,
+        "pf": 2.95576,
+        "closed_dd_usd": 3135,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          5535,
+          7830,
+          7320,
+          7830
+        ]
+      }
+    },
+    "joint": {
+      "score": 14.22593594789505,
+      "config_id": 158479,
+      "exit_id": 3,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Break 5",
+        "clock": "Min 570-585",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        60,
+        180,
+        0
+      ],
+      "stream": "9cc844ea5e525667d9d457cbd5e3254a",
+      "discovery": {
+        "trades": 176,
+        "wins": 164,
+        "win_pct": 93.182,
+        "net_usd": 27240,
+        "gross_positive_usd": 41820,
+        "gross_negative_usd": -14580,
+        "pf": 2.86831,
+        "closed_dd_usd": 3135,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          5535,
+          7575,
+          7065,
+          7065
+        ]
+      }
+    },
+    "consistent": {
+      "score": 13.980883491039275,
+      "config_id": 891714,
+      "exit_id": 13,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid run OV 16",
+        "clock": "Min 600-690",
+        "phase": "22m30 prior",
+        "trend": "120m real 14x3.5",
+        "strength": "ST 5x1.5",
+        "quality": "Strong"
+      },
+      "cooldown": 240,
+      "exit": [
+        25,
+        80,
+        180,
+        0
+      ],
+      "stream": "41afb85e560e34178252ffad2d2b42a1",
+      "discovery": {
+        "trades": 204,
+        "wins": 173,
+        "win_pct": 84.804,
+        "net_usd": 43070,
+        "gross_positive_usd": 84195,
+        "gross_negative_usd": -41125,
+        "pf": 2.04729,
+        "closed_dd_usd": 3760,
+        "weeks_3plus": 53,
+        "minimum_week": 3,
+        "four_block_net_usd": [
+          13750,
+          9695,
+          9375,
+          10250
+        ]
+      }
+    },
+    "controlled_stop": {
+      "score": 12.727824997901916,
+      "config_id": 672116,
+      "exit_id": 16,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Bounce 7x2",
+        "clock": "Min 510-750",
+        "trend": "5m HA 7x2",
+        "regime": "Wide"
+      },
+      "cooldown": 240,
+      "exit": [
+        30,
+        90,
+        180,
+        0
+      ],
+      "stream": "3ab8cee01b6d8420acd3e0ea75fd98af",
+      "discovery": {
+        "trades": 202,
+        "wins": 170,
+        "win_pct": 84.158,
+        "net_usd": 54710,
+        "gross_positive_usd": 99730,
+        "gross_negative_usd": -45020,
+        "pf": 2.21524,
+        "closed_dd_usd": 5445,
+        "weeks_3plus": 51,
+        "minimum_week": 2,
+        "four_block_net_usd": [
+          19875,
+          8285,
+          13670,
+          12880
+        ]
+      }
+    },
+    "higher_hit": {
+      "score": 0.9686607122421265,
+      "config_id": 719257,
+      "exit_id": 11,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Flip 14x3.5",
+        "clock": "Min 510-600",
+        "trend": "10m HA 7x2"
+      },
+      "cooldown": 1440,
+      "exit": [
+        20,
+        100,
+        180,
+        0
+      ],
+      "stream": "a3a0da4c814bcf1443a565fc36143864",
+      "discovery": {
+        "trades": 188,
+        "wins": 172,
+        "win_pct": 91.489,
+        "net_usd": 43080,
+        "gross_positive_usd": 67940,
+        "gross_negative_usd": -24860,
+        "pf": 2.7329,
+        "closed_dd_usd": 4030,
+        "weeks_3plus": 43,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          13945,
+          3895,
+          8295,
+          16945
+        ]
+      }
+    },
+    "high_hit": {
+      "score": 0.9634592533111572,
+      "config_id": 557853,
+      "exit_id": 5,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Reclaim EMA 13",
+        "clock": "Min 570-585",
+        "trend": "5m HA 14x3.5"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        100,
+        180,
+        0
+      ],
+      "stream": "102a36f8bdfdba047f61f10c31c97ded",
+      "discovery": {
+        "trades": 171,
+        "wins": 163,
+        "win_pct": 95.322,
+        "net_usd": 28420,
+        "gross_positive_usd": 41565,
+        "gross_negative_usd": -13145,
+        "pf": 3.16204,
+        "closed_dd_usd": 3520,
+        "weeks_3plus": 44,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          3355,
+          5660,
+          11475,
+          7930
+        ]
+      }
+    },
+    "weekly": {
+      "score": 13.982620310783386,
+      "config_id": 538951,
+      "exit_id": 5,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Pullback EMA 5",
+        "clock": "Min 570-750",
+        "trend": "15m real 10x3",
+        "bias": "Prev5 fade",
+        "location": "Above IB mid",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        100,
+        180,
+        0
+      ],
+      "stream": "1c79d07d230bd28db0498468bcc2cd1a",
+      "discovery": {
+        "trades": 209,
+        "wins": 195,
+        "win_pct": 93.301,
+        "net_usd": 33585,
+        "gross_positive_usd": 49495,
+        "gross_negative_usd": -15910,
+        "pf": 3.11094,
+        "closed_dd_usd": 2425,
+        "weeks_3plus": 53,
+        "minimum_week": 3,
+        "four_block_net_usd": [
+          11130,
+          10465,
+          8160,
+          3830
+        ]
+      }
+    },
+    "stable": {
+      "score": 1.6784080266952515,
+      "config_id": 673718,
+      "exit_id": 11,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Bounce 7x2",
+        "clock": "Min 570-690",
+        "trend": "10m real 7x2",
+        "strength": "ST 5x1.5",
+        "quality": "New close"
+      },
+      "cooldown": 1440,
+      "exit": [
+        20,
+        100,
+        180,
+        0
+      ],
+      "stream": "2ccd6a0a402f06dcc701db09f0ad0603",
+      "discovery": {
+        "trades": 169,
+        "wins": 153,
+        "win_pct": 90.533,
+        "net_usd": 36205,
+        "gross_positive_usd": 59740,
+        "gross_negative_usd": -23535,
+        "pf": 2.53835,
+        "closed_dd_usd": 3635,
+        "weeks_3plus": 42,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          9270,
+          8020,
+          9735,
+          9180
+        ]
+      }
+    },
+    "trend": {
+      "score": 11.177199018001556,
+      "config_id": 377772,
+      "exit_id": 35,
+      "weekly_limit": 0,
+      "features": {
+        "event": "First test 30",
+        "clock": "Min 630-750",
+        "phase": "09 14",
+        "trend": "5m HA 14x3.5"
+      },
+      "cooldown": 240,
+      "exit": [
+        25,
+        60,
+        180,
+        3
+      ],
+      "stream": "934cb1273ce266a527e6961a289ae698",
+      "discovery": {
+        "trades": 195,
+        "wins": 142,
+        "win_pct": 72.821,
+        "net_usd": 33830,
+        "gross_positive_usd": 63260,
+        "gross_negative_usd": -29430,
+        "pf": 2.14951,
+        "closed_dd_usd": 2570,
+        "weeks_3plus": 48,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          11530,
+          13345,
+          5035,
+          3920
+        ]
+      }
+    },
+    "large_target": {
+      "score": 10.152321469783782,
+      "config_id": 869296,
+      "exit_id": 25,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid OV 8",
+        "clock": "Min 570-600",
+        "phase": "Phase 30 20 10",
+        "strength": "ST 10x3",
+        "regime": "Expanding"
+      },
+      "cooldown": 240,
+      "exit": [
+        100,
+        50,
+        240,
+        0
+      ],
+      "stream": "e0ae14bd597c78e4c2d057919232e46f",
+      "discovery": {
+        "trades": 198,
+        "wins": 99,
+        "win_pct": 50.0,
+        "net_usd": 74120,
+        "gross_positive_usd": 169860,
+        "gross_negative_usd": -95740,
+        "pf": 1.77418,
+        "closed_dd_usd": 9035,
+        "weeks_3plus": 52,
+        "minimum_week": 2,
+        "four_block_net_usd": [
+          23170,
+          25960,
+          23480,
+          1510
+        ]
+      }
+    },
+    "timed": {
+      "score": 10.328578841686248,
+      "config_id": 97992,
+      "exit_id": 7,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Pivot break 2",
+        "clock": "Min 570-615",
+        "strength": "ST 10x2.5",
+        "regime": "Narrow"
+      },
+      "cooldown": 1440,
+      "exit": [
+        20,
+        20,
+        60,
+        0
+      ],
+      "stream": "5047d6f3ea33edf1dcb327de0ede13ca",
+      "discovery": {
+        "trades": 196,
+        "wins": 125,
+        "win_pct": 63.776,
+        "net_usd": 20225,
+        "gross_positive_usd": 49105,
+        "gross_negative_usd": -28880,
+        "pf": 1.70031,
+        "closed_dd_usd": 1760,
+        "weeks_3plus": 51,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          6600,
+          2345,
+          3195,
+          8085
+        ]
+      }
+    },
+    "payoff": {
+      "score": 11.174162518978118,
+      "config_id": 944122,
+      "exit_id": 28,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid run Prior 16",
+        "clock": "Min 570-630",
+        "trend": "5m HA 14x3.5",
+        "strength": "Side EMA 100",
+        "quality": "Tail"
+      },
+      "cooldown": 1440,
+      "exit": [
+        40,
+        40,
+        180,
+        1
+      ],
+      "stream": "6eeecb30051836af80e88f75f7e8dab2",
+      "discovery": {
+        "trades": 190,
+        "wins": 134,
+        "win_pct": 70.526,
+        "net_usd": 44870,
+        "gross_positive_usd": 90510,
+        "gross_negative_usd": -45640,
+        "pf": 1.98313,
+        "closed_dd_usd": 4115,
+        "weeks_3plus": 50,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          10225,
+          9195,
+          13270,
+          12180
+        ]
+      }
+    },
+    "risk": {
+      "score": 18.364102172851563,
+      "config_id": 943181,
+      "exit_id": 12,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid run Prior 16",
+        "clock": "Min 510-750",
+        "phase": "Phase 15 0 5",
+        "trend": "15m real 10x3",
+        "strength": "Side EMA 13",
+        "quality": "Tail"
+      },
+      "cooldown": 240,
+      "exit": [
+        25,
+        40,
+        120,
+        0
+      ],
+      "stream": "befc18b2f4ba3b2e5145cff6d2fcea4f",
+      "discovery": {
+        "trades": 180,
+        "wins": 138,
+        "win_pct": 76.667,
+        "net_usd": 34250,
+        "gross_positive_usd": 67905,
+        "gross_negative_usd": -33655,
+        "pf": 2.01768,
+        "closed_dd_usd": 1950,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          8790,
+          11510,
+          8680,
+          5270
+        ]
+      }
+    },
+    "unrestricted_hit": {
+      "score": 0.9497224688529968,
+      "config_id": 557853,
+      "exit_id": 5,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Reclaim EMA 13",
+        "clock": "Min 570-585",
+        "trend": "5m HA 14x3.5"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        100,
+        180,
+        0
+      ],
+      "stream": "537857aab2b22f26eefdba94a583e14b",
+      "discovery": {
+        "trades": 178,
+        "wins": 169,
+        "win_pct": 94.944,
+        "net_usd": 27935,
+        "gross_positive_usd": 43095,
+        "gross_negative_usd": -15160,
+        "pf": 2.84268,
+        "closed_dd_usd": 3520,
+        "weeks_3plus": 44,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          3610,
+          6425,
+          9970,
+          7930
+        ]
+      }
+    }
+  },
+  "board_leaders": {
+    "balanced": {
+      "score": 12.618839395046233,
+      "config_id": 158479,
+      "exit_id": 3,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Break 5",
+        "clock": "Min 570-585",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        60,
+        180,
+        0
+      ],
+      "stream": "da24c834938d6115f55affccbba961a1",
+      "discovery": {
+        "trades": 181,
+        "wins": 169,
+        "win_pct": 93.37,
+        "net_usd": 28515,
+        "gross_positive_usd": 43095,
+        "gross_negative_usd": -14580,
+        "pf": 2.95576,
+        "closed_dd_usd": 3135,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          5535,
+          7830,
+          7320,
+          7830
+        ]
+      }
+    },
+    "consistent": {
+      "score": 13.980883491039275,
+      "config_id": 891714,
+      "exit_id": 13,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid run OV 16",
+        "clock": "Min 600-690",
+        "phase": "22m30 prior",
+        "trend": "120m real 14x3.5",
+        "strength": "ST 5x1.5",
+        "quality": "Strong"
+      },
+      "cooldown": 240,
+      "exit": [
+        25,
+        80,
+        180,
+        0
+      ],
+      "stream": "41afb85e560e34178252ffad2d2b42a1",
+      "discovery": {
+        "trades": 204,
+        "wins": 173,
+        "win_pct": 84.804,
+        "net_usd": 43070,
+        "gross_positive_usd": 84195,
+        "gross_negative_usd": -41125,
+        "pf": 2.04729,
+        "closed_dd_usd": 3760,
+        "weeks_3plus": 53,
+        "minimum_week": 3,
+        "four_block_net_usd": [
+          13750,
+          9695,
+          9375,
+          10250
+        ]
+      }
+    },
+    "controlled_stop": {
+      "score": 12.727824997901916,
+      "config_id": 672116,
+      "exit_id": 16,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Bounce 7x2",
+        "clock": "Min 510-750",
+        "trend": "5m HA 7x2",
+        "regime": "Wide"
+      },
+      "cooldown": 240,
+      "exit": [
+        30,
+        90,
+        180,
+        0
+      ],
+      "stream": "3ab8cee01b6d8420acd3e0ea75fd98af",
+      "discovery": {
+        "trades": 202,
+        "wins": 170,
+        "win_pct": 84.158,
+        "net_usd": 54710,
+        "gross_positive_usd": 99730,
+        "gross_negative_usd": -45020,
+        "pf": 2.21524,
+        "closed_dd_usd": 5445,
+        "weeks_3plus": 51,
+        "minimum_week": 2,
+        "four_block_net_usd": [
+          19875,
+          8285,
+          13670,
+          12880
+        ]
+      }
+    },
+    "higher_hit": {
+      "score": 0.9686607122421265,
+      "config_id": 719257,
+      "exit_id": 11,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Flip 14x3.5",
+        "clock": "Min 510-600",
+        "trend": "10m HA 7x2"
+      },
+      "cooldown": 1440,
+      "exit": [
+        20,
+        100,
+        180,
+        0
+      ],
+      "stream": "a3a0da4c814bcf1443a565fc36143864",
+      "discovery": {
+        "trades": 188,
+        "wins": 172,
+        "win_pct": 91.489,
+        "net_usd": 43080,
+        "gross_positive_usd": 67940,
+        "gross_negative_usd": -24860,
+        "pf": 2.7329,
+        "closed_dd_usd": 4030,
+        "weeks_3plus": 43,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          13945,
+          3895,
+          8295,
+          16945
+        ]
+      }
+    },
+    "high_hit": {
+      "score": 0.9634592533111572,
+      "config_id": 557853,
+      "exit_id": 5,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Reclaim EMA 13",
+        "clock": "Min 570-585",
+        "trend": "5m HA 14x3.5"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        100,
+        180,
+        0
+      ],
+      "stream": "102a36f8bdfdba047f61f10c31c97ded",
+      "discovery": {
+        "trades": 171,
+        "wins": 163,
+        "win_pct": 95.322,
+        "net_usd": 28420,
+        "gross_positive_usd": 41565,
+        "gross_negative_usd": -13145,
+        "pf": 3.16204,
+        "closed_dd_usd": 3520,
+        "weeks_3plus": 44,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          3355,
+          5660,
+          11475,
+          7930
+        ]
+      }
+    },
+    "weekly": {
+      "score": 13.982620310783386,
+      "config_id": 538951,
+      "exit_id": 5,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Pullback EMA 5",
+        "clock": "Min 570-750",
+        "trend": "15m real 10x3",
+        "bias": "Prev5 fade",
+        "location": "Above IB mid",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        100,
+        180,
+        0
+      ],
+      "stream": "1c79d07d230bd28db0498468bcc2cd1a",
+      "discovery": {
+        "trades": 209,
+        "wins": 195,
+        "win_pct": 93.301,
+        "net_usd": 33585,
+        "gross_positive_usd": 49495,
+        "gross_negative_usd": -15910,
+        "pf": 3.11094,
+        "closed_dd_usd": 2425,
+        "weeks_3plus": 53,
+        "minimum_week": 3,
+        "four_block_net_usd": [
+          11130,
+          10465,
+          8160,
+          3830
+        ]
+      }
+    },
+    "stable": {
+      "score": 1.878242015838623,
+      "config_id": 158479,
+      "exit_id": 3,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Break 5",
+        "clock": "Min 570-585",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        60,
+        180,
+        0
+      ],
+      "stream": "da24c834938d6115f55affccbba961a1",
+      "discovery": {
+        "trades": 181,
+        "wins": 169,
+        "win_pct": 93.37,
+        "net_usd": 28515,
+        "gross_positive_usd": 43095,
+        "gross_negative_usd": -14580,
+        "pf": 2.95576,
+        "closed_dd_usd": 3135,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          5535,
+          7830,
+          7320,
+          7830
+        ]
+      }
+    },
+    "trend": {
+      "score": 11.177199018001556,
+      "config_id": 377772,
+      "exit_id": 35,
+      "weekly_limit": 0,
+      "features": {
+        "event": "First test 30",
+        "clock": "Min 630-750",
+        "phase": "09 14",
+        "trend": "5m HA 14x3.5"
+      },
+      "cooldown": 240,
+      "exit": [
+        25,
+        60,
+        180,
+        3
+      ],
+      "stream": "934cb1273ce266a527e6961a289ae698",
+      "discovery": {
+        "trades": 195,
+        "wins": 142,
+        "win_pct": 72.821,
+        "net_usd": 33830,
+        "gross_positive_usd": 63260,
+        "gross_negative_usd": -29430,
+        "pf": 2.14951,
+        "closed_dd_usd": 2570,
+        "weeks_3plus": 48,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          11530,
+          13345,
+          5035,
+          3920
+        ]
+      }
+    },
+    "large_target": {
+      "score": 10.152321469783782,
+      "config_id": 869296,
+      "exit_id": 25,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid OV 8",
+        "clock": "Min 570-600",
+        "phase": "Phase 30 20 10",
+        "strength": "ST 10x3",
+        "regime": "Expanding"
+      },
+      "cooldown": 240,
+      "exit": [
+        100,
+        50,
+        240,
+        0
+      ],
+      "stream": "e0ae14bd597c78e4c2d057919232e46f",
+      "discovery": {
+        "trades": 198,
+        "wins": 99,
+        "win_pct": 50.0,
+        "net_usd": 74120,
+        "gross_positive_usd": 169860,
+        "gross_negative_usd": -95740,
+        "pf": 1.77418,
+        "closed_dd_usd": 9035,
+        "weeks_3plus": 52,
+        "minimum_week": 2,
+        "four_block_net_usd": [
+          23170,
+          25960,
+          23480,
+          1510
+        ]
+      }
+    },
+    "timed": {
+      "score": 10.328578841686248,
+      "config_id": 97992,
+      "exit_id": 7,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Pivot break 2",
+        "clock": "Min 570-615",
+        "strength": "ST 10x2.5",
+        "regime": "Narrow"
+      },
+      "cooldown": 1440,
+      "exit": [
+        20,
+        20,
+        60,
+        0
+      ],
+      "stream": "5047d6f3ea33edf1dcb327de0ede13ca",
+      "discovery": {
+        "trades": 196,
+        "wins": 125,
+        "win_pct": 63.776,
+        "net_usd": 20225,
+        "gross_positive_usd": 49105,
+        "gross_negative_usd": -28880,
+        "pf": 1.70031,
+        "closed_dd_usd": 1760,
+        "weeks_3plus": 51,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          6600,
+          2345,
+          3195,
+          8085
+        ]
+      }
+    },
+    "payoff": {
+      "score": 11.174162518978118,
+      "config_id": 944122,
+      "exit_id": 28,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid run Prior 16",
+        "clock": "Min 570-630",
+        "trend": "5m HA 14x3.5",
+        "strength": "Side EMA 100",
+        "quality": "Tail"
+      },
+      "cooldown": 1440,
+      "exit": [
+        40,
+        40,
+        180,
+        1
+      ],
+      "stream": "6eeecb30051836af80e88f75f7e8dab2",
+      "discovery": {
+        "trades": 190,
+        "wins": 134,
+        "win_pct": 70.526,
+        "net_usd": 44870,
+        "gross_positive_usd": 90510,
+        "gross_negative_usd": -45640,
+        "pf": 1.98313,
+        "closed_dd_usd": 4115,
+        "weeks_3plus": 50,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          10225,
+          9195,
+          13270,
+          12180
+        ]
+      }
+    },
+    "risk": {
+      "score": 18.364102172851563,
+      "config_id": 943181,
+      "exit_id": 12,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Grid run Prior 16",
+        "clock": "Min 510-750",
+        "phase": "Phase 15 0 5",
+        "trend": "15m real 10x3",
+        "strength": "Side EMA 13",
+        "quality": "Tail"
+      },
+      "cooldown": 240,
+      "exit": [
+        25,
+        40,
+        120,
+        0
+      ],
+      "stream": "befc18b2f4ba3b2e5145cff6d2fcea4f",
+      "discovery": {
+        "trades": 180,
+        "wins": 138,
+        "win_pct": 76.667,
+        "net_usd": 34250,
+        "gross_positive_usd": 67905,
+        "gross_negative_usd": -33655,
+        "pf": 2.01768,
+        "closed_dd_usd": 1950,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          8790,
+          11510,
+          8680,
+          5270
+        ]
+      }
+    },
+    "unrestricted_hit": {
+      "score": 0.9535325765609741,
+      "config_id": 557853,
+      "exit_id": 5,
+      "weekly_limit": 4,
+      "features": {
+        "event": "Reclaim EMA 13",
+        "clock": "Min 570-585",
+        "trend": "5m HA 14x3.5"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        100,
+        180,
+        0
+      ],
+      "stream": "102a36f8bdfdba047f61f10c31c97ded",
+      "discovery": {
+        "trades": 171,
+        "wins": 163,
+        "win_pct": 95.322,
+        "net_usd": 28420,
+        "gross_positive_usd": 41565,
+        "gross_negative_usd": -13145,
+        "pf": 3.16204,
+        "closed_dd_usd": 3520,
+        "weeks_3plus": 44,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          3355,
+          5660,
+          11475,
+          7930
+        ]
+      }
+    },
+    "joint": {
+      "score": 14.48624266386032,
+      "config_id": 158479,
+      "exit_id": 3,
+      "weekly_limit": 0,
+      "features": {
+        "event": "Break 5",
+        "clock": "Min 570-585",
+        "quality": "Wick"
+      },
+      "cooldown": 240,
+      "exit": [
+        13,
+        60,
+        180,
+        0
+      ],
+      "stream": "da24c834938d6115f55affccbba961a1",
+      "discovery": {
+        "trades": 181,
+        "wins": 169,
+        "win_pct": 93.37,
+        "net_usd": 28515,
+        "gross_positive_usd": 43095,
+        "gross_negative_usd": -14580,
+        "pf": 2.95576,
+        "closed_dd_usd": 3135,
+        "weeks_3plus": 46,
+        "minimum_week": 1,
+        "four_block_net_usd": [
+          5535,
+          7830,
+          7320,
+          7830
+        ]
+      }
+    }
+  },
+  "seed": 22122026,
+  "draws": 1200000,
+  "source": {
+    "name": "discovery",
+    "filename": "development/nq_1m.csv",
+    "sha256": "5e8198dc553ee962ed8a9f1e9f29bcf2df1d5b94e647d4323e6e7fa89c1995aa",
+    "first": "2024-09-23",
+    "last": "2025-09-30",
+    "bars_with_warmup": 368707,
+    "candidate_minutes": 185505,
+    "observed_session_dates": 263,
+    "calendar_full_weeks": 53,
+    "delayed_next_opens": 7
+  },
+  "files": {
+    "engine.py": "a12f3b31b13852ed3c7151f6ade76a04f35dcd5337b967a0aef8bcd054cbfb31",
+    "data.py": "5a2b25a7dd97f53b368344e43e15cdef663502b9523ce97e8f5cf221d95333be",
+    "features.py": "d2b5bb4597cdb3acfc72035e2134db02e26514ec9ace0584ae4c85c6578982cb",
+    "search.py": "95acaa31f9d8f429f1c4f12e7a46257726100dc05ef112f25c5de14fa89c53a8",
+    "../macro_calendar/events.csv": "bcbb0c1332eb99c74298a68b82f0d2d5477311b812d2589a617e15a1433ebf1f",
+    "../macro_calendar/build.py": "41332f9eeb57b738b1a80a6f8849b649772d9fef86a147cbe15126eb56de0d84",
+    "../macro_calendar/evidence.csv": "afb68f7ac635c9a7a7b4f694f8de1c97f882c6b4b2a1098d7a139cff96e5f5c0"
+  },
+  "rule_sha": "20621bdd57076cd6542029f8f7d9714595dda426f393227f3eb89334c4d53556",
+  "exit_columns": [
+    "target_pts",
+    "stop_pts",
+    "hold_minutes",
+    "management_mode"
+  ],
+  "feature_counts": {
+    "event": 176,
+    "clock": 26,
+    "phase": 19,
+    "trend": 72,
+    "bias": 22,
+    "strength": 22,
+    "regime": 17,
+    "location": 27,
+    "quality": 9
+  }
+}

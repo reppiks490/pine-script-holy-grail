@@ -1,0 +1,48 @@
+# Review: IB midpoint Stage A and Stage B
+
+> Revision note. This review describes the initial Stage B implementation. The [revised exploratory replay](2026-12-22_ib_midpoint_stage_b_replay.md) and [tests](../research/test_ib_midpoint_stage_b.py) address the findings. The historical source links below refer to the earlier line numbers.
+
+## Scope and method
+
+Read-only review of the Stage A and Stage B scripts, JSON outputs, and handoffs. I independently called the analysis/replay functions without calling either `main()` or writing output files. Stage A source summaries, all six Stage B variant/cost metric objects, the Stage B 20m parity diagnostic, and the checked input hashes matched the saved JSON exactly. No reviewed source, JSON, handoff, index, or commit was changed.
+
+## Strengths
+
+- The Stage A event is coded as specified: the first IB uses the 60 one-minute bars opening 09:30–10:29 ET, the 10:29 bar close is the 10:30 close, and the first strictly out-of-range close is sought from the 10:30 bar through the 15:29 bar. Wick-only breaks are ignored. Missing bars in the specified window are counted and exclude the session. See [`ib_midpoint_stage_a_2026-12-22.py`](../research/ib_midpoint_stage_a_2026-12-22.py#L121).
+- Both Wilson implementations use the two-sided 95% Wilson interval formula correctly. Recomputed values matched: NQ 11/13 `[57.77, 95.67]`; ES 7/11 `[35.38, 84.83]`; YM 6/11 `[28.01, 78.73]`; the 5m proxy 346/449 `[72.95, 80.71]`.
+- The Stage B 10m/20m HA context is causal at the signal: `map_context()` selects the latest HTF bar whose end is `<=` the 1m signal bar open. The Stage B first-break index is that signal bar, so an HTF bar ending at the signal bar’s open is available and the still-building 20m bar is withheld. The 20m native-vs-reconstructed diagnostic recomputed as 1,073/1,073 exact after the 30-bar warmup. I also checked the relevant Stage B RTH 10m buckets; none were partial in the 15 complete sessions.
+- Stage B’s next-open fill, midpoint/40-point stop, outward tick rounding, 20-point fill-relative target, costs, same-bar stop-first rule, and final RTH-bar close exit match the JSON’s stated rule. Stops and market-side fills include adverse slippage; targets do not. The full trade ledger makes these assumptions inspectable.
+- The report is appropriately explicit that the data are reused development material and cannot qualify the requested trade count, accuracy, or forward edge. The numbers do not pass those goals: the HA-gated candidate is 5/7 wins, 71.43%, Wilson lower bound 35.89%, PF 1.2117 at two ticks; at four ticks it is 5/7, PF 1.1970. The JSON's weekly rows show 2 trades in W36, 0 in W37, 4 in W38, and 1 in partial W39. W37 has four complete 390-bar sessions; the observed Sept. 7 shortened session is excluded from the Stage B event set. Whether that shortened day counts as a complete exchange session needs an explicit calendar rule, but either interpretation leaves the claimed minimum unestablished.
+
+## Issues
+
+### Critical
+
+None found in the implemented event or metric arithmetic reviewed here.
+
+### Important
+
+1. **Stage B’s complete execution recipe is not present in the Stage A preregistration record.** The Stage B handoff says “The rule below was frozen in the Stage A handoff” ([Stage B handoff](2026-12-22_ib_midpoint_stage_b_replay.md#L3)). But the Stage A handoff explicitly says no entry, stop, or target was run ([Stage A handoff](2026-12-22_ib_midpoint_stage_a.md#L3)); it only freezes the direction diagnostic. Stage B later introduces 20-point TP and 40-point stop cap in code constants ([Stage B replay](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L21)) and entry, stop, costs, and exit rules in its JSON builder ([same](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L302)). The directional event is frozen in Stage A; the execution profile is not evidenced there. **Impact:** the Stage B trade metrics cannot be called confirmatory or preregistered based on the current record. **Fix:** change the wording to say Stage A froze only the directional event, and provide a separate timestamped/hash-locked Stage B protocol if one existed before those results; otherwise retain the explicitly exploratory status.
+
+2. **The 20m HA file is given the wrong archive-member provenance in Stage B JSON.** `source_info()` preserves the `archive_member` returned by `rr.load_bars()` and only replaces the hash/row count ([Stage B replay](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L36)). `rr.load_bars()` hard-codes the 1m NQ member name ([research helper](../research/nq_1m_supertrend_ride_research.py#L28)). Stage B calls `source_info()` for both the 1m file and native 20m HA file ([Stage B replay](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L293)), so the saved 20m HA provenance incorrectly says `CME_MINI_DL_NQ1!, 1 3.csv`. The direct 20m file hash is correct and matches the actual user archive member `CME_MINI_DL_NQ1!, 9.csv`; the direct 1m file hash also matches its archive member. **Impact:** the data are the expected bytes, but source lineage is misleading and cannot be trusted as written. **Fix:** record source path/member/archive hash separately for each input; add the actual `user_multi_chart_exports.zip` hash to both NQ source records.
+
+3. **The weekly summary does not state its denominator or distinguish full from partial weeks.** `metrics()` counts every ISO week with at least one complete RTH session and reports only the numerator `weeks_with_at_least_3_trades` ([Stage B replay](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L202)). The Markdown table exposes that number without the weekly ledger ([Stage B handoff](2026-12-22_ib_midpoint_stage_b_replay.md#L13)). For the candidate, the JSON's four observed week rows are W36: 2 trades/5 complete sessions, W37: 0/4 complete 390-bar sessions, W38: 4/5, and W39: 1/1. Stage B excludes the observed Sept. 7 shortened session because the event window and close require 390 bars; it does not state whether this is treated as an incomplete exchange session/week. W39 is clearly a partial sample week. If W36–W38 are treated as complete exchange weeks, the 3-trade floor passes only **1 of 3**. If the W37 holiday week is excluded, the remaining complete weeks still include W36 with only two trades. The code's `complete_weekly_minimum_3: false` at line 332 is a literal, not calculated. **Impact:** the summary cannot by itself substantiate a “minimum per week” claim and the acceptance flag can drift if data change. **Fix:** publish all counts and denominators; identify complete weeks from an exchange calendar and verified coverage; compute the boolean as `all(weekly_count >= 3 for every complete week)`.
+
+4. **The archive/data split labels do not create an untouched 1m holdout.** Stage A’s date cutoffs are `TUNE_END=2025-10-01` and `FORWARD_START=2026-10-05` ([Stage A source](../research/ib_midpoint_stage_a_2026-12-22.py#L30)). All NQ/ES/YM 1m sessions in this export fall in `HOLD` (zero `TUNE`, zero `FORWARD`), and the same 15-session NQ tape is replayed in Stage B. Both handoffs disclose repeated reuse, so the calculations are not misrepresented as clean forward proof; the remaining concern is the word “HOLD” can sound like holdout. **Fix:** call this “prior development/HOLD-window data” in summary tables and reserve “untouched holdout” for data not previously screened.
+
+### Minor
+
+1. **Stage B pass-gate fields are literals, not derived checks.** The five booleans are hard-coded `False` ([Stage B replay](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L330)). They happen to be correct for the current candidate values (7 trades; 5/7; PF 1.2117; four-tick PF 1.1970), but they will not update if parameters or data change. Compute them from the selected candidate metrics and give each gate an explicit variant/cost reference.
+
+2. **The target is a touch-fill assumption.** At one-minute OHLC resolution, `high >= target`/`low <= target` is treated as a filled resting limit at the exact target ([Stage B replay](../research/ib_midpoint_stage_b_replay_2026-12-22.py#L149)). The code does not use TradingView’s limit-verification setting or tick/queue evidence. This is disclosed by the frozen rule and does not explain the current failure, but it should remain an execution sensitivity before promotion.
+
+## Independent checks
+
+- Stage A was recomputed for all four datasets; every stored source metadata field and split summary matched.
+- Stage B trade generation and all six metrics objects were recomputed; every stored metric dictionary matched. Saved table values also match the JSON after rounding.
+- The Stage A ES/YM member hashes match `user_multi_chart_exports.zip`; its archive SHA-256 is `f003a8f6b045adecc1c89e44ce02b2154a98734f1b34d56f1e34a44c014a1444`. NQ 1m and 20m HA direct-file hashes match the corresponding members in that same user archive. Stage B’s member label is the provenance mismatch described above.
+- Stop first is coded for every 1m OHLC stop/target collision, with adverse stop slippage and adverse stop-gap handling. The current Stage B trades report zero same-bar stop/target collisions; that is a data result, not proof that OHLC sequencing is known generally.
+
+## Assessment
+
+**Ready as an exploratory negative/weak development replay:** yes, with the source-provenance correction and weekly denominator stated in its review note. **Ready as preregistered validation or a candidate to promote:** no. The economic result is 5/7 wins, PF 1.21, and only one of three complete weeks at or above three trades. The event calculation itself is reproducible and the contextual map is causal under the stated timestamp convention.

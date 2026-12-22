@@ -2,6 +2,8 @@
 strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
      overlay=true,
      initial_capital=100000,
+     margin_long=10,
+     margin_short=10,
      currency=currency.USD,
      default_qty_type=strategy.fixed,
      default_qty_value=1,
@@ -16,6 +18,9 @@ strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
      fill_orders_on_standard_ohlc=true)
 
 // Lean research candidate for a STANDARD 1-minute NQ chart.
+// The 10% margin on each side is a simulation assumption for one NQ contract.
+// A 20,000 price represents $400,000 of exposure, $40,000 margin in this model.
+// Set the leverage and costs in Strategy Properties for the intended account.
 // Signals use standard 1m OHLC, not Heikin Ashi; entries are limited to the
 // regular-session window. Saved inputs match the strongest pooled row in the
 // 14,400-case screen: 20m HA gate, ATR 14/factor 3.5, TP20, risk cap 80, and
@@ -31,8 +36,8 @@ float targetPts = input.float(20.0, "Fixed target (points; minimum 13)", minval=
 float maxInitialRiskPts = input.float(80.0, "Maximum initial risk (points)", minval=1.0, step=0.25, group=G1)
 int cooldownMinutes = input.int(360, "Minimum spacing between entries (minutes)", minval=240, maxval=1440, group=G1,
      tooltip="Blocks entries and reversals until this many minutes have elapsed since the last entry. The four-hour minimum limits RTH entries to at most two per day.")
-string earlyCloseSchedule = input.string("2026-09-07@13:00", "Early closes (ET; YYYY-MM-DD@HH:MM)", group=G1,
-     tooltip="Semicolon-separated ET close overrides, no spaces (YYYY-MM-DD@HH:MM). Duplicate dates use the earlier close. Default includes the 2026-09-07 13:00 close from the research tape; maintain future dates.")
+string earlyCloseSchedule = input.string("2026-09-07@13:00;2026-11-27@13:00", "Early closes (ET; YYYY-MM-DD@HH:MM)", group=G1,
+     tooltip="Semicolon-separated ET close overrides, no spaces (YYYY-MM-DD@HH:MM). Duplicate dates use the earlier close. Strategy cutoffs at 13:00 ET on 2026-09-07 and 2026-11-27. Trades on Nov 27 continued after 13:00. Maintain future dates.")
 string gateMode = input.string("20m HA", "Entry direction gate", options=["None", "10m HA", "20m HA", "10m+20m HA", "60m Standard", "10m HA+60m Standard", "20m HA+60m Standard", "10m+20m HA+60m Standard"], group=G1,
      tooltip="Research selector. 10m/20m values use confirmed Heikin Ashi Supertrend; the 60m value uses confirmed standard candles.")
 bool showContext = input.bool(true, "Show 1m, 10m, 20m, and 60m context", group=G1)
@@ -151,7 +156,7 @@ f_stop_ticks(int side, float signalClose, float stLine, float maxRisk) =>
     float projectedEntry = signalClose + side * 2.0 * syminfo.mintick
     float fromST = side > 0 ? projectedEntry - stLine : stLine - projectedEntry
     float risk = fromST > 0 ? math.min(maxRisk, fromST) : maxRisk
-    int(math.max(1, math.ceil(risk / syminfo.mintick)))
+    int(math.max(1, math.ceil(risk / syminfo.mintick - 1e-10)))
 
 var int pendingSide = 0
 var int pendingBar = na

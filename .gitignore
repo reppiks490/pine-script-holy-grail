@@ -1,0 +1,12 @@
+.omx/
+.omx-state-locks/
+.omx-state-locks.identity.json
+.codex/
+.omc/
+.agents/skills/
+__pycache__/
+*.pyc
+/.venv/
+/private-data/
+/handoffs/f4de_captions/
+/research/binance_um_crypto_st_gate_*_20261222.json

@@ -1,0 +1,1220 @@
+{
+  "status": "same_signal_execution_resolution_ab_only",
+  "candidate": {
+    "context_scope": "overnight_to_0830_plus_rth",
+    "base_signal": "standard OHLC 1m Supertrend flip, ATR 10/factor 3",
+    "htf_gate": "confirmed standard OHLC 60m Supertrend, ATR 10/factor 3, pine_previous mapping",
+    "target_pts": 13.0,
+    "max_initial_risk_pts": 80.0
+  },
+  "execution_method": "Entry signals and fills stay on the standard 1m series. Resting stops/targets are checked on subbars within each 1m bar. Stop is assumed first if stop and target are both touched within the same subbar. Trailing-stop updates and flip exits stay at their original 1m close/next-open cadence.",
+  "costs": {
+    "point_value_usd_per_point": 20.0,
+    "slippage_ticks_per_market_side": 2,
+    "commission_usd_per_side": 2.5
+  },
+  "one_minute_source": {
+    "path": "/workspace/user_nq_chart_exports/NQ1!_1_3.csv",
+    "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+    "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+    "rows": 22068,
+    "first_utc": "2026-08-30T22:00:00+00:00",
+    "last_utc": "2026-09-22T01:47:00+00:00",
+    "median_gap_seconds": 60,
+    "max_gap_seconds": 176460,
+    "duplicate_timestamps": 0,
+    "non_monotone_timestamps": 0,
+    "ohlc_violations": 0,
+    "off_nq_tick_ohlc_values": 0
+  },
+  "indicator_diagnostics": {
+    "context_bars": 20208,
+    "base_st_ready_bars": 20199,
+    "confirmed_htf_ready_bars": {
+      "10": 2012,
+      "20": 1018,
+      "60": 344
+    },
+    "base_flip_count": 539
+  },
+  "subbar_sources": [
+    {
+      "resolution": "30s",
+      "path": "/workspace/user_nq_tick_exports/NQ_30s.csv",
+      "sha256": "4c33476b6ce4a18ff992147ae4acbd68109df2b566f60b41a2573073058868e1",
+      "rows": 22063,
+      "first_utc": "2026-09-09T22:00:00+00:00",
+      "last_utc": "2026-09-21T20:59:30+00:00",
+      "daily_overlap_validation": [
+        {
+          "date_et": "2026-08-31",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-01",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-02",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-03",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-04",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-07",
+          "one_minute_rth_bars": 210,
+          "subbar_count_distribution_per_minute": {
+            "0": 210
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-08",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-09",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-10",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-11",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-14",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-15",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-16",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-17",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-18",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        },
+        {
+          "date_et": "2026-09-21",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "2": 390
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 390,
+          "accepted_for_ab": true
+        }
+      ]
+    },
+    {
+      "resolution": "1s",
+      "path": "/workspace/user_nq_tick_exports/NQ_1s.csv",
+      "sha256": "e6324fff59bf31916a7620e0de2711da815585d6cfa36e7e176dff8a8e074aca",
+      "rows": 51828,
+      "first_utc": "2026-09-20T22:00:00+00:00",
+      "last_utc": "2026-09-21T20:59:58+00:00",
+      "daily_overlap_validation": [
+        {
+          "date_et": "2026-08-31",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-01",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-02",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-03",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-04",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-07",
+          "one_minute_rth_bars": 210,
+          "subbar_count_distribution_per_minute": {
+            "0": 210
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-08",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-09",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-10",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-11",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-14",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-15",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-16",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-17",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-18",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "0": 390
+          },
+          "minutes_with_subbars": 0,
+          "minutes_with_exact_aggregated_ohlc": 0,
+          "minutes_with_expected_subbar_count": 0,
+          "accepted_for_ab": false
+        },
+        {
+          "date_et": "2026-09-21",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution_per_minute": {
+            "44": 1,
+            "47": 1,
+            "48": 2,
+            "49": 3,
+            "50": 1,
+            "51": 4,
+            "52": 2,
+            "53": 6,
+            "54": 6,
+            "55": 9,
+            "56": 23,
+            "57": 29,
+            "58": 55,
+            "59": 71,
+            "60": 177
+          },
+          "minutes_with_subbars": 390,
+          "minutes_with_exact_aggregated_ohlc": 390,
+          "minutes_with_expected_subbar_count": 177,
+          "accepted_for_ab": true
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "resolution": "30s",
+      "execution_subbar_seconds": 30,
+      "window_start_date_et": "2026-09-10",
+      "window_end_date_et": "2026-09-21",
+      "rth_sessions": 8,
+      "one_minute_bars": 3120,
+      "subbars_in_accepted_sessions": 6240,
+      "all_one_minute_ohlc_match": true,
+      "baseline_1m": {
+        "sessions": 8,
+        "trades": 35,
+        "trades_per_session": 4.375,
+        "trades_per_5_sessions": 21.875,
+        "wins": 25,
+        "losses": 10,
+        "win_rate_pct": 71.42857142857143,
+        "net_usd": 315.0,
+        "expectancy_usd_per_trade": 9.0,
+        "profit_factor": 1.051980198019802,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -606.0,
+        "max_trade_close_drawdown_usd": 2805.0,
+        "exit_reasons": {
+          "target": 25,
+          "stop": 10
+        }
+      },
+      "subbar_execution": {
+        "sessions": 8,
+        "trades": 35,
+        "trades_per_session": 4.375,
+        "trades_per_5_sessions": 21.875,
+        "wins": 25,
+        "losses": 10,
+        "win_rate_pct": 71.42857142857143,
+        "net_usd": 315.0,
+        "expectancy_usd_per_trade": 9.0,
+        "profit_factor": 1.051980198019802,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -606.0,
+        "max_trade_close_drawdown_usd": 2805.0,
+        "exit_reasons": {
+          "target": 25,
+          "stop": 10
+        }
+      },
+      "exact_trade_signatures_match": false,
+      "trades_with_any_signature_change": 14,
+      "baseline_signatures": [
+        [
+          -1,
+          1789055640,
+          1789055700,
+          29210.5,
+          29197.5,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789061160,
+          1789061880,
+          29202.25,
+          29189.25,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789067280,
+          1789069920,
+          29144.25,
+          29131.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789136520,
+          1789136820,
+          29453.5,
+          29466.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789139160,
+          1789139160,
+          29417.5,
+          29430.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789142580,
+          1789143180,
+          29479.75,
+          29447.5,
+          -650.0,
+          "stop"
+        ],
+        [
+          1,
+          1789146240,
+          1789146420,
+          29447.25,
+          29460.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789151640,
+          1789152480,
+          29448.5,
+          29429.5,
+          -385.0,
+          "stop"
+        ],
+        [
+          -1,
+          1789392660,
+          1789393380,
+          28884.25,
+          28941.75,
+          -1155.0,
+          "stop"
+        ],
+        [
+          -1,
+          1789395720,
+          1789395840,
+          29019.5,
+          29006.5,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789402080,
+          1789402500,
+          29142.0,
+          29177.0,
+          -705.0,
+          "stop"
+        ],
+        [
+          1,
+          1789411080,
+          1789411560,
+          29278.5,
+          29258.0,
+          -415.0,
+          "stop"
+        ],
+        [
+          1,
+          1789479900,
+          1789479900,
+          29436.25,
+          29449.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789484700,
+          1789487400,
+          29284.5,
+          29297.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789489320,
+          1789489380,
+          29278.75,
+          29291.75,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789491240,
+          1789491480,
+          29297.25,
+          29273.5,
+          -480.0,
+          "stop"
+        ],
+        [
+          1,
+          1789495380,
+          1789495860,
+          29273.0,
+          29286.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789502100,
+          1789502340,
+          29238.5,
+          29251.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789566420,
+          1789566540,
+          29445.25,
+          29458.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789570680,
+          1789570740,
+          29474.5,
+          29487.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789573680,
+          1789574520,
+          29530.5,
+          29486.25,
+          -890.0,
+          "stop"
+        ],
+        [
+          1,
+          1789577280,
+          1789577520,
+          29490.0,
+          29469.25,
+          -420.0,
+          "stop"
+        ],
+        [
+          1,
+          1789581240,
+          1789581360,
+          29448.5,
+          29461.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789581900,
+          1789581900,
+          29509.5,
+          29522.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789584060,
+          1789584060,
+          29417.5,
+          29430.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789653600,
+          1789654440,
+          29690.0,
+          29703.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789658760,
+          1789659600,
+          29712.0,
+          29725.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789663500,
+          1789664100,
+          29746.75,
+          29725.75,
+          -425.0,
+          "stop"
+        ],
+        [
+          1,
+          1789664460,
+          1789665660,
+          29755.5,
+          29729.0,
+          -535.0,
+          "stop"
+        ],
+        [
+          1,
+          1789671660,
+          1789671900,
+          29733.0,
+          29746.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789738260,
+          1789738260,
+          29814.5,
+          29827.5,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789744500,
+          1789746000,
+          29729.75,
+          29716.75,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789997460,
+          1789997820,
+          30254.25,
+          30267.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790002740,
+          1790002980,
+          30551.5,
+          30564.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790011860,
+          1790012640,
+          30692.75,
+          30705.75,
+          255.0,
+          "target"
+        ]
+      ],
+      "subbar_signatures": [
+        [
+          -1,
+          1789055640,
+          1789055700,
+          29210.5,
+          29197.5,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789061160,
+          1789061880,
+          29202.25,
+          29189.25,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789067280,
+          1789069920,
+          29144.25,
+          29131.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789136520,
+          1789136820,
+          29453.5,
+          29466.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789139160,
+          1789139190,
+          29417.5,
+          29430.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789142580,
+          1789143210,
+          29479.75,
+          29447.5,
+          -650.0,
+          "stop"
+        ],
+        [
+          1,
+          1789146240,
+          1789146420,
+          29447.25,
+          29460.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789151640,
+          1789152510,
+          29448.5,
+          29429.5,
+          -385.0,
+          "stop"
+        ],
+        [
+          -1,
+          1789392660,
+          1789393410,
+          28884.25,
+          28941.75,
+          -1155.0,
+          "stop"
+        ],
+        [
+          -1,
+          1789395720,
+          1789395870,
+          29019.5,
+          29006.5,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789402080,
+          1789402500,
+          29142.0,
+          29177.0,
+          -705.0,
+          "stop"
+        ],
+        [
+          1,
+          1789411080,
+          1789411590,
+          29278.5,
+          29258.0,
+          -415.0,
+          "stop"
+        ],
+        [
+          1,
+          1789479900,
+          1789479900,
+          29436.25,
+          29449.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789484700,
+          1789487400,
+          29284.5,
+          29297.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789489320,
+          1789489380,
+          29278.75,
+          29291.75,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789491240,
+          1789491480,
+          29297.25,
+          29273.5,
+          -480.0,
+          "stop"
+        ],
+        [
+          1,
+          1789495380,
+          1789495890,
+          29273.0,
+          29286.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789502100,
+          1789502370,
+          29238.5,
+          29251.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789566420,
+          1789566570,
+          29445.25,
+          29458.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789570680,
+          1789570740,
+          29474.5,
+          29487.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789573680,
+          1789574520,
+          29530.5,
+          29486.25,
+          -890.0,
+          "stop"
+        ],
+        [
+          1,
+          1789577280,
+          1789577520,
+          29490.0,
+          29469.25,
+          -420.0,
+          "stop"
+        ],
+        [
+          1,
+          1789581240,
+          1789581390,
+          29448.5,
+          29461.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789581900,
+          1789581900,
+          29509.5,
+          29522.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789584060,
+          1789584090,
+          29417.5,
+          29430.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789653600,
+          1789654440,
+          29690.0,
+          29703.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789658760,
+          1789659630,
+          29712.0,
+          29725.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789663500,
+          1789664100,
+          29746.75,
+          29725.75,
+          -425.0,
+          "stop"
+        ],
+        [
+          1,
+          1789664460,
+          1789665660,
+          29755.5,
+          29729.0,
+          -535.0,
+          "stop"
+        ],
+        [
+          1,
+          1789671660,
+          1789671930,
+          29733.0,
+          29746.0,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789738260,
+          1789738260,
+          29814.5,
+          29827.5,
+          255.0,
+          "target"
+        ],
+        [
+          -1,
+          1789744500,
+          1789746000,
+          29729.75,
+          29716.75,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1789997460,
+          1789997820,
+          30254.25,
+          30267.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790002740,
+          1790003010,
+          30551.5,
+          30564.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790011860,
+          1790012640,
+          30692.75,
+          30705.75,
+          255.0,
+          "target"
+        ]
+      ]
+    },
+    {
+      "resolution": "1s",
+      "execution_subbar_seconds": 1,
+      "window_start_date_et": "2026-09-21",
+      "window_end_date_et": "2026-09-21",
+      "rth_sessions": 1,
+      "one_minute_bars": 390,
+      "subbars_in_accepted_sessions": 22769,
+      "all_one_minute_ohlc_match": true,
+      "baseline_1m": {
+        "sessions": 1,
+        "trades": 3,
+        "trades_per_session": 3.0,
+        "trades_per_5_sessions": 15.0,
+        "wins": 3,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 765.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 3
+        }
+      },
+      "subbar_execution": {
+        "sessions": 1,
+        "trades": 3,
+        "trades_per_session": 3.0,
+        "trades_per_5_sessions": 15.0,
+        "wins": 3,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 765.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 3
+        }
+      },
+      "exact_trade_signatures_match": false,
+      "trades_with_any_signature_change": 3,
+      "baseline_signatures": [
+        [
+          1,
+          1789997460,
+          1789997820,
+          30254.25,
+          30267.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790002740,
+          1790002980,
+          30551.5,
+          30564.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790011860,
+          1790012640,
+          30692.75,
+          30705.75,
+          255.0,
+          "target"
+        ]
+      ],
+      "subbar_signatures": [
+        [
+          1,
+          1789997460,
+          1789997828,
+          30254.25,
+          30267.25,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790002740,
+          1790003018,
+          30551.5,
+          30564.5,
+          255.0,
+          "target"
+        ],
+        [
+          1,
+          1790011860,
+          1790012641,
+          30692.75,
+          30705.75,
+          255.0,
+          "target"
+        ]
+      ]
+    }
+  ]
+}

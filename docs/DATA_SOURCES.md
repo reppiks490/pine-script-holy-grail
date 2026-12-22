@@ -2,22 +2,24 @@
 
 ## User-owned GitHub sources
 
-- `reppiks490/Icarus-engine`: contains the MNQ 5-minute tape and research tools. The local manifest records 140,609 5-minute bars from 2024-09-20 04:05 UTC to 2026-09-18 21:00 UTC. Some studies scale the MNQ-labeled tape at $20/point for NQ-sized dollar results; those are not MNQ cash P&L.
-- `reppiks490/multi-level-csv`: proprietary/all-rights-reserved chart-export archives. It includes NQ, ES, YM, GC, SI, PL, PA, and BTC plus overlapping chart variants and multiple timeframes.
-- `reppiks490/csv-data-multi-chart-type`: an index archive; inspect its pointers before treating content as market bars.
+- `reppiks490/Icarus-engine`: research engine and a local MNQ-labelled five-minute tape.
+- `reppiks490/multi-level-csv`: proprietary chart-export archives covering NQ, ES, YM, GC, SI, PL, PA, and BTC with multiple timeframes and overlapping variants.
+- `reppiks490/csv-data-multi-chart-type`: chart-type index/archive; inspect pointers before treating any member as market bars.
 
-## Local audited files
+## Local audited bars
 
-- `mnq_5m_standard_raw_2024-09-20_to_2026-09-18.csv`: 140,609 five-minute rows. SHA-256 `2fba11ce4e0a0297602630a8642ac1e67e3d59691beb22d4799d8842d945b486`.
-- `mnq_5m_through_oct23.csv`: byte-identical to the file above; it ends September 18, 2026.
-- `nq_yahoo_5m_recent.csv`: 13,528 rows from 2026-10-12 04:00 UTC to 2026-12-22 00:51 UTC; separate-feed sensitivity, not continuous long-run history.
-- `archive_market_data/`: 20-minute tapes for NQ, ES, YM, GC, SI, PL, PA, and BTC; used in existing 192-cell broad screens.
-- User archive `Csv files for different chart types.zip`: the audited standard NQ 1-minute snapshot contains 22,068 rows from 2026-08-30 22:00 UTC to 2026-09-22 01:47 UTC. Duplicates `1_2`/`1_3` overlap it; `1_5` matches Heikin Ashi close construction; `1_4` has millisecond-shifted duplicate times and is excluded from standard OHLC. Other assets have roughly 3–6 weeks of 1-minute bars. The user archive also has 2m/3m/5m and higher bars, with 20m/60m/240m exports covering longer windows.
+- `mnq_5m_standard_raw_2024-09-20_to_2026-09-18.csv`: 140,609 five-minute rows, 2024-09-20 to 2026-09-18. SHA-256 `2fba11ce4e0a0297602630a8642ac1e67e3d59691beb22d4799d8842d945b486`. Some research scales this MNQ-labelled tape at $20/point for NQ-equivalent dollars; it is not actual NQ execution history.
+- `mnq_5m_through_oct23.csv`: byte-identical to the file above; despite its name, it also ends September 18, 2026.
+- `nq_yahoo_5m_recent.csv`: 13,528 rows from 2026-10-12 through 2026-12-22; separate-feed stress sample, not continuous with the historical MNQ tape.
+- User standard NQ 1-minute export: 22,068 rows from 2026-08-30 through 2026-09-22, with 16 observed weekday RTH dates. The audited member is `Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv`; SHA-256 `ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d`.
+- High-resolution user exports: 30-second NQ bars cover about eight RTH dates; one-second bars cover about one RTH day and only 177 minutes have all 60 seconds. 1000-tick bars cover about three months, 100-tick bars about 19 days, and 1-tick bars about five minutes. Tick-chart bars do not provide full order book, queue position, or guaranteed execution.
+- `archive_market_data/`: 20-minute tapes for NQ, ES, YM, GC, SI, PL, PA, and BTC. Higher-timeframe screens have different source granularity across assets and are not exact Pine parity.
 
 ## Acquisition and handling
 
-1. Never merge standard OHLC and Heikin Ashi exports into one tape.
+1. Do not merge standard OHLC and Heikin Ashi exports into one executable tape.
 2. Resolve overlapping snapshots, partial last bars, timezone convention, continuous-contract rolls, and synthetic chart types before joining.
-3. Keep raw proprietary bars out of this public workshop. Publish manifests, code, and derived aggregate summaries only.
-4. Paid Databento NQ/MNQ history was not enabled in the feed manifest checked for the earlier study.
-5. The TradingView $0 plan does not change offline research. Keep the Pine deliverable self-contained and use the free chart/account capabilities for deployment; do not assume paid indicator bundles or paid intraday history.
+3. Keep raw proprietary bars out of this public workshop. Publish code, data manifests, and derived aggregate summaries only.
+4. The feed manifest inspected for this research had no NQ/MNQ roots selected for the paid Databento feed. The inspected native GitHub Actions artifact contained no NQ/MNQ historical OHLC bars.
+5. The 2026-10-23 cached-feed date in an earlier manifest is not supported by the local raw CSV; the accessible MNQ file ends 2026-09-18. The separate Yahoo NQ tape is not a substitute for the missing continuous futures history.
+6. The TradingView $0 plan does not supply paid feeds. Keep the Pine deliverable self-contained; do not assume premium data, indicators, or long intrabar history.

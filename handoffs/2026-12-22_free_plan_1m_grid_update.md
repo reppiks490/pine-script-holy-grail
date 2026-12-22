@@ -16,7 +16,7 @@ File: `pine/ICARUS_Free_1m_ST_ScreenedCandidate.pine`
 - The saved lead preset uses a 20-point NQ target (the input minimum is 13). Initial risk is capped at 80 points; a completed 1-minute Supertrend can trail the stop. RTH entries and close flattening are enabled.
 - Default entry spacing is 360 minutes. On this 6.5-hour RTH session, this permits at most two entries, with any pair at least six hours apart.
 - One contract, $2.50 per-side commission and two ticks of adverse market slippage are modeled.
-- Footprint: three `request.security` calls, eight plot/marker outputs, two entry alert conditions, no loops or lower-timeframe requests.
+- Footprint: three `request.security` calls, eight plot/marker outputs, and no loops or lower-timeframe requests. The current Pine source forces extended-session HTF context and uses strategy order-fill alert messages; the earlier `alertcondition()` description is superseded by the [current execution audit](2026-12-22_free_1m_candidate_execution_audit.md).
 
 The Pine source has not been compiled in TradingView. A Python replay is not proof of Pine's `request.security` merge or broker-emulator parity.
 

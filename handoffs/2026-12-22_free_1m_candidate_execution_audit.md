@@ -24,6 +24,7 @@ The partial 100-tick audit matched the 1m baseline across 12 trades from the Sep
 
 A two-year 5-minute MNQ proxy of the same frozen ATR14/3.5, 20m-HA, TP20, risk80 and 360-minute rules returned 196/259 wins (75.68%), PF 0.928, -$5,970 and $13,535 closed-equity drawdown at NQ-equivalent costs. It averaged 2.49 trades/week, with 55/105 weeks below three. The later split was 102/134 (76.12%), PF 0.904, -$4,260. Five entry bars touched both stop and target; the conservative stop-first ordering made the aggregate negative, while target-first for all five would make it +$4,080. Five-minute OHLC cannot settle the sequence, so this is a timeframe-and-feed stress result, not evidence about the 1m NQ implementation. See the [5m proxy handoff](2026-12-22_mnq_5m_supertrend_locked_proxy.md); the separate [NQ 1,000-tick audit](2026-12-22_mnq_5m_nq1000tick_collision_audit.md) sequences two cases conditionally: stop-first July 7 and target-first July 23. The cross-feed scenario changes one outcome but remains negative, and the NQ bars do not prove MNQ fills.
 
+
 The broader historical PULSE profile screen also failed the later split: all 50 one-factor variations were net-negative with PF below 1.0 in that split. The complete results are in `handoffs/2026-12-22_pulse_50_input_current_engine_screen.md`.
 
 ## Free-plan fit and remaining checks

@@ -1,0 +1,23 @@
+[
+  {
+    "label": "PULSE_10m_conf5_nobias_cycleoff_TP13_SL100_gap240",
+    "tp1_pts": 13,
+    "tp2_pts": 39,
+    "sl_pts": 100,
+    "tp1_split_pct": 50,
+    "qty_contracts": 1,
+    "tpsl_mode": "Fixed Points",
+    "evo_mode": "Evolved",
+    "use_real_ohlc": true,
+    "use_tide": false,
+    "use_adaptive_threshold": false,
+    "conf_min_votes": 5,
+    "use_cycle": false,
+    "use_session_bias": false,
+    "overnight_context_end": "0830",
+    "arm_max_chase_atr": 0.75,
+    "use_session": true,
+    "use_entry_window": true,
+    "use_eod_flat": true
+  }
+]

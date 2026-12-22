@@ -13,8 +13,7 @@ strategy("ICARUS | 1m Supertrend Ride (Experimental)",
      calc_on_every_tick=false,
      calc_on_order_fills=false,
      backtest_fill_limits_assumption=0,
-     fill_orders_on_standard_ohlc=true,
-     max_bars_back=20000)
+     fill_orders_on_standard_ohlc=true)
 
 // EXPERIMENTAL parity port of research/nq_1m_supertrend_ride_research.py.
 // Research target 13 points; regular 1m OHLC drives entries and fills.

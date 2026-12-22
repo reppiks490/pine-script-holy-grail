@@ -206,3 +206,10 @@ No research conclusion is final until the relevant agent output is read, local s
 - Confirmed from local file/hash inspection that no additional NQ 1m RTH dates exist beyond the 16-session export or six complete recent Yahoo sessions. NQ 30s/10s/1s are overlap only (the 1s file is one sparse RTH session); NQ 1000-tick bars add June dates but are tick-count OHLC, not a continuous raw trade/quote feed. Recent Yahoo NQ 5m is newer but coarse.
 - Found an ES1! 1m standard-OHLC export with 22,049 bars over the same Aug 30–Sep 21 date window. A frozen, no-tuning ES profile transfer check is now delegated; ES had previously appeared as a context/gate in project research, so it is not pristine in every possible sense.
 - The Icarus feed manifest's NQ/MNQ/ES/MES entries through Oct 23 are unselected, have `source: null`, report a root-policy error, and have no accessible files matching their hashes. No Databento request or provider spend occurred.
+
+
+### 2026-12-22 11:51 UTC — Mobius zone-gate transfer test
+
+- Reserved the zone-gate runner/JSON/handoff/README/worklog in coordination UPDATE `20261222T115154Z-mobius-zone-gate-screen` before writing those paths.
+- Applied the Mobius default zone math as a causal entry-only filter to the already frozen candidate profile. This maps the original pivot-price anchor to signal-bar low/high because candidate entries arise from Supertrend flips, not pivots. Compared zone state updated on the signal bar with a previous-bar state snapshot; both yielded one trade/one win, +$395, undefined PF, zero observed DD. This is one observation, not a 100% accuracy estimate. Baseline is 16 trades/15 wins; gated weekly counts 0/1/0/0 versus 5/5/5/1.
+- Re-ran from the Pine repo root with `python -B research/nq_1m_mobius_zone_gate_followup.py`. Baseline reconciled exactly; no threshold tuning. Runner SHA `2a81ebc27e231cc3a3258f8dc074af0fecd66d3aafd3efb48cefd5b5da783937`; result JSON SHA `d8f793b89186e29fc96dbb264d853c35a597c4630a2b63a51d50c8bef71625a3`.

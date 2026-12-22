@@ -69,7 +69,7 @@ class FreePineCandidateStaticTests(unittest.TestCase):
 
     def test_early_close_flattening_uses_explicit_et_schedule(self):
         pine = SOURCE.read_text()
-        self.assertIn('input.string("2026-09-07@13:00"', pine)
+        self.assertIn('input.string("2026-09-07@13:00;2026-11-27@13:00"', pine)
         self.assertIn("f_rth_close_timestamp(earlyCloseSchedule)", pine)
         self.assertIn("time_close < effectiveRthCloseTs", pine)
         self.assertIn("time_close >= effectiveRthCloseTs", pine)

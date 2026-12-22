@@ -11,7 +11,7 @@ The closest measured PULSE profile to the requested trade rate and win rate is a
 - Standard OHLC signal source, regular-session entry window, end-of-day flat
 - Research costs: $2.50 commission per side and two ticks of adverse slippage
 
-This profile is useful as the current benchmark, but it does **not** reach the requested profit factor of 9. It also falls slightly below PF 2.1 in the long historical holdout, and the separate recent-feed sample is unstable. No profile in this research establishes a 9:1 result or top-/bottom-tick execution.
+This profile is useful as the current benchmark, but it does **not** reach the requested profit factor of 9. It also falls slightly below PF 2.1 in the long historical holdout, and the separate recent-feed sample is unstable. No profile in this research establishes a 9:1 result or top-/bottom-tick execution. This is a 10-minute PULSE benchmark, not the final requested 1-minute architecture. The displayed 10m/20m Heikin Ashi Supertrends in this PULSE source are context/plots only; they do not gate the measured entries. The separate 1-minute Supertrend rider below tests that architecture but has not met the performance targets.
 
 ## Strongest balanced measured candidate: PULSE 10m
 

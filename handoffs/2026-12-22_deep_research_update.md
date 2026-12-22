@@ -19,6 +19,8 @@ This is a 10-minute PULSE benchmark, not the final requested 1-minute architectu
 
 Across separate research grids, 3,090 configuration cells were screened: 1,298 causal basic-OHLC candidates across 11 asset/timeframe groups, 1,024 cross-asset ATR bracket cells, and 768 one-minute Supertrend-rider cells. In addition, 50 PULSE evolved parameter specs and 25 PULSE interaction profiles were swept on training data, followed by targeted gap, overnight-cutoff, HA-context, cooldown, and execution-resolution ablations. The grids use different signals and assumptions, so the cell counts are search coverage, not comparable trades. The work has not exhaustively crossed every interaction among the 200+ PULSE inputs.
 
+Compact derived grids: [`basic_ohlc_1298_candidate_screen.csv`](../research/basic_ohlc_1298_candidate_screen.csv), [`cross_asset_1024_screen_compact.csv`](../research/cross_asset_1024_screen_compact.csv), and [`nq_1m_st_ride_768_grid_compact.csv`](../research/nq_1m_st_ride_768_grid_compact.csv). These rows contain parameter settings and aggregate train/holdout metrics, not raw bars.
+
 ## Strongest balanced measured candidate: PULSE 10m
 
 The main historical tape contains 140,609 MNQ-labelled five-minute bars, 2024-09-20 through 2026-09-18. Bars were resampled into 10-minute standard-OHLC execution bars. Dollar results use $20 per point, so they are NQ-sized scaling on MNQ-labelled data, not literal MNQ cash P&L. The frozen chronological split is 2025-10-01 UTC. Each trade is one contract; exits are simulated with the stated commission and two-tick slippage, conservative stop-first collision handling, and lower-timeframe bar magnifier.

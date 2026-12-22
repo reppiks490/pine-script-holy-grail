@@ -63,3 +63,5 @@ The frozen 1m 20m-HA candidate returned 5/6 wins, PF 1.223, +$360 and $1,615 max
 A two-year MNQ 5m PULSE stop-only sweep also failed to find a qualifying cap: 20/40/60/80/100-point stops returned 60.0/76.0/81.9/84.1/86.5% wins and PF 0.922/1.004/0.978/0.895/0.951. Every run lost or was near break-even, with $9,445–$17,900 drawdowns. The available tape lacks 2m context, so this is a stress replay rather than exact replication.
 
 The owned-repository audit found that the 2,000-variant PULSE sweep uses synthetic tune/hold feeds, so those positive rows are not NQ evidence. The repository’s real PULSE-derived MNQ replays are marked rejected by their TUNE/HOLD gates. A one-session 1-second replay matched the 1m target outcome but cannot prove top-tick execution. See the [cross-source handoff](handoffs/2026-12-22_cross_source_1m_gate_risk_followup.md) for full results and limitations.
+
+Sensitivity runners now live in research/nq_1m_20mha_cap_sensitivity.py and research/nq_1m_gate_sensitivity.py; both expect local raw CSVs, which remain outside this public repository.

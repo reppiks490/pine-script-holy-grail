@@ -21,7 +21,7 @@ The closest measured volume/accuracy profile is the 10-minute PULSE standard-OHL
 
 Trade pace was 192/year in train and 177/year in holdout. This clears the relaxed win-rate and volume marks on that tape, but misses 95% accuracy and PF 2.1 slightly. The holdout was reused during broad screening and is now a development holdout, not a clean final test. Average loss was about five to seven average wins.
 
-Important stress results: the same profile on the raw 5-minute MNQ tape at $2/point lost $217 overall (PF 0.972; 410 trades). On a separate recent Yahoo NQ tape it produced 27 trades, 92.59% wins and PF 1.983, but its first half lost $410 (PF 0.872) and its later 14 trades all won. That short feed is not independent long-run proof.
+Important stress results: a separate recorded-CORE 5-minute MNQ profile shared the headline overrides but also changed several active base inputs from the current PULSE Pine defaults; it lost $217 at $2/point (PF 0.972; 410 trades). On a separate recent Yahoo NQ tape, the exact 10-minute profile produced 27 trades, 92.59% wins and PF 1.983, but its first 13 trades lost $410 (PF 0.872) and its later 14 trades all won. That short feed is not independent long-run proof.
 
 The separate 1-minute Supertrend rider screen used standard OHLC entries with confirmed 10m/20m/60m context. It did not meet the accuracy/PF goals on a 16-session sample. Finer 30s/1s checks preserved trade outcomes on their small overlaps; they do not establish tick-perfect fills.
 

@@ -19,7 +19,8 @@ strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
 // Signals and fills use regular 1m OHLC. The saved inputs match the best pooled
 // row in the 14,400-case screen: 20m HA gate, ATR 14/factor 3.5, TP20, max risk
 // 80, and 360-minute spacing. It is a research lead, not a qualified edge.
-// The 10m HA and 60m standard Supertrends remain selectable context/gates.
+// The 10m/20m HA and 60m standard context requests explicitly use ETH, even
+// when the 1m chart is set to RTH. Entry signals remain on chart OHLC.
 
 const string TZ = "America/New_York"
 string G1 = "01 | Strategy"
@@ -39,12 +40,13 @@ f_previous_supertrend() =>
     [lineNow, directionNow] = ta.supertrend(stFactor, stLength)
     [lineNow[1], directionNow[1]]
 
-[st60Line, dir60] = request.security(syminfo.tickerid, "60", f_previous_supertrend(),
+string ethTicker = ticker.modify(syminfo.tickerid, session = session.extended)
+[st60Line, dir60] = request.security(ethTicker, "60", f_previous_supertrend(),
      gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
-string haTicker = ticker.heikinashi(syminfo.tickerid)
-[st10HaLine, dir10Ha] = request.security(haTicker, "10", f_previous_supertrend(),
+string haEthTicker = ticker.heikinashi(ethTicker)
+[st10HaLine, dir10Ha] = request.security(haEthTicker, "10", f_previous_supertrend(),
      gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
-[st20HaLine, dir20Ha] = request.security(haTicker, "20", f_previous_supertrend(),
+[st20HaLine, dir20Ha] = request.security(haEthTicker, "20", f_previous_supertrend(),
      gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
 
 [st1mLine, dir1m] = ta.supertrend(stFactor, stLength)
@@ -125,6 +127,10 @@ if flip and nextOpenInRTH
     bool oppositeOpen = strategy.position_size * signalSide < 0
     bool flatAndReady = strategy.position_size == 0 and pendingSide == 0 and not closedThisBar
     if (oppositeOpen or flatAndReady) and cooldownOK and gatePass
+        // During an allowed reversal, suppress the stale pre-fill position's
+        // trailing bracket below. The reversing entry becomes active next bar.
+        if oppositeOpen
+            flipExitQueued := true
         strategy.cancel_all()
         int lossTicks = f_stop_ticks(signalSide, close, st1mLine, maxInitialRiskPts)
         int targetTicks = int(math.max(1, math.ceil(targetPts / syminfo.mintick)))
@@ -136,11 +142,11 @@ if flip and nextOpenInRTH
         liveTarget := na
         if signalSide > 0
             buyOrderSubmitted := true
-            strategy.entry("L", strategy.long, qty=1, comment="Confirmed 1m ST flip")
+            strategy.entry("L", strategy.long, qty=1, comment="Confirmed 1m ST flip", alert_message="ICARUS LONG FILL")
             strategy.exit("L-Bracket", "L", loss=lossTicks, profit=targetTicks)
         else
             sellOrderSubmitted := true
-            strategy.entry("S", strategy.short, qty=1, comment="Confirmed 1m ST flip")
+            strategy.entry("S", strategy.short, qty=1, comment="Confirmed 1m ST flip", alert_message="ICARUS SHORT FILL")
             strategy.exit("S-Bracket", "S", loss=lossTicks, profit=targetTicks)
     else if oppositeOpen
         flipExitQueued := true
@@ -196,5 +202,6 @@ plot(strategy.position_size != 0 ? liveTarget : na, "Fixed target", color=color.
 plotshape(buyOrderSubmitted, title="BUY order submitted", style=shape.labelup, location=location.belowbar, color=color.lime, text="BUY", textcolor=color.black, size=size.tiny)
 plotshape(sellOrderSubmitted, title="SELL order submitted", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL", textcolor=color.white, size=size.tiny)
 
-alertcondition(buyOrderSubmitted, "Long Entry", "Confirmed 1m Supertrend LONG on {{ticker}} {{interval}}")
-alertcondition(sellOrderSubmitted, "Short Entry", "Confirmed 1m Supertrend SHORT on {{ticker}} {{interval}}")
+// Strategy alerts should use the Order fills event and the message
+// {{ticker}} {{interval}} {{strategy.order.alert_message}} @ {{strategy.order.price}}.
+// The chart labels above mark signal/order submission; these alerts mark fills.

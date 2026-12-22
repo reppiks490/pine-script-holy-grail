@@ -28,7 +28,7 @@ The final columns count Monday-based New York calendar weeks at each trade count
 
 - Shifted 140,609 confirmed MNQ 5m close stamps back five minutes. Standard 5m Supertrend and 20m Heikin Ashi Supertrend both use ATR 14 and factor 3.5 over extended hours. Only 20m intervals completed by the signal bar's open are visible. 21 observed 20m buckets use fewer than four source bars.
 - Confirmed flips enter at the next regular-session open, at least 360 minutes apart. A 20-point target and 80-point initial risk cap use a relative first-bar bracket. Stops reset to fill-based levels and trail after each 5m close. One contract uses $20 per point, $2.50 per side and two ticks adverse slippage on market and stop orders.
-- 5 bars reached both levels and were scored stop first. 4 limit exits only touched the target. Neither exact intrabar order nor queue priority is observed.
+- 5 bars reached both levels and were scored stop first. 4 limit exits only touched the target. Neither exact intrabar order nor queue priority is observed. The NQ 1,000-tick audit covered only 2 of those 5 dates; its conditional cross-feed scenario changed one outcome and remained negative. See the [collision audit](2026-12-22_mnq_5m_nq1000tick_collision_audit.md).
 - Positions flatten at the last observed regular-session close, including 19 early endings. There were 5 internal regular-session gaps, 0 with an open position. No missing prices were interpolated.
 
 Run `python -B mnq_5m_supertrend_locked_proxy.py` in the workspace. The companion JSON records source hashes, full precision and execution diagnostics.

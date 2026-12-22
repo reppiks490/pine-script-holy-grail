@@ -1,9 +1,10 @@
-"""Frozen PULSE 10m stop-cap sweep on the local MNQ 5m tape.
+"""SUPERSEDED historical stop-cap attempt; do not use as PULSE evidence.
 
-Only ``sl_pts`` changes across the five runs. This is a research reproduction
-using the available ``icarus-engine`` Pine port and a causal context rebuilt
-from the 5m source; the source has no 2m bars, so the 2m LTF slot is neutral.
-No source files under either Icarus checkout are modified.
+The old runner never updated ``PulseStrategy.paused``, so it failed to enforce
+its stated four-hour entry gap. It also substituted EMA/PERCENTRANK context for
+the PULSE Supertrend/DMI context. Corrected results are produced by
+``pulse_stop_cap_current_engine_replay.py``. This file remains only to preserve
+the audit trail for the superseded aggregate artifact.
 """
 from __future__ import annotations
 
@@ -162,6 +163,59 @@ def weekly(rows: list, lo: int, hi: int) -> dict:
     }
 
 
+def risk_ratios(rows: list, lo: int, hi: int, chart: list[Bar]) -> dict:
+    """Daily RTH risk metrics with zero-trade dates retained in the series."""
+    rth_dates: set = set()
+    for index in range(lo, hi):
+        local = datetime.fromtimestamp(chart[index].ts, timezone.utc).astimezone(ET)
+        minute = local.hour * 60 + local.minute
+        if 9 * 60 + 30 <= minute < 16 * 60:
+            rth_dates.add(local.date())
+    daily_pnl = {date: 0.0 for date in sorted(rth_dates)}
+    selected = [trade for trade in rows if lo <= trade.entry_bar < hi]
+    for trade in selected:
+        entry_date = datetime.fromtimestamp(trade.entry_ts, timezone.utc).astimezone(ET).date()
+        if entry_date in daily_pnl:
+            daily_pnl[entry_date] += trade.profit
+    returns = [pnl / 100_000.0 for pnl in daily_pnl.values()]
+    n = len(returns)
+    mean_return = statistics.fmean(returns) if returns else 0.0
+    sample_sd = statistics.stdev(returns) if n > 1 else 0.0
+    downside_dev = math.sqrt(sum(min(value, 0.0) ** 2 for value in returns) / n) if n else 0.0
+    sharpe = (mean_return / sample_sd * math.sqrt(252.0)) if sample_sd else None
+    sortino = (mean_return / downside_dev * math.sqrt(252.0)) if downside_dev else None
+    net = sum(daily_pnl.values())
+    start_equity = 100_000.0
+    ending_equity = start_equity + net
+    annualized_geo = ((ending_equity / start_equity) ** (252.0 / n) - 1.0) if n and ending_equity > 0 else None
+
+    equity = peak = start_equity
+    max_drawdown = max_drawdown_fraction = 0.0
+    for trade in sorted(selected, key=lambda item: (item.exit_ts, item.entry_ts)):
+        equity += trade.profit
+        peak = max(peak, equity)
+        drawdown = peak - equity
+        max_drawdown = max(max_drawdown, drawdown)
+        if peak > 0:
+            max_drawdown_fraction = max(max_drawdown_fraction, drawdown / peak)
+    calmar = annualized_geo / max_drawdown_fraction if annualized_geo is not None and max_drawdown_fraction > 0 else None
+    return {
+        "rth_sessions_in_series": n,
+        "zero_trade_rth_sessions": sum(value == 0.0 for value in daily_pnl.values()),
+        "mean_daily_return_pct": round(mean_return * 100.0, 6),
+        "sample_daily_volatility_pct": round(sample_sd * 100.0, 6),
+        "daily_downside_deviation_pct_target_0": round(downside_dev * 100.0, 6),
+        "sharpe_annualized_sqrt252": round(sharpe, 6) if sharpe is not None else None,
+        "sortino_annualized_sqrt252": round(sortino, 6) if sortino is not None else None,
+        "annualized_geometric_return_pct": round(annualized_geo * 100.0, 6) if annualized_geo is not None else None,
+        "trade_close_max_drawdown_usd": round(max_drawdown, 2),
+        "trade_close_max_drawdown_fraction_of_peak": round(max_drawdown_fraction, 8),
+        "calmar_annualized": round(calmar, 6) if calmar is not None else None,
+        "fixed_starting_equity_usd": start_equity,
+        "ending_equity_usd": round(ending_equity, 2),
+    }
+
+
 def main() -> None:
     bars5, source_sha = load_source()
     chart = resample(bars5, 10)
@@ -178,9 +232,12 @@ def main() -> None:
             "stop_cap_points": stop,
             "signals": replay["signals"],
             "metrics": {
-                "full": {**full, "weekly_frequency": weekly(all_rows, 0, len(chart))},
-                "early_half": {**early, "weekly_frequency": weekly(all_rows, 0, midpoint)},
-                "late_half": {**late, "weekly_frequency": weekly(all_rows, midpoint, len(chart))},
+                "full": {**full, "weekly_frequency": weekly(all_rows, 0, len(chart)),
+                         "risk_ratios": risk_ratios(all_rows, 0, len(chart), chart)},
+                "early_half": {**early, "weekly_frequency": weekly(all_rows, 0, midpoint),
+                               "risk_ratios": risk_ratios(all_rows, 0, midpoint, chart)},
+                "late_half": {**late, "weekly_frequency": weekly(all_rows, midpoint, len(chart)),
+                              "risk_ratios": risk_ratios(all_rows, midpoint, len(chart), chart)},
             },
         })
         print(f"stop {stop:3d}: full n={full['trades']:3d}, win={full['win_rate_pct']:6.2f}%, "
@@ -207,6 +264,15 @@ def main() -> None:
             "context": "Causal HTF context from local 5m tape (1h/4h/1d/1w/1M), 5m LTF; 2m LTF neutral because unavailable. Context is read at the chart bar open.",
             "split": "early/late halves by 10m bar count; metrics use entry-bar membership",
             "weekly_frequency": "ISO weeks with at least one trade; zero-trade weeks are not included in the active-week median/min/max",
+            "risk_ratio_convention": {
+                "daily_pnl_attribution": "Net trade P&L is assigned to the trade entry date in America/New_York.",
+                "daily_series": "All observed RTH dates in each bar-count segment, including zero-trade dates; RTH bars are 09:30-16:00 ET opens.",
+                "equity": "Fixed $100,000 starting equity; daily return is net daily P&L / $100,000 (no position-size compounding).",
+                "split_metrics": "Full, early, and late statistics are computed separately; early/late each start from a fresh $100,000 equity base and use their own RTH-date series.",
+                "sharpe": "mean(daily returns) / sample stdev(daily returns) * sqrt(252).",
+                "sortino": "mean(daily returns) / sqrt(mean(min(daily return, 0)^2)) * sqrt(252), target return 0.",
+                "calmar": "annualized geometric return ((ending equity / $100,000)^(252 / RTH session count) - 1) / max trade-close drawdown fraction; drawdown is relative to prior equity peak including initial equity.",
+            },
             "unavailable": "No 2m lower-timeframe bars in this long tape; precise parity with the stored NQ replay is not claimed.",
         },
         "runs": configs,
@@ -237,7 +303,22 @@ def main() -> None:
                 f"{w['active_weeks']} | {w['median_trades_per_active_week']} | {w['active_weeks_below_3']} |"
             )
     lines += ["", "## Reproduction", "", "```bash", "python /workspace/mnq_pulse_stop_cap_sweep.py", "```", "",
-              "Full metrics and per-week trade counts are in the adjacent JSON file. The run does not claim exact parity with the prior NQ replay because 2m LTF history is unavailable and the input tape is MNQ 5m.", ""]
+              "## Daily risk ratios", "",
+              "Daily P&L is attributed to each trade's entry date in ET. The return series includes every observed RTH date in each segment, including zero-trade dates, uses fixed $100,000 starting equity, and annualizes Sharpe/Sortino with sqrt(252). Early/late ratios are recomputed on their own 257-session slices and each segment restarts at $100,000. Sortino target return is zero. Calmar uses annualized geometric return divided by trade-close max drawdown as a fraction of prior peak equity.", "",
+              "| Stop cap | Split | RTH dates | Sharpe | Sortino | Annual geo return | Max DD / peak | Calmar |",
+              "|---:|:---|---:|---:|---:|---:|---:|---:|"]
+    for run in configs:
+        for label, key in (("Full", "full"), ("Early", "early_half"), ("Late", "late_half")):
+            risk = run["metrics"][key]["risk_ratios"]
+            def show(value):
+                return "n/a" if value is None else f"{value:.3f}"
+            lines.append(
+                f"| {run['stop_cap_points']} | {label} | {risk['rth_sessions_in_series']} | "
+                f"{show(risk['sharpe_annualized_sqrt252'])} | {show(risk['sortino_annualized_sqrt252'])} | "
+                f"{risk['annualized_geometric_return_pct']:.2f}% | "
+                f"{risk['trade_close_max_drawdown_fraction_of_peak']:.2%} | {show(risk['calmar_annualized'])} |"
+            )
+    lines += ["", "Full metrics and per-week trade counts are in the adjacent JSON file. The run does not claim exact parity with the prior NQ replay because 2m LTF history is unavailable and the input tape is MNQ 5m.", ""]
     MD.write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {OUT} and {MD}", flush=True)
 

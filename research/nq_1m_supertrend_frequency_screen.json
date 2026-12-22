@@ -1,0 +1,445 @@
+{
+  "status": "short_sample_frequency_screen_only",
+  "source": {
+    "path": "/workspace/user_nq_chart_exports/NQ1!_1_3.csv",
+    "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+    "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+    "rows": 22068,
+    "first_utc": "2026-08-30T22:00:00+00:00",
+    "last_utc": "2026-09-22T01:47:00+00:00",
+    "median_gap_seconds": 60,
+    "max_gap_seconds": 176460,
+    "duplicate_timestamps": 0,
+    "non_monotone_timestamps": 0,
+    "ohlc_violations": 0,
+    "off_nq_tick_ohlc_values": 0
+  },
+  "base_setup": {
+    "context_scope": "overnight_to_0830_plus_rth",
+    "entry": "regular 1m Supertrend flip, next 1m open",
+    "htf_gate": "confirmed standard-candle 60m Supertrend",
+    "target_pts": 13.0,
+    "max_initial_risk_pts": 80.0
+  },
+  "split": {
+    "train_sessions": 11,
+    "train_last_date_et": "2026-09-14",
+    "holdout_sessions": 5,
+    "holdout_first_date_et": "2026-09-15",
+    "holdout_last_date_et": "2026-09-21"
+  },
+  "cooldown_rule": "Entries and reversals are blocked until the cooldown has elapsed from the most recent entry. Supertrend exits remain active. One-entry-per-RTH-day also blocks reversals on the same RTH date.",
+  "indicator_diagnostics": {
+    "context_bars": 20208,
+    "base_st_ready_bars": 20199,
+    "confirmed_htf_ready_bars": {
+      "10": 2012,
+      "20": 1018,
+      "60": 344
+    },
+    "base_flip_count": 539
+  },
+  "results": [
+    {
+      "label": "no_cooldown",
+      "cooldown_minutes": 0,
+      "one_entry_per_session": false,
+      "context_scope": "overnight_to_0830_plus_rth",
+      "htf_gate": "60m_standard",
+      "tp_pts": 13.0,
+      "max_initial_risk_pts": 80.0,
+      "all": {
+        "sessions": 16,
+        "trades": 72,
+        "trades_per_session": 4.5,
+        "trades_per_5_sessions": 22.5,
+        "wins": 56,
+        "losses": 16,
+        "win_rate_pct": 77.77777777777777,
+        "net_usd": 4920.0,
+        "expectancy_usd_per_trade": 68.33333333333333,
+        "profit_factor": 1.5256410256410255,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -585.0,
+        "max_trade_close_drawdown_usd": 2805.0,
+        "exit_reasons": {
+          "target": 56,
+          "stop": 15,
+          "session_close": 1
+        }
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 49,
+        "trades_per_session": 4.454545454545454,
+        "trades_per_5_sessions": 22.272727272727273,
+        "wins": 38,
+        "losses": 11,
+        "win_rate_pct": 77.55102040816327,
+        "net_usd": 3080.0,
+        "expectancy_usd_per_trade": 62.857142857142854,
+        "profit_factor": 1.4659606656580937,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -600.9090909090909,
+        "max_trade_close_drawdown_usd": 2800.0,
+        "exit_reasons": {
+          "target": 38,
+          "stop": 10,
+          "session_close": 1
+        }
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 23,
+        "trades_per_session": 4.6,
+        "trades_per_5_sessions": 23.0,
+        "wins": 18,
+        "losses": 5,
+        "win_rate_pct": 78.26086956521739,
+        "net_usd": 1840.0,
+        "expectancy_usd_per_trade": 80.0,
+        "profit_factor": 1.6690909090909092,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -550.0,
+        "max_trade_close_drawdown_usd": 1310.0,
+        "exit_reasons": {
+          "target": 18,
+          "stop": 5
+        }
+      }
+    },
+    {
+      "label": "cooldown_60m",
+      "cooldown_minutes": 60,
+      "one_entry_per_session": false,
+      "context_scope": "overnight_to_0830_plus_rth",
+      "htf_gate": "60m_standard",
+      "tp_pts": 13.0,
+      "max_initial_risk_pts": 80.0,
+      "all": {
+        "sessions": 16,
+        "trades": 57,
+        "trades_per_session": 3.5625,
+        "trades_per_5_sessions": 17.8125,
+        "wins": 44,
+        "losses": 13,
+        "win_rate_pct": 77.19298245614036,
+        "net_usd": 3765.0,
+        "expectancy_usd_per_trade": 66.05263157894737,
+        "profit_factor": 1.5050301810865192,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -573.4615384615385,
+        "max_trade_close_drawdown_usd": 3055.0,
+        "exit_reasons": {
+          "target": 44,
+          "stop": 12,
+          "session_close": 1
+        }
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 39,
+        "trades_per_session": 3.5454545454545454,
+        "trades_per_5_sessions": 17.727272727272727,
+        "wins": 28,
+        "losses": 11,
+        "win_rate_pct": 71.7948717948718,
+        "net_usd": 530.0,
+        "expectancy_usd_per_trade": 13.58974358974359,
+        "profit_factor": 1.08018154311649,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -600.9090909090909,
+        "max_trade_close_drawdown_usd": 3055.0,
+        "exit_reasons": {
+          "target": 28,
+          "stop": 10,
+          "session_close": 1
+        }
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 18,
+        "trades_per_session": 3.6,
+        "trades_per_5_sessions": 18.0,
+        "wins": 16,
+        "losses": 2,
+        "win_rate_pct": 88.88888888888889,
+        "net_usd": 3235.0,
+        "expectancy_usd_per_trade": 179.72222222222223,
+        "profit_factor": 4.828402366863905,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -422.5,
+        "max_trade_close_drawdown_usd": 425.0,
+        "exit_reasons": {
+          "target": 16,
+          "stop": 2
+        }
+      }
+    },
+    {
+      "label": "cooldown_120m",
+      "cooldown_minutes": 120,
+      "one_entry_per_session": false,
+      "context_scope": "overnight_to_0830_plus_rth",
+      "htf_gate": "60m_standard",
+      "tp_pts": 13.0,
+      "max_initial_risk_pts": 80.0,
+      "all": {
+        "sessions": 16,
+        "trades": 40,
+        "trades_per_session": 2.5,
+        "trades_per_5_sessions": 12.5,
+        "wins": 33,
+        "losses": 7,
+        "win_rate_pct": 82.5,
+        "net_usd": 3390.0,
+        "expectancy_usd_per_trade": 84.75,
+        "profit_factor": 1.6746268656716419,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -717.8571428571429,
+        "max_trade_close_drawdown_usd": 2275.0,
+        "exit_reasons": {
+          "target": 33,
+          "session_close": 1,
+          "stop": 6
+        }
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 28,
+        "trades_per_session": 2.5454545454545454,
+        "trades_per_5_sessions": 12.727272727272727,
+        "wins": 23,
+        "losses": 5,
+        "win_rate_pct": 82.14285714285714,
+        "net_usd": 2155.0,
+        "expectancy_usd_per_trade": 76.96428571428571,
+        "profit_factor": 1.5808625336927224,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -742.0,
+        "max_trade_close_drawdown_usd": 2275.0,
+        "exit_reasons": {
+          "target": 23,
+          "session_close": 1,
+          "stop": 4
+        }
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 12,
+        "trades_per_session": 2.4,
+        "trades_per_5_sessions": 12.0,
+        "wins": 10,
+        "losses": 2,
+        "win_rate_pct": 83.33333333333333,
+        "net_usd": 1235.0,
+        "expectancy_usd_per_trade": 102.91666666666667,
+        "profit_factor": 1.9391634980988592,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -657.5,
+        "max_trade_close_drawdown_usd": 890.0,
+        "exit_reasons": {
+          "target": 10,
+          "stop": 2
+        }
+      }
+    },
+    {
+      "label": "cooldown_240m",
+      "cooldown_minutes": 240,
+      "one_entry_per_session": false,
+      "context_scope": "overnight_to_0830_plus_rth",
+      "htf_gate": "60m_standard",
+      "tp_pts": 13.0,
+      "max_initial_risk_pts": 80.0,
+      "all": {
+        "sessions": 16,
+        "trades": 28,
+        "trades_per_session": 1.75,
+        "trades_per_5_sessions": 8.75,
+        "wins": 23,
+        "losses": 5,
+        "win_rate_pct": 82.14285714285714,
+        "net_usd": 2825.0,
+        "expectancy_usd_per_trade": 100.89285714285714,
+        "profit_factor": 1.9292763157894737,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -608.0,
+        "max_trade_close_drawdown_usd": 1955.0,
+        "exit_reasons": {
+          "target": 23,
+          "session_close": 1,
+          "stop": 4
+        }
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 19,
+        "trades_per_session": 1.7272727272727273,
+        "trades_per_5_sessions": 8.636363636363637,
+        "wins": 14,
+        "losses": 5,
+        "win_rate_pct": 73.6842105263158,
+        "net_usd": 530.0,
+        "expectancy_usd_per_trade": 27.894736842105264,
+        "profit_factor": 1.174342105263158,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -608.0,
+        "max_trade_close_drawdown_usd": 1955.0,
+        "exit_reasons": {
+          "target": 14,
+          "session_close": 1,
+          "stop": 4
+        }
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 9,
+        "trades_per_session": 1.8,
+        "trades_per_5_sessions": 9.0,
+        "wins": 9,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 2295.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 9
+        }
+      }
+    },
+    {
+      "label": "cooldown_360m",
+      "cooldown_minutes": 360,
+      "one_entry_per_session": false,
+      "context_scope": "overnight_to_0830_plus_rth",
+      "htf_gate": "60m_standard",
+      "tp_pts": 13.0,
+      "max_initial_risk_pts": 80.0,
+      "all": {
+        "sessions": 16,
+        "trades": 17,
+        "trades_per_session": 1.0625,
+        "trades_per_5_sessions": 5.3125,
+        "wins": 16,
+        "losses": 1,
+        "win_rate_pct": 94.11764705882354,
+        "net_usd": 2925.0,
+        "expectancy_usd_per_trade": 172.05882352941177,
+        "profit_factor": 3.5324675324675323,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -1155.0,
+        "max_trade_close_drawdown_usd": 1155.0,
+        "exit_reasons": {
+          "target": 16,
+          "stop": 1
+        }
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 10,
+        "losses": 1,
+        "win_rate_pct": 90.9090909090909,
+        "net_usd": 1395.0,
+        "expectancy_usd_per_trade": 126.81818181818181,
+        "profit_factor": 2.207792207792208,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -1155.0,
+        "max_trade_close_drawdown_usd": 1155.0,
+        "exit_reasons": {
+          "target": 10,
+          "stop": 1
+        }
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 6,
+        "trades_per_session": 1.2,
+        "trades_per_5_sessions": 6.0,
+        "wins": 6,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1530.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 6
+        }
+      }
+    },
+    {
+      "label": "one_entry_per_rth_day",
+      "cooldown_minutes": 0,
+      "one_entry_per_session": true,
+      "context_scope": "overnight_to_0830_plus_rth",
+      "htf_gate": "60m_standard",
+      "tp_pts": 13.0,
+      "max_initial_risk_pts": 80.0,
+      "all": {
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 15,
+        "losses": 1,
+        "win_rate_pct": 93.75,
+        "net_usd": 2670.0,
+        "expectancy_usd_per_trade": 166.875,
+        "profit_factor": 3.311688311688312,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -1155.0,
+        "max_trade_close_drawdown_usd": 1155.0,
+        "exit_reasons": {
+          "target": 15,
+          "stop": 1
+        }
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 10,
+        "losses": 1,
+        "win_rate_pct": 90.9090909090909,
+        "net_usd": 1395.0,
+        "expectancy_usd_per_trade": 126.81818181818181,
+        "profit_factor": 2.207792207792208,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -1155.0,
+        "max_trade_close_drawdown_usd": 1155.0,
+        "exit_reasons": {
+          "target": 10,
+          "stop": 1
+        }
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 5,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1275.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 5
+        }
+      }
+    }
+  ]
+}

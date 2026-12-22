@@ -1,0 +1,355 @@
+{
+  "data_policy": "Aggregate metrics only. No raw bar or per-trade price data is included.",
+  "limits": [
+    "2m lower-timeframe bars are unavailable; the 2m context slot is neutral.",
+    "This is a stress replay of the frozen PULSE profile, not an optimized result or exact replication of its stored NQ report."
+  ],
+  "method": {
+    "context": "Causal HTF context from local 5m tape (1h/4h/1d/1w/1M), 5m LTF; 2m LTF neutral because unavailable. Context is read at the chart bar open.",
+    "costs": {
+      "commission_usd_per_side": 2.5,
+      "point_value_usd": 20,
+      "slippage_ticks": 2,
+      "tick_size": 0.25
+    },
+    "fill_model": "icarus-engine Emulator; market entries next bar open, stop-first path semantics, target limits, EOD/reversal exits as in PulseStrategy",
+    "partial_exit_note": "With qty=1, the current Python port assigns all quantity to TP1; TP2 runner is not active. This preserves the previous NQ-equivalent replay semantics.",
+    "signal_profile": "10m PULSE Evolved / Standard OHLC, conf5, TP1 13, TP2 39, qty1 NQ-equivalent",
+    "split": "early/late halves by 10m bar count; metrics use entry-bar membership",
+    "stops_points": [
+      20,
+      40,
+      60,
+      80,
+      100
+    ],
+    "unavailable": "No 2m lower-timeframe bars in this long tape; precise parity with the stored NQ replay is not claimed.",
+    "variable": "sl_pts only"
+  },
+  "runs": [
+    {
+      "signals": 425,
+      "splits": {
+        "early_half": {
+          "average_loss_usd": -415.0,
+          "average_win_usd": 255.0,
+          "losses": 90,
+          "max_closed_trade_drawdown_usd": 10915.0,
+          "net_usd": -3435.0,
+          "profit_factor": 0.908032,
+          "trades": 223,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 52,
+            "active_weeks_below_3": 7,
+            "mean_trades_per_active_week": 4.2885,
+            "median_trades_per_active_week": 4.0
+          },
+          "win_rate_pct": 59.6413,
+          "wins": 133
+        },
+        "full": {
+          "average_loss_usd": -415.0,
+          "average_win_usd": 255.0,
+          "losses": 170,
+          "max_closed_trade_drawdown_usd": 10915.0,
+          "net_usd": -5525.0,
+          "profit_factor": 0.921687,
+          "trades": 425,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 102,
+            "active_weeks_below_3": 15,
+            "mean_trades_per_active_week": 4.1667,
+            "median_trades_per_active_week": 4.0
+          },
+          "win_rate_pct": 60.0,
+          "wins": 255
+        },
+        "late_half": {
+          "average_loss_usd": -415.0,
+          "average_win_usd": 255.0,
+          "losses": 80,
+          "max_closed_trade_drawdown_usd": 4315.0,
+          "net_usd": -2090.0,
+          "profit_factor": 0.937048,
+          "trades": 202,
+          "weekly_summary": {
+            "active_week_max": 8,
+            "active_week_min": 1,
+            "active_weeks": 50,
+            "active_weeks_below_3": 8,
+            "mean_trades_per_active_week": 4.04,
+            "median_trades_per_active_week": 4.0
+          },
+          "win_rate_pct": 60.396,
+          "wins": 122
+        }
+      },
+      "stop_cap_points": 20
+    },
+    {
+      "signals": 479,
+      "splits": {
+        "early_half": {
+          "average_loss_usd": -801.88,
+          "average_win_usd": 255.0,
+          "losses": 56,
+          "max_closed_trade_drawdown_usd": 5770.0,
+          "net_usd": 3290.0,
+          "profit_factor": 1.073266,
+          "trades": 245,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 2,
+            "active_weeks": 53,
+            "active_weeks_below_3": 7,
+            "mean_trades_per_active_week": 4.6226,
+            "median_trades_per_active_week": 4
+          },
+          "win_rate_pct": 77.1429,
+          "wins": 189
+        },
+        "full": {
+          "average_loss_usd": -803.78,
+          "average_win_usd": 255.0,
+          "losses": 115,
+          "max_closed_trade_drawdown_usd": 9445.0,
+          "net_usd": 385.0,
+          "profit_factor": 1.004165,
+          "trades": 479,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 104,
+            "active_weeks_below_3": 11,
+            "mean_trades_per_active_week": 4.6058,
+            "median_trades_per_active_week": 4.0
+          },
+          "win_rate_pct": 75.9916,
+          "wins": 364
+        },
+        "late_half": {
+          "average_loss_usd": -805.59,
+          "average_win_usd": 255.0,
+          "losses": 59,
+          "max_closed_trade_drawdown_usd": 9445.0,
+          "net_usd": -2905.0,
+          "profit_factor": 0.938881,
+          "trades": 234,
+          "weekly_summary": {
+            "active_week_max": 9,
+            "active_week_min": 1,
+            "active_weeks": 51,
+            "active_weeks_below_3": 4,
+            "mean_trades_per_active_week": 4.5882,
+            "median_trades_per_active_week": 5
+          },
+          "win_rate_pct": 74.7863,
+          "wins": 175
+        }
+      },
+      "stop_cap_points": 40
+    },
+    {
+      "signals": 486,
+      "splits": {
+        "early_half": {
+          "average_loss_usd": -1172.44,
+          "average_win_usd": 255.0,
+          "losses": 45,
+          "max_closed_trade_drawdown_usd": 11790.0,
+          "net_usd": -1760.0,
+          "profit_factor": 0.966641,
+          "trades": 245,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 2,
+            "active_weeks": 53,
+            "active_weeks_below_3": 7,
+            "mean_trades_per_active_week": 4.6226,
+            "median_trades_per_active_week": 4
+          },
+          "win_rate_pct": 81.6327,
+          "wins": 200
+        },
+        "full": {
+          "average_loss_usd": -1178.81,
+          "average_win_usd": 255.0,
+          "losses": 88,
+          "max_closed_trade_drawdown_usd": 11790.0,
+          "net_usd": -2245.0,
+          "profit_factor": 0.978358,
+          "trades": 486,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 104,
+            "active_weeks_below_3": 11,
+            "mean_trades_per_active_week": 4.6731,
+            "median_trades_per_active_week": 4.5
+          },
+          "win_rate_pct": 81.893,
+          "wins": 398
+        },
+        "late_half": {
+          "average_loss_usd": -1185.47,
+          "average_win_usd": 255.0,
+          "losses": 43,
+          "max_closed_trade_drawdown_usd": 6690.0,
+          "net_usd": -485.0,
+          "profit_factor": 0.990486,
+          "trades": 241,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 51,
+            "active_weeks_below_3": 4,
+            "mean_trades_per_active_week": 4.7255,
+            "median_trades_per_active_week": 5
+          },
+          "win_rate_pct": 82.1577,
+          "wins": 198
+        }
+      },
+      "stop_cap_points": 60
+    },
+    {
+      "signals": 490,
+      "splits": {
+        "early_half": {
+          "average_loss_usd": -1464.36,
+          "average_win_usd": 255.0,
+          "losses": 39,
+          "max_closed_trade_drawdown_usd": 15450.0,
+          "net_usd": -3560.0,
+          "profit_factor": 0.937664,
+          "trades": 249,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 2,
+            "active_weeks": 53,
+            "active_weeks_below_3": 5,
+            "mean_trades_per_active_week": 4.6981,
+            "median_trades_per_active_week": 4
+          },
+          "win_rate_pct": 84.3373,
+          "wins": 210
+        },
+        "full": {
+          "average_loss_usd": -1504.55,
+          "average_win_usd": 255.0,
+          "losses": 78,
+          "max_closed_trade_drawdown_usd": 16805.0,
+          "net_usd": -12295.0,
+          "profit_factor": 0.895232,
+          "trades": 490,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 104,
+            "active_weeks_below_3": 9,
+            "mean_trades_per_active_week": 4.7115,
+            "median_trades_per_active_week": 5.0
+          },
+          "win_rate_pct": 84.0816,
+          "wins": 412
+        },
+        "late_half": {
+          "average_loss_usd": -1544.74,
+          "average_win_usd": 255.0,
+          "losses": 39,
+          "max_closed_trade_drawdown_usd": 16805.0,
+          "net_usd": -8735.0,
+          "profit_factor": 0.855009,
+          "trades": 241,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 51,
+            "active_weeks_below_3": 4,
+            "mean_trades_per_active_week": 4.7255,
+            "median_trades_per_active_week": 5
+          },
+          "win_rate_pct": 83.8174,
+          "wins": 202
+        }
+      },
+      "stop_cap_points": 80
+    },
+    {
+      "signals": 488,
+      "splits": {
+        "early_half": {
+          "average_loss_usd": -1718.55,
+          "average_win_usd": 255.0,
+          "losses": 31,
+          "max_closed_trade_drawdown_usd": 17045.0,
+          "net_usd": 2060.0,
+          "profit_factor": 1.038667,
+          "trades": 248,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 2,
+            "active_weeks": 53,
+            "active_weeks_below_3": 6,
+            "mean_trades_per_active_week": 4.6792,
+            "median_trades_per_active_week": 4
+          },
+          "win_rate_pct": 87.5,
+          "wins": 217
+        },
+        "full": {
+          "average_loss_usd": -1715.08,
+          "average_win_usd": 255.0,
+          "losses": 66,
+          "max_closed_trade_drawdown_usd": 17900.0,
+          "net_usd": -5585.0,
+          "profit_factor": 0.95066,
+          "trades": 488,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 104,
+            "active_weeks_below_3": 10,
+            "mean_trades_per_active_week": 4.6923,
+            "median_trades_per_active_week": 5.0
+          },
+          "win_rate_pct": 86.4754,
+          "wins": 422
+        },
+        "late_half": {
+          "average_loss_usd": -1712.0,
+          "average_win_usd": 255.0,
+          "losses": 35,
+          "max_closed_trade_drawdown_usd": 17900.0,
+          "net_usd": -7645.0,
+          "profit_factor": 0.872413,
+          "trades": 240,
+          "weekly_summary": {
+            "active_week_max": 10,
+            "active_week_min": 1,
+            "active_weeks": 51,
+            "active_weeks_below_3": 4,
+            "mean_trades_per_active_week": 4.7059,
+            "median_trades_per_active_week": 5
+          },
+          "win_rate_pct": 85.4167,
+          "wins": 205
+        }
+      },
+      "stop_cap_points": 100
+    }
+  ],
+  "source": {
+    "bars_10m": 70312,
+    "bars_5m": 140609,
+    "first_10m_bar_open_utc": "2024-09-20T04:00:00+00:00",
+    "last_10m_bar_open_utc": "2026-09-18T20:50:00+00:00",
+    "path": "/workspace/mnq_5m_standard_raw_2024-09-20_to_2026-09-18.csv",
+    "sha256": "2fba11ce4e0a0297602630a8642ac1e67e3d59691beb22d4799d8842d945b486"
+  },
+  "title": "Frozen PULSE 10m stop-cap sweep"
+}

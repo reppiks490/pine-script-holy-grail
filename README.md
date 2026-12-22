@@ -25,6 +25,10 @@ Important stress results: a separate recorded-CORE 5-minute MNQ profile shared t
 
 The separate 1-minute Supertrend rider screen used standard OHLC entries with confirmed 10m/20m/60m context. It did not meet the accuracy/PF goals on a 16-session sample. Finer 30s/1s checks preserved trade outcomes on their small overlaps; they do not establish tick-perfect fills. The 10m PULSE script's 10m/20m HA plots are display-only. The new 1m Pine rider is experimental, has not been compiled in TradingView, and its native broker-emulator fills can differ from the conservative Python ledger.
 
+## Research coverage
+
+Over 3,000 configuration cells were screened across separate OHLC, cross-asset, and 1-minute Supertrend studies, with additional PULSE input and interaction sweeps. The grids differ in signal and cost assumptions; they do not exhaust every interaction among the 200+ PULSE inputs. Full evidence and the parity boundaries are in the dated handoffs below.
+
 ## Research layout
 
 - `pine/`: runnable Pine candidates and experimental ports.

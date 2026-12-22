@@ -33,6 +33,19 @@ For the 13/39 target, 100-point stop, five-vote, 0.5 ATR-chase profile with sess
 
 The frozen 10m PULSE finalist (TP13, stop100, five-vote gate, chase limit 0.5 ATR) was also replayed on 5m Yahoo NQ=F bars from 2026-10-12 through 2026-12-22, with the same costs and current engine. It returned 27 trades, 92.59% winners (Wilson 95% interval 76.63–97.94%), PF 1.983, +$3,160, and $2,015 max drawdown over 11 weeks: 2.67 trades/week, with four weeks below three. That is a small later sample and misses both the pace and PF 2.1 goals.
 
+## Confirmed higher-timeframe gate check
+
+Using the same frozen TP13/stop100 PULSE profile, the replay required 0, 1, 2, or 3 of its five confirmed Supertrend HTFs (15m, 30m, 60m, 240m, and daily) to agree with the entry. The gap, costs, timestamp correction, engine, and data were unchanged.
+
+| Minimum HTFs agreeing | Full trades / win rate | Full PF / net / max DD | Avg trades/week / weeks below 3 | Later-split win rate / PF / net |
+| ---: | --- | --- | --- | --- |
+| 0 | 344 / 85.76% | 0.951 / -$3,850 / $13,270 | 3.30 / 28 | 84.38% / 0.843 / -$6,400 |
+| 1 | 301 / 85.38% | 0.922 / -$5,570 / $12,820 | 2.89 / 42 | 84.67% / 0.844 / -$5,455 |
+| 2 | 243 / 86.01% | 0.935 / -$3,720 / $10,340 | 2.33 / 63 | 82.73% / 0.748 / -$7,800 |
+| 3 | 162 / 84.57% | 0.849 / -$6,190 / $8,820 | 1.56 / 89 | 82.19% / 0.775 / -$4,450 |
+
+None improves the win rate enough to compensate for reduced pace and negative expectancy. The later split remains negative for every gate. No new HTF gate is promoted.
+
 ## Decision
 
 Do not promote a PULSE stop setting from this sweep. It is useful as a correct costed stress result, not as a profitable candidate. The separate compact 1m Supertrend Pine candidate remains the closer fit to the requested 1m / confirmed 10m–20m HA setup, but its NQ samples are short and source-sensitive. Neither candidate has reached the requested long-run accuracy, payoff, drawdown, or risk-ratio targets. No TradingView compilation or broker fill certification is claimed.
@@ -44,4 +57,5 @@ Do not promote a PULSE stop setting from this sweep. It is useful as a correct c
 - Overnight cutoff results: `/workspace/pulse_overnight_cutoff_ablation_2026-12-22.json`
 - Later-feed finalists: `/workspace/pulse_finalists_yahoo_recent_replay.py` and `/workspace/pulse_finalists_yahoo_recent_2026-12-22.json`
 - The replay output records hashes for `inputs.py`, `pulse.py`, and `trading_research.py`.
+- HTF alignment runner: `research/pulse_htf_alignment_current_engine_replay.py`; aggregate: `research/pulse_htf_alignment_current_engine_replay_2026-12-22_summary.json`.
 - Raw user bars remain outside GitHub. The public research repository contains only runner code and aggregate metrics.

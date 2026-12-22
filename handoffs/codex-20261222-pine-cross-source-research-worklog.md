@@ -169,3 +169,10 @@ No research conclusion is final until the relevant agent output is read, local s
 - Removed only the two generated `research/__pycache__/*.pyc` files created by the one-off replay import. Ran `python -B -m unittest research/test_free_pine_candidate_static.py -v`: 7/7 pass. Ran `python -B research/nq_1m_macro_calendar_stress.py`: exit 0; output again reports NQ 0/16 event endpoint matches and Yahoo 1/6, with the Yahoo exclusion subset at 4/5, PF 0.978 and -$35. `git diff --check` exit 0.
 - Final Pine source: SHA `5269fbd2de0d12ef8121fc7da9d8ca6ba3afb3ed7699f63ae9001148d110c0d1`, 271 lines, 4 `request.security` calls, 8 plot/marker calls. The source remains uncompiled in TradingView, so static text checks are not compiler or emulator verification.
 - Final data boundary remains unchanged: the 30-day public request returned one HTTP 429; no retry/new rows. Existing NQ and Yahoo metrics are not independent long-run validation. Owner goal is not qualified or met; continue only when new authorized market bars/feed evidence is available.
+
+
+### 2026-12-22 11:27 UTC — project commit and remote readback
+
+- Committed the 30-file research/code update to the user workshop repo and pushed `main`: commit `f954f84d75560df56d488fbf3a5913c9ba7cd15b` (`Add cross-source Pine parity research`). No raw market CSV was staged.
+- Fetched `origin/main` and SHA-256-compared nine exact remote paths: Pine candidate, README, static tests, cross-source handoff, macro handoff, macro runner/JSON, Yahoo 30-day JSON, and worklog. All remote bytes matched local bytes. Remote head equals the pushed commit and worktree is clean.
+- The main update contains the candidate (271 lines, four `request.security`, eight plot/marker calls), seven static tests, selected-grid and overnight/cross-asset/risk/multires evidence, macro event audit, and 30-day provider-429 evidence. User goal remains unqualified; no TradingView compiler or emulator run was available.

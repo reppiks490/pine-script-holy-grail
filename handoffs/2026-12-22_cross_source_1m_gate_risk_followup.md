@@ -46,6 +46,8 @@ The separate 10m PULSE Evolved / Standard-OHLC lead was also replayed on the two
 
 None of these stop caps met the requested accuracy and profitability together. The 40-point cap was nearly break-even overall. Wider caps increased win rate while keeping PF below one and producing large drawdowns.
 
+Across the five caps, 9–15 active ISO weeks had fewer than three trades; zero-trade weeks are excluded from that count. The long replay does not establish a true three-trade weekly minimum.
+
 ## Higher-resolution check
 
 The local 1-second NQ OHLC export covers one complete RTH session. The frozen candidate made one trade; the 1-second replay confirmed the same 20-point target and +$395 net as the 1-minute replay, with a more precise exit timestamp. The file contains 51,828 bars and only 44–60 one-second bars per minute. It is sparse OHLC, not a continuous transaction feed. The individual-tick export covers about five minutes outside RTH. Neither source proves a top/bottom tick fill or queue priority.

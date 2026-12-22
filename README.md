@@ -41,7 +41,7 @@ Start with the [deep research handoff](handoffs/2026-12-22_deep_research_update.
 
 ## Latest 1-minute grid — 2026-12-22
 
-The compact Free-plan 1-minute Supertrend candidate and its 4,800-setting screen are documented in the [latest handoff](handoffs/2026-12-22_free_plan_1m_grid_update.md). On the 16-session regular-OHLC NQ export, the default candidate returned 18 trades, 83.33% wins and PF 1.568; its 11-session training slice was 75% / PF 0.941. The 4,800-setting grid produced no configuration meeting 92% wins, three trades per five sessions and PF 9 across the full sample, training slice and later slice. The later slice was used during the search and is now development data. The new Pine file has not yet been compiled in TradingView.
+The compact Free-plan 1-minute Supertrend candidate, 4,800-case base screen, and expanded 14,400-case Heikin-gate screen are documented in the [latest handoff](handoffs/2026-12-22_free_plan_1m_grid_update.md). On the 16-session regular-OHLC NQ export, the default candidate returned 18 trades, 83.33% wins and PF 1.568; its 11-session training slice was 75% / PF 0.941. The expanded grid has 20 configurations that meet 92% wins, three trades per five sessions and PF 9 in aggregate, but none meet all three in both train and later slices. Its strongest combined-sample row uses a 20m Heikin Ashi gate: 15/16 wins and PF 16.93; training was 10/11 wins (90.91%) and the five-trade later slice was 5/5 with undefined PF. This is a research lead, not a validated result. The Pine gate selector includes 20m HA; default remains 60m standard. The script has not yet been compiled in TradingView.
 
 
 ## Cross-asset breadth audit correction — 2026-12-22

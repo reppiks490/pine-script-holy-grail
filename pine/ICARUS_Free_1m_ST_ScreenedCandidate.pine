@@ -26,8 +26,10 @@ int stLength = input.int(10, "Supertrend ATR length", minval=1, maxval=100, grou
 float stFactor = input.float(3.0, "Supertrend factor", minval=0.1, step=0.1, group=G1)
 float targetPts = input.float(13.0, "Fixed target (points; minimum 13)", minval=13.0, step=0.25, group=G1)
 float maxInitialRiskPts = input.float(80.0, "Maximum initial risk (points)", minval=1.0, step=0.25, group=G1)
-int cooldownMinutes = input.int(360, "Minimum spacing between entries (minutes)", minval=360, maxval=1440, group=G1,
-     tooltip="Blocks entries and reversals until this many minutes have elapsed since the last entry. The six-hour minimum limits RTH entries to at most two per day.")
+int cooldownMinutes = input.int(360, "Minimum spacing between entries (minutes)", minval=240, maxval=1440, group=G1,
+     tooltip="Blocks entries and reversals until this many minutes have elapsed since the last entry. The four-hour minimum limits RTH entries to at most two per day.")
+string gateMode = input.string("60m Standard", "Entry direction gate", options=["None", "10m HA", "20m HA", "10m+20m HA", "60m Standard", "10m HA+60m Standard", "20m HA+60m Standard", "10m+20m HA+60m Standard"], group=G1,
+     tooltip="Research selector. 10m/20m values use confirmed Heikin Ashi Supertrend; the 60m value uses confirmed standard candles.")
 bool showContext = input.bool(true, "Show 1m, 10m, 20m, and 60m context", group=G1)
 
 // This expression is stable across historical and realtime bars: the 60m
@@ -60,7 +62,20 @@ bool stReady = not na(dir1m) and not na(dir1m[1]) and not na(st1mLine)
 bool flip = barstate.isconfirmed and chartOK and stReady and dir1m != dir1m[1]
 // Pine ta.supertrend direction < 0 is bullish; direction > 0 is bearish.
 int signalSide = dir1m < 0 ? 1 : -1
-bool gatePass = flip and not na(dir60) and dir60 == dir1m
+bool pass10 = not na(dir10Ha) and dir10Ha == dir1m
+bool pass20 = not na(dir20Ha) and dir20Ha == dir1m
+bool pass60 = not na(dir60) and dir60 == dir1m
+bool gateDirectionPass = switch gateMode
+    "None" => true
+    "10m HA" => pass10
+    "20m HA" => pass20
+    "10m+20m HA" => pass10 and pass20
+    "60m Standard" => pass60
+    "10m HA+60m Standard" => pass10 and pass60
+    "20m HA+60m Standard" => pass20 and pass60
+    "10m+20m HA+60m Standard" => pass10 and pass20 and pass60
+    => false
+bool gatePass = flip and gateDirectionPass
 
 var int lastEntryTs = na
 bool cooldownOK = na(lastEntryTs) or time_close - lastEntryTs >= cooldownMinutes * 60000

@@ -31,6 +31,40 @@ class FreePineCandidateStaticTests(unittest.TestCase):
         self.assertIn('request.security(ethTicker, "60"', pine)
         self.assertNotIn("ticker.heikinashi(syminfo.tickerid)", pine)
 
+    def test_one_minute_supertrend_uses_extended_standard_series(self):
+        pine = SOURCE.read_text()
+        self.assertIn('request.security(ethTicker, "1", f_current_supertrend()', pine)
+        self.assertIn("lookahead=barmerge.lookahead_off", pine)
+        self.assertIn("stReady and flip1m", pine)
+        self.assertNotIn("[st1mLine, dir1m] = ta.supertrend", pine)
+
+    def test_early_close_flattening_uses_explicit_et_schedule(self):
+        pine = SOURCE.read_text()
+        self.assertIn('input.string("2026-09-07@13:00"', pine)
+        self.assertIn("f_rth_close_timestamp(earlyCloseSchedule)", pine)
+        self.assertIn("time_close < effectiveRthCloseTs", pine)
+        self.assertIn("time_close >= effectiveRthCloseTs", pine)
+        self.assertNotIn("session.islastbar_regular", pine)
+
+    def test_early_close_schedule_fails_closed_on_invalid_entries(self):
+        pine = SOURCE.read_text()
+        self.assertIn("closeScheduleValid", pine)
+        self.assertIn("runtime.error(\"Invalid early-close schedule", pine)
+        self.assertIn("closeTs := math.min(closeTs, parsedCloseTs)", pine)
+        self.assertIn("hourPart == math.floor(hourPart)", pine)
+        self.assertIn("minutePart == math.floor(minutePart)", pine)
+        self.assertIn("closeHour == 9 and closeMinute >= 30", pine)
+        self.assertIn('str.format_time(dateCheckTs, "yyyy-MM-dd", TZ) == dateText', pine)
+        self.assertIn('str.format_time(parsedCloseTs, "HH:mm", TZ) == timeText', pine)
+
+    def test_end_of_session_cancels_pending_entries_and_uses_entry_buffer(self):
+        pine = SOURCE.read_text()
+        self.assertIn("time_close < effectiveRthCloseTs - 60000", pine)
+        start = pine.index("if barstate.isconfirmed and eodBar")
+        end = pine.index("// Trail from a completed 1m bar", start)
+        end_of_day = pine[start:end]
+        self.assertLess(end_of_day.index("strategy.cancel_all()"), end_of_day.index("if strategy.position_size != 0"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,316 @@
+{
+  "status": "frozen_candidate_recent_source_replay; descriptive short sample only",
+  "candidate": {
+    "pine_path": "/workspace/icarus_free_1m_supertrend_candidate.pine",
+    "pine_sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f",
+    "profile": "1m standard OHLC Supertrend(14,3.5) flips; confirmed 20m HA Supertrend(14,3.5) gate; TP20; max initial risk80; 360m cooldown; RTH entries; flatten last observed RTH bar"
+  },
+  "execution_model": {
+    "entry": "next 1m open after confirmed 1m flip, 2 adverse ticks",
+    "commission_usd_per_side": 2.5,
+    "point_value_usd_per_point": 20.0,
+    "take_profit": "resting limit at target; no exit slippage",
+    "stop_and_market_exit_slippage_ticks": 2,
+    "same_1m_bar_stop_target_ambiguity": "stop first",
+    "spacing": "360 minutes between entries",
+    "higher_timeframe_mapping": "causal completed 20m Heikin Ashi Supertrend; UTC epoch-aligned reconstruction from 1m standard OHLC"
+  },
+  "overlap_audit": {
+    "previous_snapshot_rows": 8298,
+    "refreshed_snapshot_rows": 8355,
+    "overlapping_timestamps": 8298,
+    "previous_only_timestamps": 0,
+    "refreshed_only_timestamps": 57,
+    "overlap_ohlc_changed_timestamps": 0,
+    "first_changed_utc": null,
+    "last_changed_utc": null
+  },
+  "snapshot_replay_comparison": {
+    "all_trade_details_identical": true,
+    "all_metrics_identical": true,
+    "rth_dates_identical": true,
+    "interpretation": "The refresh adds only 57 later bars, with no OHLC changes in the 8,298-row overlap; they are premarket bars after the last completed RTH session."
+  },
+  "refreshed_snapshot": {
+    "source": {
+      "path": "/workspace/nq_yahoo_NQF_1m_2026-12-22_refresh.csv",
+      "archive_member": "Yahoo Finance chart API; NQ=F 1m snapshot",
+      "sha256": "d5eb4179ef02a0c9748efb080b42d3d3fbec17538cd15f63f89159d09f4afc45",
+      "rows": 8355,
+      "first_utc": "2026-12-14T05:00:00+00:00",
+      "last_utc": "2026-12-22T07:39:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 177060,
+      "duplicate_timestamps": 0,
+      "non_monotone_timestamps": 0,
+      "ohlc_violations": 0,
+      "off_nq_tick_ohlc_values": 0,
+      "rth_session_dates_et": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21"
+      ],
+      "rth_bars_by_date_et": {
+        "2026-12-14": 390,
+        "2026-12-15": 390,
+        "2026-12-16": 390,
+        "2026-12-17": 390,
+        "2026-12-18": 390,
+        "2026-12-21": 390
+      }
+    },
+    "diagnostics": {
+      "1m_supertrend_ready_bars": 8342,
+      "20m_ha_bars": 423,
+      "20m_ha_supertrend_ready_bars": 410,
+      "20m_ha_confirmed_at_1m_open": 8075,
+      "1m_flip_count": 168,
+      "mapping": "last completed UTC-epoch-aligned 20m HA bar whose close is at or before the 1m signal bar open"
+    },
+    "metrics": {
+      "sessions": 6,
+      "trades": 6,
+      "trades_per_session": 1.0,
+      "trades_per_5_sessions": 5.0,
+      "wins": 5,
+      "losses": 1,
+      "win_rate_pct": 83.33333333333333,
+      "net_usd": 360.0,
+      "expectancy_usd_per_trade": 60.0,
+      "profit_factor": 1.2229102167182662,
+      "average_win_usd": 395.0,
+      "average_loss_usd": -1615.0,
+      "max_trade_close_drawdown_usd": 1615.0,
+      "exit_reasons": {
+        "stop": 1,
+        "target": 5
+      }
+    },
+    "weekly": {
+      "2026-W51": {
+        "observed_sessions": 5,
+        "trades": 5,
+        "wins": 4,
+        "win_rate_pct": 80.0,
+        "net_usd": -35.0
+      },
+      "2026-W52": {
+        "observed_sessions": 1,
+        "trades": 1,
+        "wins": 1,
+        "win_rate_pct": 100.0,
+        "net_usd": 395.0
+      }
+    },
+    "trades": [
+      {
+        "side": "short",
+        "entry_et": "2026-12-14T09:59:00-05:00",
+        "exit_et": "2026-12-14T10:02:00-05:00",
+        "entry_price": 26563.0,
+        "exit_price": 26643.5,
+        "exit_reason": "stop",
+        "net_usd": -1615.0,
+        "win": false
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-15T10:24:00-05:00",
+        "exit_et": "2026-12-15T10:24:00-05:00",
+        "entry_price": 26359.5,
+        "exit_price": 26379.5,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-16T10:06:00-05:00",
+        "exit_et": "2026-12-16T10:06:00-05:00",
+        "entry_price": 26330.25,
+        "exit_price": 26350.25,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-17T12:42:00-05:00",
+        "exit_et": "2026-12-17T12:49:00-05:00",
+        "entry_price": 27563.0,
+        "exit_price": 27583.0,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-18T10:23:00-05:00",
+        "exit_et": "2026-12-18T10:24:00-05:00",
+        "entry_price": 27728.0,
+        "exit_price": 27748.0,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "short",
+        "entry_et": "2026-12-21T11:16:00-05:00",
+        "exit_et": "2026-12-21T11:18:00-05:00",
+        "entry_price": 28056.75,
+        "exit_price": 28036.75,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      }
+    ]
+  },
+  "prior_snapshot_replay": {
+    "source": {
+      "path": "/workspace/nq_yahoo_NQF_1m_2026-12-14_to_latest.csv",
+      "archive_member": "Yahoo Finance chart API; NQ=F 1m snapshot",
+      "sha256": "0dfa8911343390c89ea82b1e904981b4f5118519ac6a9b878bfe61a7c30d9ed0",
+      "rows": 8298,
+      "first_utc": "2026-12-14T05:00:00+00:00",
+      "last_utc": "2026-12-22T06:42:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 177060,
+      "duplicate_timestamps": 0,
+      "non_monotone_timestamps": 0,
+      "ohlc_violations": 0,
+      "off_nq_tick_ohlc_values": 0,
+      "rth_session_dates_et": [
+        "2026-12-14",
+        "2026-12-15",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-18",
+        "2026-12-21"
+      ],
+      "rth_bars_by_date_et": {
+        "2026-12-14": 390,
+        "2026-12-15": 390,
+        "2026-12-16": 390,
+        "2026-12-17": 390,
+        "2026-12-18": 390,
+        "2026-12-21": 390
+      }
+    },
+    "diagnostics": {
+      "1m_supertrend_ready_bars": 8285,
+      "20m_ha_bars": 421,
+      "20m_ha_supertrend_ready_bars": 408,
+      "20m_ha_confirmed_at_1m_open": 8018,
+      "1m_flip_count": 168,
+      "mapping": "last completed UTC-epoch-aligned 20m HA bar whose close is at or before the 1m signal bar open"
+    },
+    "metrics": {
+      "sessions": 6,
+      "trades": 6,
+      "trades_per_session": 1.0,
+      "trades_per_5_sessions": 5.0,
+      "wins": 5,
+      "losses": 1,
+      "win_rate_pct": 83.33333333333333,
+      "net_usd": 360.0,
+      "expectancy_usd_per_trade": 60.0,
+      "profit_factor": 1.2229102167182662,
+      "average_win_usd": 395.0,
+      "average_loss_usd": -1615.0,
+      "max_trade_close_drawdown_usd": 1615.0,
+      "exit_reasons": {
+        "stop": 1,
+        "target": 5
+      }
+    },
+    "weekly": {
+      "2026-W51": {
+        "observed_sessions": 5,
+        "trades": 5,
+        "wins": 4,
+        "win_rate_pct": 80.0,
+        "net_usd": -35.0
+      },
+      "2026-W52": {
+        "observed_sessions": 1,
+        "trades": 1,
+        "wins": 1,
+        "win_rate_pct": 100.0,
+        "net_usd": 395.0
+      }
+    },
+    "trades": [
+      {
+        "side": "short",
+        "entry_et": "2026-12-14T09:59:00-05:00",
+        "exit_et": "2026-12-14T10:02:00-05:00",
+        "entry_price": 26563.0,
+        "exit_price": 26643.5,
+        "exit_reason": "stop",
+        "net_usd": -1615.0,
+        "win": false
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-15T10:24:00-05:00",
+        "exit_et": "2026-12-15T10:24:00-05:00",
+        "entry_price": 26359.5,
+        "exit_price": 26379.5,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-16T10:06:00-05:00",
+        "exit_et": "2026-12-16T10:06:00-05:00",
+        "entry_price": 26330.25,
+        "exit_price": 26350.25,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-17T12:42:00-05:00",
+        "exit_et": "2026-12-17T12:49:00-05:00",
+        "entry_price": 27563.0,
+        "exit_price": 27583.0,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "long",
+        "entry_et": "2026-12-18T10:23:00-05:00",
+        "exit_et": "2026-12-18T10:24:00-05:00",
+        "entry_price": 27728.0,
+        "exit_price": 27748.0,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      },
+      {
+        "side": "short",
+        "entry_et": "2026-12-21T11:16:00-05:00",
+        "exit_et": "2026-12-21T11:18:00-05:00",
+        "entry_price": 28056.75,
+        "exit_price": 28036.75,
+        "exit_reason": "target",
+        "net_usd": 395.0,
+        "win": true
+      }
+    ]
+  },
+  "limitations": [
+    "Only six completed RTH sessions are covered; Dec 22 contributes overnight bars only and no completed RTH session.",
+    "Yahoo NQ=F contract and continuous-roll construction are unverified.",
+    "The candidate was frozen before this feed, but this small recent period is not a long-run validation set.",
+    "The Python OHLC simulator is not TradingView broker-emulator parity; exact first-entry stop tick logic may differ and 1m OHLC cannot resolve intrabar order.",
+    "20m HA context is rebuilt from this source with limited pre-window history; exchange-session aggregation behavior may differ from TradingView's security feed.",
+    "No settings were selected or adjusted from the refreshed results."
+  ]
+}

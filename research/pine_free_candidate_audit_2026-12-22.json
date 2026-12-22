@@ -1,0 +1,130 @@
+{
+  "status": "static_audit_only_tradingview_unverified",
+  "date": "2026-12-22",
+  "candidate": {
+    "path": "/workspace/pine-script-holy-grail/pine/icarus_free_1m_supertrend_candidate.pine",
+    "sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f",
+    "saved_defaults": {
+      "atr_length": 14,
+      "supertrend_factor": 3.5,
+      "default_gate": "20m HA",
+      "target_points": 20.0,
+      "maximum_initial_risk_points": 80.0,
+      "cooldown_minutes": 360
+    }
+  },
+  "verification": {
+    "static_command": "python -m unittest research/test_free_pine_candidate_static.py -v",
+    "static_tests_passed": 3,
+    "static_tests_failed": 0,
+    "pine_compiler_available_or_used": false,
+    "tradingview_strategy_tester_used": false,
+    "compiled_or_emulator_parity_verified": false
+  },
+  "sources": {
+    "matching_default_grid_runner": {
+      "path": "/workspace/pine-script-holy-grail/research/icarus_1m_st_mtf_grid.py",
+      "sha256": "2775d04edf7d405f1888c17f6a4c16d804934ec6647ffd990c8e0e6644901bf4",
+      "summary_path": "/workspace/pine-script-holy-grail/research/icarus_1m_st_mtf_grid_14400_summary.json",
+      "summary_sha256": "e67fc4c0ca40e2d47eb74e3f752afd7b707227058a27819e5ab3275cb03d55f6",
+      "grid_default_row": {
+        "trades": 16,
+        "wins": 15,
+        "win_rate_percent": 93.75,
+        "profit_factor": 16.93,
+        "net_usd": 5575,
+        "trade_close_drawdown_usd": 350,
+        "train_sessions": 11,
+        "train_trades_wins": "10/11",
+        "holdout_sessions": 5,
+        "holdout_trades_wins": "5/5",
+        "qualification": "selected on a short 16-session development sample; not long-run or untouched OOS evidence"
+      }
+    },
+    "older_nonmatching_replay_runner": {
+      "path": "/workspace/pine-script-holy-grail/research/icarus_free_1m_candidate_replay.py",
+      "sha256": "c429f4b856d9d8c84faccd9ae33f3f8874784589bed223704e674983afad2ef4",
+      "result_path": "/workspace/pine-script-holy-grail/research/icarus_free_1m_candidate_results.json",
+      "result_sha256": "4d89158607ed55e8887072c6d60e33295c75970d704342eae66cbb8ddad307d7",
+      "mismatch": [
+        "imports ATR length 10 and factor 3.0 instead of 14 and 3.5",
+        "replays a 60m standard gate instead of the default 20m HA gate",
+        "labels 10m/20m Heikin Ashi as display-only"
+      ]
+    },
+    "input_1m_chart_export": {
+      "path": "/workspace/user_nq_chart_exports/NQ1!_1_3.csv",
+      "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+      "rows": 22068,
+      "first_utc": "2026-08-30T22:00:00+00:00",
+      "last_utc": "2026-09-22T01:47:00+00:00"
+    }
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "high",
+      "topic": "1m-session parity",
+      "pine_lines": [52, 53],
+      "finding": "The chart-timeframe Supertrend uses chart bars. Only HTF requests force extended session. Research computes 1m state on an ETH-containing chart export; a regular-session-only chart changes the 1m indicator state and trade set.",
+      "recommendation": "Require and document standard candles with extended session enabled, or calculate the 1m ST from an explicit extended-session standard ticker and verify Pine timing against exported bars."
+    },
+    {
+      "id": "F2",
+      "priority": "high",
+      "topic": "shortened-session flattening",
+      "pine_lines": [58, 62, 161, 170],
+      "finding": "The Pine code only treats 16:00 ET as session close. The Python simulator flattens at the last observed RTH bar. A shortened session in the research window ends earlier; the Pine can retain a position into ETH and its later trade behavior diverges.",
+      "source_example": "2026-09-07 has 210 bars in the 09:30-16:00 RTH window, ending 12:59 ET.",
+      "recommendation": "Use exchange/session-aware close handling or explicitly handle the shortened-session calendar, then replay the dates."
+    },
+    {
+      "id": "F3",
+      "priority": "high",
+      "topic": "replay-runner mismatch",
+      "pine_lines": [27, 34],
+      "finding": "The current Pine defaults match the 14,400-cell `icarus_1m_st_mtf_grid.py` screen, but not the older `icarus_free_1m_candidate_replay.py` (ATR10/factor3.0/60m standard gate). The older runner is not evidence for this Pine default.",
+      "recommendation": "Keep the old baseline results explicitly labeled, and create a direct Pine-default ledger replay that matches all Pine session/entry/exit details before claiming parity."
+    },
+    {
+      "id": "F4",
+      "priority": "medium",
+      "topic": "risk cap semantics",
+      "pine_lines": [88, 92, 108, 120, 134, 159],
+      "finding": "The 80-point input limits modeled initial stop distance, not realized loss. Gaps, execution slippage, reversal order cancellation and market-close fill can exceed the set distance.",
+      "recommendation": "Report the setting as a stop-distance cap and report measured realized loss/DD separately."
+    },
+    {
+      "id": "F5",
+      "priority": "medium",
+      "topic": "intrabar precision",
+      "pine_lines": [2, 12, 13, 15],
+      "finding": "There is no lower-timeframe fill sequencing or tick/queue model. Same-minute stop/target hits and resting-limit priority cannot be validated from 1m OHLC.",
+      "recommendation": "Treat emulator results as OHLC estimates and use independent timestamped trade/quote data for fill-sequence audit where available."
+    },
+    {
+      "id": "F6",
+      "priority": "medium",
+      "topic": "confirmed HTF pattern",
+      "pine_lines": [37, 50],
+      "finding": "The `[1]` plus `lookahead_on` pattern is the standard confirmed-HTF construction and avoids using the active HTF candle. No source-level lookahead leak was found, but TradingView merge timing remains unverified.",
+      "recommendation": "Compile and replay on the intended NQ continuous contract, compare actual 10m/20m series timestamps with export parity, and record the symbol/session."
+    }
+  ],
+  "pine_footprint": {
+    "unique_request_security_calls": 3,
+    "plot_and_marker_calls": 8,
+    "lower_timeframe_requests": 0,
+    "loops_or_large_arrays": 0,
+    "assessment": "small source footprint; under the cited request/plot ceilings, but no TradingView compile performed"
+  },
+  "not_claimed": [
+    "guaranteed profitability",
+    "90% or higher long-run accuracy",
+    "minimum three trades per week",
+    "9:1 realized profit-to-loss ratio",
+    "top/bottom tick fills",
+    "TradingView compilation success",
+    "Pine/Python order-by-order parity"
+  ]
+}

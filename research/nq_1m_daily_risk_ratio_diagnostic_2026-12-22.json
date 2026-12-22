@@ -1,0 +1,3869 @@
+{
+  "status": "descriptive risk-ratio diagnostic; no configuration selection",
+  "source_file": "nq_1m_20mha_cap_sensitivity_2026-12-22.json",
+  "starting_equity_usd": 100000.0,
+  "costs_and_model_from_input": {
+    "base_supertrend_atr": 14,
+    "factor": 3.5,
+    "confirmed_gate": "20m Heikin Ashi Supertrend direction",
+    "entry": "regular 1m confirmed flip, next available RTH open",
+    "cooldown_minutes": 360,
+    "costs": {
+      "contracts": 1,
+      "point_value_usd": 20,
+      "commission_usd_per_side": 2.5,
+      "market_slippage_ticks_per_side": 2
+    }
+  },
+  "source_results": [
+    {
+      "name": "user_NQ1_continuous_1m",
+      "rth_session_count": 16,
+      "results": [
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 20.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 11,
+            "losses": 5,
+            "win_rate_pct": 68.75,
+            "wilson_95_pct": [
+              44.4,
+              85.84
+            ],
+            "net_usd": 730.0,
+            "net_nq_points_after_costs": 36.5,
+            "expectancy_usd_per_trade": 45.62,
+            "profit_factor": 1.351807,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.614458,
+            "break_even_win_rate_from_sample_payoff_pct": 61.9403,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 2.277585,
+            "daily_return_sortino_annualized_252": 3.151835,
+            "daily_return_calmar_annualized_252": 14.730485,
+            "daily_close_max_drawdown_usd": 830.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.823985,
+            "ending_equity_usd": 100730.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -415.0,
+                "equity_close_usd": 99585.0,
+                "daily_return_pct": -0.415
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 99840.0,
+                "daily_return_pct": 0.25606
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100095.0,
+                "daily_return_pct": 0.25541
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 100350.0,
+                "daily_return_pct": 0.25476
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -415.0,
+                "equity_close_usd": 99935.0,
+                "daily_return_pct": -0.41355
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -415.0,
+                "equity_close_usd": 99520.0,
+                "daily_return_pct": -0.41527
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 99775.0,
+                "daily_return_pct": 0.25623
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 100030.0,
+                "daily_return_pct": 0.25558
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 100285.0,
+                "daily_return_pct": 0.25492
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -415.0,
+                "equity_close_usd": 99870.0,
+                "daily_return_pct": -0.41382
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 100125.0,
+                "daily_return_pct": 0.25533
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100380.0,
+                "daily_return_pct": 0.25468
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100635.0,
+                "daily_return_pct": 0.25403
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -415.0,
+                "equity_close_usd": 100220.0,
+                "daily_return_pct": -0.41238
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100475.0,
+                "daily_return_pct": 0.25444
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100730.0,
+                "daily_return_pct": 0.25379
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 7,
+            "losses": 4,
+            "win_rate_pct": 63.6364,
+            "wilson_95_pct": [
+              35.38,
+              84.83
+            ],
+            "net_usd": 125.0,
+            "net_nq_points_after_costs": 6.25,
+            "expectancy_usd_per_trade": 11.36,
+            "profit_factor": 1.075301,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.614458,
+            "break_even_win_rate_from_sample_payoff_pct": 61.9403,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 0.557859,
+            "daily_return_sortino_annualized_252": 0.754467,
+            "daily_return_calmar_annualized_252": 3.510065,
+            "daily_close_max_drawdown_usd": 830.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.827105,
+            "ending_equity_usd": 100125.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -415.0,
+                "equity_close_usd": 99585.0,
+                "daily_return_pct": -0.415
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 99840.0,
+                "daily_return_pct": 0.25606
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100095.0,
+                "daily_return_pct": 0.25541
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 100350.0,
+                "daily_return_pct": 0.25476
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -415.0,
+                "equity_close_usd": 99935.0,
+                "daily_return_pct": -0.41355
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -415.0,
+                "equity_close_usd": 99520.0,
+                "daily_return_pct": -0.41527
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 99775.0,
+                "daily_return_pct": 0.25623
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 100030.0,
+                "daily_return_pct": 0.25558
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 100285.0,
+                "daily_return_pct": 0.25492
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -415.0,
+                "equity_close_usd": 99870.0,
+                "daily_return_pct": -0.41382
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 100125.0,
+                "daily_return_pct": 0.25533
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 4,
+            "losses": 1,
+            "win_rate_pct": 80.0,
+            "wilson_95_pct": [
+              37.55,
+              96.38
+            ],
+            "net_usd": 605.0,
+            "net_nq_points_after_costs": 30.25,
+            "expectancy_usd_per_trade": 121.0,
+            "profit_factor": 2.457831,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.614458,
+            "break_even_win_rate_from_sample_payoff_pct": 61.9403,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 6.438518,
+            "daily_return_sortino_annualized_252": 10.40796,
+            "daily_return_calmar_annualized_252": 86.125358,
+            "daily_close_max_drawdown_usd": 415.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.412504,
+            "ending_equity_usd": 100605.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -415.0,
+                "equity_close_usd": 100095.0,
+                "daily_return_pct": -0.41289
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100350.0,
+                "daily_return_pct": 0.25476
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100605.0,
+                "daily_return_pct": 0.25411
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 30.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 12,
+            "losses": 4,
+            "win_rate_pct": 75.0,
+            "wilson_95_pct": [
+              50.5,
+              89.82
+            ],
+            "net_usd": 865.0,
+            "net_nq_points_after_costs": 43.25,
+            "expectancy_usd_per_trade": 54.06,
+            "profit_factor": 1.394077,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 548.75,
+            "avg_win_to_avg_loss_ratio": 0.464692,
+            "break_even_win_rate_from_sample_payoff_pct": 68.2737,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 2.390451,
+            "daily_return_sortino_annualized_252": 3.111403,
+            "daily_return_calmar_annualized_252": 15.208782,
+            "daily_close_max_drawdown_usd": 965.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.955256,
+            "ending_equity_usd": 100865.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -615.0,
+                "equity_close_usd": 100405.0,
+                "daily_return_pct": -0.60879
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100055.0,
+                "daily_return_pct": -0.34859
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 100310.0,
+                "daily_return_pct": 0.25486
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 100565.0,
+                "daily_return_pct": 0.25421
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 100820.0,
+                "daily_return_pct": 0.25357
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -615.0,
+                "equity_close_usd": 100205.0,
+                "daily_return_pct": -0.61
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 100460.0,
+                "daily_return_pct": 0.25448
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100715.0,
+                "daily_return_pct": 0.25383
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100970.0,
+                "daily_return_pct": 0.25319
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -615.0,
+                "equity_close_usd": 100355.0,
+                "daily_return_pct": -0.60909
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100610.0,
+                "daily_return_pct": 0.2541
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100865.0,
+                "daily_return_pct": 0.25345
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 8,
+            "losses": 3,
+            "win_rate_pct": 72.7273,
+            "wilson_95_pct": [
+              43.44,
+              90.25
+            ],
+            "net_usd": 460.0,
+            "net_nq_points_after_costs": 23.0,
+            "expectancy_usd_per_trade": 41.82,
+            "profit_factor": 1.291139,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 526.67,
+            "avg_win_to_avg_loss_ratio": 0.484177,
+            "break_even_win_rate_from_sample_payoff_pct": 67.3774,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 1.822189,
+            "daily_return_sortino_annualized_252": 2.39853,
+            "daily_return_calmar_annualized_252": 11.605923,
+            "daily_close_max_drawdown_usd": 965.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.955256,
+            "ending_equity_usd": 100460.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -615.0,
+                "equity_close_usd": 100405.0,
+                "daily_return_pct": -0.60879
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100055.0,
+                "daily_return_pct": -0.34859
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 100310.0,
+                "daily_return_pct": 0.25486
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 100565.0,
+                "daily_return_pct": 0.25421
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 100820.0,
+                "daily_return_pct": 0.25357
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -615.0,
+                "equity_close_usd": 100205.0,
+                "daily_return_pct": -0.61
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 100460.0,
+                "daily_return_pct": 0.25448
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 4,
+            "losses": 1,
+            "win_rate_pct": 80.0,
+            "wilson_95_pct": [
+              37.55,
+              96.38
+            ],
+            "net_usd": 405.0,
+            "net_nq_points_after_costs": 20.25,
+            "expectancy_usd_per_trade": 81.0,
+            "profit_factor": 1.658537,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 615.0,
+            "avg_win_to_avg_loss_ratio": 0.414634,
+            "break_even_win_rate_from_sample_payoff_pct": 70.6897,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 3.336785,
+            "daily_return_sortino_annualized_252": 4.726349,
+            "daily_return_calmar_annualized_252": 36.925551,
+            "daily_close_max_drawdown_usd": 615.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.611879,
+            "ending_equity_usd": 100405.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -615.0,
+                "equity_close_usd": 99895.0,
+                "daily_return_pct": -0.61188
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100150.0,
+                "daily_return_pct": 0.25527
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100405.0,
+                "daily_return_pct": 0.25462
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 40.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 13,
+            "losses": 3,
+            "win_rate_pct": 81.25,
+            "wilson_95_pct": [
+              56.99,
+              93.41
+            ],
+            "net_usd": 1335.0,
+            "net_nq_points_after_costs": 66.75,
+            "expectancy_usd_per_trade": 83.44,
+            "profit_factor": 1.674242,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 660.0,
+            "avg_win_to_avg_loss_ratio": 0.386364,
+            "break_even_win_rate_from_sample_payoff_pct": 72.1311,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 3.513652,
+            "daily_return_sortino_annualized_252": 4.460786,
+            "daily_return_calmar_annualized_252": 20.265749,
+            "daily_close_max_drawdown_usd": 1165.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.146202,
+            "ending_equity_usd": 101335.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -815.0,
+                "equity_close_usd": 100205.0,
+                "daily_return_pct": -0.80677
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 99855.0,
+                "daily_return_pct": -0.34928
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 100110.0,
+                "daily_return_pct": 0.25537
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 100365.0,
+                "daily_return_pct": 0.25472
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 100620.0,
+                "daily_return_pct": 0.25407
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 255.0,
+                "equity_close_usd": 100875.0,
+                "daily_return_pct": 0.25343
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 101130.0,
+                "daily_return_pct": 0.25279
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 101385.0,
+                "daily_return_pct": 0.25215
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 101640.0,
+                "daily_return_pct": 0.25152
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -815.0,
+                "equity_close_usd": 100825.0,
+                "daily_return_pct": -0.80185
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 101080.0,
+                "daily_return_pct": 0.25291
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 101335.0,
+                "daily_return_pct": 0.25228
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 9,
+            "losses": 2,
+            "win_rate_pct": 81.8182,
+            "wilson_95_pct": [
+              52.3,
+              94.86
+            ],
+            "net_usd": 1130.0,
+            "net_nq_points_after_costs": 56.5,
+            "expectancy_usd_per_trade": 102.73,
+            "profit_factor": 1.969957,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 582.5,
+            "avg_win_to_avg_loss_ratio": 0.437768,
+            "break_even_win_rate_from_sample_payoff_pct": 69.5522,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 4.637304,
+            "daily_return_sortino_annualized_252": 6.154577,
+            "daily_return_calmar_annualized_252": 25.485597,
+            "daily_close_max_drawdown_usd": 1165.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.151983,
+            "ending_equity_usd": 101130.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -815.0,
+                "equity_close_usd": 100205.0,
+                "daily_return_pct": -0.80677
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 99855.0,
+                "daily_return_pct": -0.34928
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 100110.0,
+                "daily_return_pct": 0.25537
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 100365.0,
+                "daily_return_pct": 0.25472
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 100620.0,
+                "daily_return_pct": 0.25407
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 255.0,
+                "equity_close_usd": 100875.0,
+                "daily_return_pct": 0.25343
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 101130.0,
+                "daily_return_pct": 0.25279
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 4,
+            "losses": 1,
+            "win_rate_pct": 80.0,
+            "wilson_95_pct": [
+              37.55,
+              96.38
+            ],
+            "net_usd": 205.0,
+            "net_nq_points_after_costs": 10.25,
+            "expectancy_usd_per_trade": 41.0,
+            "profit_factor": 1.251534,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 815.0,
+            "avg_win_to_avg_loss_ratio": 0.312883,
+            "break_even_win_rate_from_sample_payoff_pct": 76.1682,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 1.394607,
+            "daily_return_sortino_annualized_252": 1.833294,
+            "daily_return_calmar_annualized_252": 13.409011,
+            "daily_close_max_drawdown_usd": 815.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.810865,
+            "ending_equity_usd": 100205.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -815.0,
+                "equity_close_usd": 99695.0,
+                "daily_return_pct": -0.81086
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 99950.0,
+                "daily_return_pct": 0.25578
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100205.0,
+                "daily_return_pct": 0.25513
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 60.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 15,
+            "losses": 1,
+            "win_rate_pct": 93.75,
+            "wilson_95_pct": [
+              71.67,
+              98.89
+            ],
+            "net_usd": 3475.0,
+            "net_nq_points_after_costs": 173.75,
+            "expectancy_usd_per_trade": 217.19,
+            "profit_factor": 10.928571,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 350.0,
+            "avg_win_to_avg_loss_ratio": 0.728571,
+            "break_even_win_rate_from_sample_payoff_pct": 57.8512,
+            "largest_loss_usd": -350.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 22.751249,
+            "daily_return_sortino_annualized_252": 39.288588,
+            "daily_return_calmar_annualized_252": 210.677621,
+            "daily_close_max_drawdown_usd": 350.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.338246,
+            "ending_equity_usd": 103475.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 255.0,
+                "equity_close_usd": 101275.0,
+                "daily_return_pct": 0.25243
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100925.0,
+                "daily_return_pct": -0.34559
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 101180.0,
+                "daily_return_pct": 0.25266
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 101435.0,
+                "daily_return_pct": 0.25203
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 101690.0,
+                "daily_return_pct": 0.25139
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 255.0,
+                "equity_close_usd": 101945.0,
+                "daily_return_pct": 0.25076
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 102200.0,
+                "daily_return_pct": 0.25013
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 102455.0,
+                "daily_return_pct": 0.24951
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 102710.0,
+                "daily_return_pct": 0.24889
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 102965.0,
+                "daily_return_pct": 0.24827
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 103220.0,
+                "daily_return_pct": 0.24766
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 103475.0,
+                "daily_return_pct": 0.24705
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 10,
+            "losses": 1,
+            "win_rate_pct": 90.9091,
+            "wilson_95_pct": [
+              62.26,
+              98.38
+            ],
+            "net_usd": 2200.0,
+            "net_nq_points_after_costs": 110.0,
+            "expectancy_usd_per_trade": 200.0,
+            "profit_factor": 7.285714,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 350.0,
+            "avg_win_to_avg_loss_ratio": 0.728571,
+            "break_even_win_rate_from_sample_payoff_pct": 57.8512,
+            "largest_loss_usd": -350.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 17.443156,
+            "daily_return_sortino_annualized_252": 30.191244,
+            "daily_return_calmar_annualized_252": 188.722315,
+            "daily_close_max_drawdown_usd": 350.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.342466,
+            "ending_equity_usd": 102200.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 255.0,
+                "equity_close_usd": 101275.0,
+                "daily_return_pct": 0.25243
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100925.0,
+                "daily_return_pct": -0.34559
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 101180.0,
+                "daily_return_pct": 0.25266
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 101435.0,
+                "daily_return_pct": 0.25203
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 101690.0,
+                "daily_return_pct": 0.25139
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 255.0,
+                "equity_close_usd": 101945.0,
+                "daily_return_pct": 0.25076
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 102200.0,
+                "daily_return_pct": 0.25013
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 5,
+            "losses": 0,
+            "win_rate_pct": 100.0,
+            "wilson_95_pct": [
+              56.55,
+              100.0
+            ],
+            "net_usd": 1275.0,
+            "net_nq_points_after_costs": 63.75,
+            "expectancy_usd_per_trade": 255.0,
+            "profit_factor": null,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": null,
+            "avg_win_to_avg_loss_ratio": null,
+            "break_even_win_rate_from_sample_payoff_pct": null,
+            "largest_loss_usd": null,
+            "longest_consecutive_loss_streak": 0,
+            "daily_return_sharpe_annualized_252": 3957.250004,
+            "daily_return_sortino_annualized_252": null,
+            "daily_return_calmar_annualized_252": null,
+            "daily_close_max_drawdown_usd": 0.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.0,
+            "ending_equity_usd": 101275.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 101275.0,
+                "daily_return_pct": 0.25243
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 80.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 15,
+            "losses": 1,
+            "win_rate_pct": 93.75,
+            "wilson_95_pct": [
+              71.67,
+              98.89
+            ],
+            "net_usd": 3475.0,
+            "net_nq_points_after_costs": 173.75,
+            "expectancy_usd_per_trade": 217.19,
+            "profit_factor": 10.928571,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 350.0,
+            "avg_win_to_avg_loss_ratio": 0.728571,
+            "break_even_win_rate_from_sample_payoff_pct": 57.8512,
+            "largest_loss_usd": -350.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 22.751249,
+            "daily_return_sortino_annualized_252": 39.288588,
+            "daily_return_calmar_annualized_252": 210.677621,
+            "daily_close_max_drawdown_usd": 350.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.338246,
+            "ending_equity_usd": 103475.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 255.0,
+                "equity_close_usd": 101275.0,
+                "daily_return_pct": 0.25243
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100925.0,
+                "daily_return_pct": -0.34559
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 101180.0,
+                "daily_return_pct": 0.25266
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 101435.0,
+                "daily_return_pct": 0.25203
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 101690.0,
+                "daily_return_pct": 0.25139
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 255.0,
+                "equity_close_usd": 101945.0,
+                "daily_return_pct": 0.25076
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 102200.0,
+                "daily_return_pct": 0.25013
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 102455.0,
+                "daily_return_pct": 0.24951
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 102710.0,
+                "daily_return_pct": 0.24889
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 102965.0,
+                "daily_return_pct": 0.24827
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 103220.0,
+                "daily_return_pct": 0.24766
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 103475.0,
+                "daily_return_pct": 0.24705
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 10,
+            "losses": 1,
+            "win_rate_pct": 90.9091,
+            "wilson_95_pct": [
+              62.26,
+              98.38
+            ],
+            "net_usd": 2200.0,
+            "net_nq_points_after_costs": 110.0,
+            "expectancy_usd_per_trade": 200.0,
+            "profit_factor": 7.285714,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 350.0,
+            "avg_win_to_avg_loss_ratio": 0.728571,
+            "break_even_win_rate_from_sample_payoff_pct": 57.8512,
+            "largest_loss_usd": -350.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 17.443156,
+            "daily_return_sortino_annualized_252": 30.191244,
+            "daily_return_calmar_annualized_252": 188.722315,
+            "daily_close_max_drawdown_usd": 350.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.342466,
+            "ending_equity_usd": 102200.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 255.0,
+                "equity_close_usd": 101275.0,
+                "daily_return_pct": 0.25243
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100925.0,
+                "daily_return_pct": -0.34559
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 255.0,
+                "equity_close_usd": 101180.0,
+                "daily_return_pct": 0.25266
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 255.0,
+                "equity_close_usd": 101435.0,
+                "daily_return_pct": 0.25203
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 255.0,
+                "equity_close_usd": 101690.0,
+                "daily_return_pct": 0.25139
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 255.0,
+                "equity_close_usd": 101945.0,
+                "daily_return_pct": 0.25076
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 255.0,
+                "equity_close_usd": 102200.0,
+                "daily_return_pct": 0.25013
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 5,
+            "losses": 0,
+            "win_rate_pct": 100.0,
+            "wilson_95_pct": [
+              56.55,
+              100.0
+            ],
+            "net_usd": 1275.0,
+            "net_nq_points_after_costs": 63.75,
+            "expectancy_usd_per_trade": 255.0,
+            "profit_factor": null,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": null,
+            "avg_win_to_avg_loss_ratio": null,
+            "break_even_win_rate_from_sample_payoff_pct": null,
+            "largest_loss_usd": null,
+            "longest_consecutive_loss_streak": 0,
+            "daily_return_sharpe_annualized_252": 3957.250004,
+            "daily_return_sortino_annualized_252": null,
+            "daily_return_calmar_annualized_252": null,
+            "daily_close_max_drawdown_usd": 0.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.0,
+            "ending_equity_usd": 101275.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.255
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100510.0,
+                "daily_return_pct": 0.25435
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.25371
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 101020.0,
+                "daily_return_pct": 0.25306
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 101275.0,
+                "daily_return_pct": 0.25243
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 20.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 9,
+            "losses": 7,
+            "win_rate_pct": 56.25,
+            "wilson_95_pct": [
+              33.18,
+              76.9
+            ],
+            "net_usd": 650.0,
+            "net_nq_points_after_costs": 32.5,
+            "expectancy_usd_per_trade": 40.62,
+            "profit_factor": 1.223752,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.951807,
+            "break_even_win_rate_from_sample_payoff_pct": 51.2346,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 1.576237,
+            "daily_return_sortino_annualized_252": 2.386407,
+            "daily_return_calmar_annualized_252": 11.882439,
+            "daily_close_max_drawdown_usd": 910.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.904123,
+            "ending_equity_usd": 100650.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -415.0,
+                "equity_close_usd": 99585.0,
+                "daily_return_pct": -0.415
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99980.0,
+                "daily_return_pct": 0.39665
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": -415.0,
+                "equity_close_usd": 99565.0,
+                "daily_return_pct": -0.41508
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 99960.0,
+                "daily_return_pct": 0.39673
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -415.0,
+                "equity_close_usd": 99545.0,
+                "daily_return_pct": -0.41517
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -415.0,
+                "equity_close_usd": 99130.0,
+                "daily_return_pct": -0.4169
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 99525.0,
+                "daily_return_pct": 0.39847
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 99920.0,
+                "daily_return_pct": 0.39689
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": -415.0,
+                "equity_close_usd": 99505.0,
+                "daily_return_pct": -0.41533
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -415.0,
+                "equity_close_usd": 99090.0,
+                "daily_return_pct": -0.41706
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 99485.0,
+                "daily_return_pct": 0.39863
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 99880.0,
+                "daily_return_pct": 0.39704
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100275.0,
+                "daily_return_pct": 0.39547
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -415.0,
+                "equity_close_usd": 99860.0,
+                "daily_return_pct": -0.41386
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100255.0,
+                "daily_return_pct": 0.39555
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 100650.0,
+                "daily_return_pct": 0.394
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 5,
+            "losses": 6,
+            "win_rate_pct": 45.4545,
+            "wilson_95_pct": [
+              21.27,
+              71.99
+            ],
+            "net_usd": -515.0,
+            "net_nq_points_after_costs": -25.75,
+            "expectancy_usd_per_trade": -46.82,
+            "profit_factor": 0.793173,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.951807,
+            "break_even_win_rate_from_sample_payoff_pct": 51.2346,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": -1.723464,
+            "daily_return_sortino_annualized_252": -2.383744,
+            "daily_return_calmar_annualized_252": -12.259195,
+            "daily_close_max_drawdown_usd": 910.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.91,
+            "ending_equity_usd": 99485.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -415.0,
+                "equity_close_usd": 99585.0,
+                "daily_return_pct": -0.415
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99980.0,
+                "daily_return_pct": 0.39665
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": -415.0,
+                "equity_close_usd": 99565.0,
+                "daily_return_pct": -0.41508
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 99960.0,
+                "daily_return_pct": 0.39673
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -415.0,
+                "equity_close_usd": 99545.0,
+                "daily_return_pct": -0.41517
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -415.0,
+                "equity_close_usd": 99130.0,
+                "daily_return_pct": -0.4169
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 99525.0,
+                "daily_return_pct": 0.39847
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 99920.0,
+                "daily_return_pct": 0.39689
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": -415.0,
+                "equity_close_usd": 99505.0,
+                "daily_return_pct": -0.41533
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -415.0,
+                "equity_close_usd": 99090.0,
+                "daily_return_pct": -0.41706
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 99485.0,
+                "daily_return_pct": 0.39863
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 4,
+            "losses": 1,
+            "win_rate_pct": 80.0,
+            "wilson_95_pct": [
+              37.55,
+              96.38
+            ],
+            "net_usd": 1165.0,
+            "net_nq_points_after_costs": 58.25,
+            "expectancy_usd_per_trade": 233.0,
+            "profit_factor": 3.807229,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.951807,
+            "break_even_win_rate_from_sample_payoff_pct": 51.2346,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 10.246446,
+            "daily_return_sortino_annualized_252": 20.038594,
+            "daily_return_calmar_annualized_252": 193.256245,
+            "daily_close_max_drawdown_usd": 415.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.410221,
+            "ending_equity_usd": 101165.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -415.0,
+                "equity_close_usd": 100375.0,
+                "daily_return_pct": -0.41175
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100770.0,
+                "daily_return_pct": 0.39352
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101165.0,
+                "daily_return_pct": 0.39198
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 30.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 11,
+            "losses": 5,
+            "win_rate_pct": 68.75,
+            "wilson_95_pct": [
+              44.4,
+              85.84
+            ],
+            "net_usd": 1535.0,
+            "net_nq_points_after_costs": 76.75,
+            "expectancy_usd_per_trade": 95.94,
+            "profit_factor": 1.546263,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 562.0,
+            "avg_win_to_avg_loss_ratio": 0.702847,
+            "break_even_win_rate_from_sample_payoff_pct": 58.7252,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 3.321311,
+            "daily_return_sortino_annualized_252": 4.808729,
+            "daily_return_calmar_annualized_252": 28.530257,
+            "daily_close_max_drawdown_usd": 965.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.950411,
+            "ending_equity_usd": 101535.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -615.0,
+                "equity_close_usd": 99385.0,
+                "daily_return_pct": -0.615
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99780.0,
+                "daily_return_pct": 0.39744
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 100175.0,
+                "daily_return_pct": 0.39587
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 100570.0,
+                "daily_return_pct": 0.39431
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -615.0,
+                "equity_close_usd": 99955.0,
+                "daily_return_pct": -0.61151
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 99605.0,
+                "daily_return_pct": -0.35016
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 100000.0,
+                "daily_return_pct": 0.39657
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -615.0,
+                "equity_close_usd": 100175.0,
+                "daily_return_pct": -0.61018
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 100570.0,
+                "daily_return_pct": 0.39431
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 100965.0,
+                "daily_return_pct": 0.39276
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 101360.0,
+                "daily_return_pct": 0.39122
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -615.0,
+                "equity_close_usd": 100745.0,
+                "daily_return_pct": -0.60675
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 101140.0,
+                "daily_return_pct": 0.39208
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101535.0,
+                "daily_return_pct": 0.39055
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 7,
+            "losses": 4,
+            "win_rate_pct": 63.6364,
+            "wilson_95_pct": [
+              35.38,
+              84.83
+            ],
+            "net_usd": 570.0,
+            "net_nq_points_after_costs": 28.5,
+            "expectancy_usd_per_trade": 51.82,
+            "profit_factor": 1.259681,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 548.75,
+            "avg_win_to_avg_loss_ratio": 0.719818,
+            "break_even_win_rate_from_sample_payoff_pct": 58.1457,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 1.741723,
+            "daily_return_sortino_annualized_252": 2.486293,
+            "daily_return_calmar_annualized_252": 14.525122,
+            "daily_close_max_drawdown_usd": 965.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.957436,
+            "ending_equity_usd": 100570.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -615.0,
+                "equity_close_usd": 99385.0,
+                "daily_return_pct": -0.615
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99780.0,
+                "daily_return_pct": 0.39744
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 100175.0,
+                "daily_return_pct": 0.39587
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 100570.0,
+                "daily_return_pct": 0.39431
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -615.0,
+                "equity_close_usd": 99955.0,
+                "daily_return_pct": -0.61151
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 99605.0,
+                "daily_return_pct": -0.35016
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 100000.0,
+                "daily_return_pct": 0.39657
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": -615.0,
+                "equity_close_usd": 100175.0,
+                "daily_return_pct": -0.61018
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 100570.0,
+                "daily_return_pct": 0.39431
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 4,
+            "losses": 1,
+            "win_rate_pct": 80.0,
+            "wilson_95_pct": [
+              37.55,
+              96.38
+            ],
+            "net_usd": 965.0,
+            "net_nq_points_after_costs": 48.25,
+            "expectancy_usd_per_trade": 193.0,
+            "profit_factor": 2.569106,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 615.0,
+            "avg_win_to_avg_loss_ratio": 0.642276,
+            "break_even_win_rate_from_sample_payoff_pct": 60.8911,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 6.825501,
+            "daily_return_sortino_annualized_252": 11.231475,
+            "daily_return_calmar_annualized_252": 102.212298,
+            "daily_close_max_drawdown_usd": 615.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.609122,
+            "ending_equity_usd": 100965.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -615.0,
+                "equity_close_usd": 100175.0,
+                "daily_return_pct": -0.61018
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100570.0,
+                "daily_return_pct": 0.39431
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 100965.0,
+                "daily_return_pct": 0.39276
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 40.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 12,
+            "losses": 4,
+            "win_rate_pct": 75.0,
+            "wilson_95_pct": [
+              50.5,
+              89.82
+            ],
+            "net_usd": 1945.0,
+            "net_nq_points_after_costs": 97.25,
+            "expectancy_usd_per_trade": 121.56,
+            "profit_factor": 1.695886,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 698.75,
+            "avg_win_to_avg_loss_ratio": 0.565295,
+            "break_even_win_rate_from_sample_payoff_pct": 63.8857,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 3.882929,
+            "daily_return_sortino_annualized_252": 5.347471,
+            "daily_return_calmar_annualized_252": 31.024379,
+            "daily_close_max_drawdown_usd": 1165.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.142493,
+            "ending_equity_usd": 101945.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -815.0,
+                "equity_close_usd": 99185.0,
+                "daily_return_pct": -0.815
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99580.0,
+                "daily_return_pct": 0.39825
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 99975.0,
+                "daily_return_pct": 0.39667
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 100370.0,
+                "daily_return_pct": 0.3951
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -815.0,
+                "equity_close_usd": 99555.0,
+                "daily_return_pct": -0.812
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 99205.0,
+                "daily_return_pct": -0.35156
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 99600.0,
+                "daily_return_pct": 0.39817
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 99995.0,
+                "daily_return_pct": 0.39659
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 100390.0,
+                "daily_return_pct": 0.39502
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 395.0,
+                "equity_close_usd": 100785.0,
+                "daily_return_pct": 0.39347
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 101180.0,
+                "daily_return_pct": 0.39192
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 101575.0,
+                "daily_return_pct": 0.39039
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 101970.0,
+                "daily_return_pct": 0.38888
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -815.0,
+                "equity_close_usd": 101155.0,
+                "daily_return_pct": -0.79925
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 101550.0,
+                "daily_return_pct": 0.39049
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101945.0,
+                "daily_return_pct": 0.38897
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 8,
+            "losses": 3,
+            "win_rate_pct": 72.7273,
+            "wilson_95_pct": [
+              43.44,
+              90.25
+            ],
+            "net_usd": 1180.0,
+            "net_nq_points_after_costs": 59.0,
+            "expectancy_usd_per_trade": 107.27,
+            "profit_factor": 1.59596,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 660.0,
+            "avg_win_to_avg_loss_ratio": 0.598485,
+            "break_even_win_rate_from_sample_payoff_pct": 62.5592,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 2,
+            "daily_return_sharpe_annualized_252": 3.376949,
+            "daily_return_sortino_annualized_252": 4.721218,
+            "daily_return_calmar_annualized_252": 26.777629,
+            "daily_close_max_drawdown_usd": 1165.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.151413,
+            "ending_equity_usd": 101180.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -815.0,
+                "equity_close_usd": 99185.0,
+                "daily_return_pct": -0.815
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99580.0,
+                "daily_return_pct": 0.39825
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 99975.0,
+                "daily_return_pct": 0.39667
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 100370.0,
+                "daily_return_pct": 0.3951
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": -815.0,
+                "equity_close_usd": 99555.0,
+                "daily_return_pct": -0.812
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 99205.0,
+                "daily_return_pct": -0.35156
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 99600.0,
+                "daily_return_pct": 0.39817
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 99995.0,
+                "daily_return_pct": 0.39659
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 100390.0,
+                "daily_return_pct": 0.39502
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 395.0,
+                "equity_close_usd": 100785.0,
+                "daily_return_pct": 0.39347
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 101180.0,
+                "daily_return_pct": 0.39192
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 4,
+            "losses": 1,
+            "win_rate_pct": 80.0,
+            "wilson_95_pct": [
+              37.55,
+              96.38
+            ],
+            "net_usd": 765.0,
+            "net_nq_points_after_costs": 38.25,
+            "expectancy_usd_per_trade": 153.0,
+            "profit_factor": 1.93865,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 815.0,
+            "avg_win_to_avg_loss_ratio": 0.484663,
+            "break_even_win_rate_from_sample_payoff_pct": 67.3554,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 4.535463,
+            "daily_return_sortino_annualized_252": 6.746923,
+            "daily_return_calmar_annualized_252": 57.911777,
+            "daily_close_max_drawdown_usd": 815.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.808612,
+            "ending_equity_usd": 100765.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": -815.0,
+                "equity_close_usd": 99975.0,
+                "daily_return_pct": -0.80861
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100370.0,
+                "daily_return_pct": 0.3951
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.39354
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 60.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 14,
+            "losses": 2,
+            "win_rate_pct": 87.5,
+            "wilson_95_pct": [
+              63.98,
+              96.5
+            ],
+            "net_usd": 3965.0,
+            "net_nq_points_after_costs": 198.25,
+            "expectancy_usd_per_trade": 247.81,
+            "profit_factor": 3.533546,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 782.5,
+            "avg_win_to_avg_loss_ratio": 0.504792,
+            "break_even_win_rate_from_sample_payoff_pct": 66.4544,
+            "largest_loss_usd": -1215.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 9.001196,
+            "daily_return_sortino_annualized_252": 12.266812,
+            "daily_return_calmar_annualized_252": 72.296286,
+            "daily_close_max_drawdown_usd": 1215.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.168663,
+            "ending_equity_usd": 103965.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -1215.0,
+                "equity_close_usd": 98785.0,
+                "daily_return_pct": -1.215
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99180.0,
+                "daily_return_pct": 0.39986
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 99575.0,
+                "daily_return_pct": 0.39827
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 99970.0,
+                "daily_return_pct": 0.39669
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 395.0,
+                "equity_close_usd": 100365.0,
+                "daily_return_pct": 0.39512
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100015.0,
+                "daily_return_pct": -0.34873
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 100410.0,
+                "daily_return_pct": 0.39494
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 100805.0,
+                "daily_return_pct": 0.39339
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 101200.0,
+                "daily_return_pct": 0.39185
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 395.0,
+                "equity_close_usd": 101595.0,
+                "daily_return_pct": 0.39032
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 101990.0,
+                "daily_return_pct": 0.3888
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 102385.0,
+                "daily_return_pct": 0.38729
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 102780.0,
+                "daily_return_pct": 0.3858
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 103175.0,
+                "daily_return_pct": 0.38432
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 103570.0,
+                "daily_return_pct": 0.38284
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 103965.0,
+                "daily_return_pct": 0.38138
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 9,
+            "losses": 2,
+            "win_rate_pct": 81.8182,
+            "wilson_95_pct": [
+              52.3,
+              94.86
+            ],
+            "net_usd": 1990.0,
+            "net_nq_points_after_costs": 99.5,
+            "expectancy_usd_per_trade": 180.91,
+            "profit_factor": 2.271565,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 782.5,
+            "avg_win_to_avg_loss_ratio": 0.504792,
+            "break_even_win_rate_from_sample_payoff_pct": 66.4544,
+            "largest_loss_usd": -1215.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 5.577469,
+            "daily_return_sortino_annualized_252": 7.518055,
+            "daily_return_calmar_annualized_252": 47.891775,
+            "daily_close_max_drawdown_usd": 1215.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.191293,
+            "ending_equity_usd": 101990.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": -1215.0,
+                "equity_close_usd": 98785.0,
+                "daily_return_pct": -1.215
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 99180.0,
+                "daily_return_pct": 0.39986
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 99575.0,
+                "daily_return_pct": 0.39827
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 99970.0,
+                "daily_return_pct": 0.39669
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 395.0,
+                "equity_close_usd": 100365.0,
+                "daily_return_pct": 0.39512
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 100015.0,
+                "daily_return_pct": -0.34873
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 100410.0,
+                "daily_return_pct": 0.39494
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 100805.0,
+                "daily_return_pct": 0.39339
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 101200.0,
+                "daily_return_pct": 0.39185
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 395.0,
+                "equity_close_usd": 101595.0,
+                "daily_return_pct": 0.39032
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 101990.0,
+                "daily_return_pct": 0.3888
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 5,
+            "losses": 0,
+            "win_rate_pct": 100.0,
+            "wilson_95_pct": [
+              56.55,
+              100.0
+            ],
+            "net_usd": 1975.0,
+            "net_nq_points_after_costs": 98.75,
+            "expectancy_usd_per_trade": 395.0,
+            "profit_factor": null,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": null,
+            "avg_win_to_avg_loss_ratio": null,
+            "break_even_win_rate_from_sample_payoff_pct": null,
+            "largest_loss_usd": null,
+            "longest_consecutive_loss_streak": 0,
+            "daily_return_sharpe_annualized_252": 2561.74919,
+            "daily_return_sortino_annualized_252": null,
+            "daily_return_calmar_annualized_252": null,
+            "daily_close_max_drawdown_usd": 0.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.0,
+            "ending_equity_usd": 101975.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 101185.0,
+                "daily_return_pct": 0.3919
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 101580.0,
+                "daily_return_pct": 0.39037
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101975.0,
+                "daily_return_pct": 0.38886
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 80.0,
+          "all": {
+            "sessions": 16,
+            "trades": 16,
+            "wins": 15,
+            "losses": 1,
+            "win_rate_pct": 93.75,
+            "wilson_95_pct": [
+              71.67,
+              98.89
+            ],
+            "net_usd": 5575.0,
+            "net_nq_points_after_costs": 278.75,
+            "expectancy_usd_per_trade": 348.44,
+            "profit_factor": 16.928571,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 350.0,
+            "avg_win_to_avg_loss_ratio": 1.128571,
+            "break_even_win_rate_from_sample_payoff_pct": 46.9799,
+            "largest_loss_usd": -350.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 29.600143,
+            "daily_return_sortino_annualized_252": 62.865545,
+            "daily_return_calmar_annualized_252": 407.249371,
+            "daily_close_max_drawdown_usd": 350.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.331518,
+            "ending_equity_usd": 105575.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 5,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 3,
+            "observed_weeks": 4,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 101185.0,
+                "daily_return_pct": 0.3919
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 101580.0,
+                "daily_return_pct": 0.39037
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 395.0,
+                "equity_close_usd": 101975.0,
+                "daily_return_pct": 0.38886
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 101625.0,
+                "daily_return_pct": -0.34322
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 102020.0,
+                "daily_return_pct": 0.38868
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 102415.0,
+                "daily_return_pct": 0.38718
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 102810.0,
+                "daily_return_pct": 0.38569
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 395.0,
+                "equity_close_usd": 103205.0,
+                "daily_return_pct": 0.3842
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 103600.0,
+                "daily_return_pct": 0.38273
+              },
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 103995.0,
+                "daily_return_pct": 0.38127
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 104390.0,
+                "daily_return_pct": 0.37983
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 104785.0,
+                "daily_return_pct": 0.37839
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 105180.0,
+                "daily_return_pct": 0.37696
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 105575.0,
+                "daily_return_pct": 0.37555
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "train": {
+            "sessions": 11,
+            "trades": 11,
+            "wins": 10,
+            "losses": 1,
+            "win_rate_pct": 90.9091,
+            "wilson_95_pct": [
+              62.26,
+              98.38
+            ],
+            "net_usd": 3600.0,
+            "net_nq_points_after_costs": 180.0,
+            "expectancy_usd_per_trade": 327.27,
+            "profit_factor": 11.285714,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 350.0,
+            "avg_win_to_avg_loss_ratio": 1.128571,
+            "break_even_win_rate_from_sample_payoff_pct": 46.9799,
+            "largest_loss_usd": -350.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 23.174479,
+            "daily_return_sortino_annualized_252": 49.434117,
+            "daily_return_calmar_annualized_252": 369.533229,
+            "daily_close_max_drawdown_usd": 350.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.337838,
+            "ending_equity_usd": 103600.0,
+            "weekly_trade_counts": {
+              "2026-W36": 5,
+              "2026-W37": 5,
+              "2026-W38": 1
+            },
+            "weeks_with_at_least_3_trades": 2,
+            "observed_weeks": 3,
+            "daily_equity": [
+              {
+                "session_et": "2026-08-31",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-01",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-02",
+                "net_usd": 395.0,
+                "equity_close_usd": 101185.0,
+                "daily_return_pct": 0.3919
+              },
+              {
+                "session_et": "2026-09-03",
+                "net_usd": 395.0,
+                "equity_close_usd": 101580.0,
+                "daily_return_pct": 0.39037
+              },
+              {
+                "session_et": "2026-09-04",
+                "net_usd": 395.0,
+                "equity_close_usd": 101975.0,
+                "daily_return_pct": 0.38886
+              },
+              {
+                "session_et": "2026-09-07",
+                "net_usd": -350.0,
+                "equity_close_usd": 101625.0,
+                "daily_return_pct": -0.34322
+              },
+              {
+                "session_et": "2026-09-08",
+                "net_usd": 395.0,
+                "equity_close_usd": 102020.0,
+                "daily_return_pct": 0.38868
+              },
+              {
+                "session_et": "2026-09-09",
+                "net_usd": 395.0,
+                "equity_close_usd": 102415.0,
+                "daily_return_pct": 0.38718
+              },
+              {
+                "session_et": "2026-09-10",
+                "net_usd": 395.0,
+                "equity_close_usd": 102810.0,
+                "daily_return_pct": 0.38569
+              },
+              {
+                "session_et": "2026-09-11",
+                "net_usd": 395.0,
+                "equity_close_usd": 103205.0,
+                "daily_return_pct": 0.3842
+              },
+              {
+                "session_et": "2026-09-14",
+                "net_usd": 395.0,
+                "equity_close_usd": 103600.0,
+                "daily_return_pct": 0.38273
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          },
+          "holdout": {
+            "sessions": 5,
+            "trades": 5,
+            "wins": 5,
+            "losses": 0,
+            "win_rate_pct": 100.0,
+            "wilson_95_pct": [
+              56.55,
+              100.0
+            ],
+            "net_usd": 1975.0,
+            "net_nq_points_after_costs": 98.75,
+            "expectancy_usd_per_trade": 395.0,
+            "profit_factor": null,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": null,
+            "avg_win_to_avg_loss_ratio": null,
+            "break_even_win_rate_from_sample_payoff_pct": null,
+            "largest_loss_usd": null,
+            "longest_consecutive_loss_streak": 0,
+            "daily_return_sharpe_annualized_252": 2561.74919,
+            "daily_return_sortino_annualized_252": null,
+            "daily_return_calmar_annualized_252": null,
+            "daily_close_max_drawdown_usd": 0.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.0,
+            "ending_equity_usd": 101975.0,
+            "weekly_trade_counts": {
+              "2026-W38": 4,
+              "2026-W39": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-09-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 100395.0,
+                "daily_return_pct": 0.395
+              },
+              {
+                "session_et": "2026-09-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100790.0,
+                "daily_return_pct": 0.39345
+              },
+              {
+                "session_et": "2026-09-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 101185.0,
+                "daily_return_pct": 0.3919
+              },
+              {
+                "session_et": "2026-09-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 101580.0,
+                "daily_return_pct": 0.39037
+              },
+              {
+                "session_et": "2026-09-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101975.0,
+                "daily_return_pct": 0.38886
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Yahoo_NQF_recent_1m",
+      "rth_session_count": 6,
+      "results": [
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 20.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 860.0,
+            "net_nq_points_after_costs": 43.0,
+            "expectancy_usd_per_trade": 143.33,
+            "profit_factor": 3.072289,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.614458,
+            "break_even_win_rate_from_sample_payoff_pct": 61.9403,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 8.309932,
+            "daily_return_sortino_annualized_252": 13.41133,
+            "daily_return_calmar_annualized_252": 105.194789,
+            "daily_close_max_drawdown_usd": 415.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.411461,
+            "ending_equity_usd": 100860.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -415.0,
+                "equity_close_usd": 99585.0,
+                "daily_return_pct": -0.415
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 99840.0,
+                "daily_return_pct": 0.25606
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 100095.0,
+                "daily_return_pct": 0.25541
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 100350.0,
+                "daily_return_pct": 0.25476
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100605.0,
+                "daily_return_pct": 0.25411
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100860.0,
+                "daily_return_pct": 0.25347
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 30.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 660.0,
+            "net_nq_points_after_costs": 33.0,
+            "expectancy_usd_per_trade": 110.0,
+            "profit_factor": 2.073171,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 615.0,
+            "avg_win_to_avg_loss_ratio": 0.414634,
+            "break_even_win_rate_from_sample_payoff_pct": 70.6897,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 4.924978,
+            "daily_return_sortino_annualized_252": 6.969239,
+            "daily_return_calmar_annualized_252": 52.086083,
+            "daily_close_max_drawdown_usd": 615.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.610968,
+            "ending_equity_usd": 100660.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -615.0,
+                "equity_close_usd": 99385.0,
+                "daily_return_pct": -0.615
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 99640.0,
+                "daily_return_pct": 0.25658
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 99895.0,
+                "daily_return_pct": 0.25592
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 100150.0,
+                "daily_return_pct": 0.25527
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100405.0,
+                "daily_return_pct": 0.25462
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100660.0,
+                "daily_return_pct": 0.25397
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 40.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 460.0,
+            "net_nq_points_after_costs": 23.0,
+            "expectancy_usd_per_trade": 76.67,
+            "profit_factor": 1.564417,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 815.0,
+            "avg_win_to_avg_loss_ratio": 0.312883,
+            "break_even_win_rate_from_sample_payoff_pct": 76.1682,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 2.807777,
+            "daily_return_sortino_annualized_252": 3.688992,
+            "daily_return_calmar_annualized_252": 26.204417,
+            "daily_close_max_drawdown_usd": 815.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.811268,
+            "ending_equity_usd": 100460.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -815.0,
+                "equity_close_usd": 99185.0,
+                "daily_return_pct": -0.815
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 99440.0,
+                "daily_return_pct": 0.2571
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 99695.0,
+                "daily_return_pct": 0.25644
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 99950.0,
+                "daily_return_pct": 0.25578
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 100205.0,
+                "daily_return_pct": 0.25513
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100460.0,
+                "daily_return_pct": 0.25448
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 60.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 60.0,
+            "net_nq_points_after_costs": 3.0,
+            "expectancy_usd_per_trade": 10.0,
+            "profit_factor": 1.049383,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 1215.0,
+            "avg_win_to_avg_loss_ratio": 0.209877,
+            "break_even_win_rate_from_sample_payoff_pct": 82.6531,
+            "largest_loss_usd": -1215.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 0.304129,
+            "daily_return_sortino_annualized_252": 0.368413,
+            "daily_return_calmar_annualized_252": 2.10105,
+            "daily_close_max_drawdown_usd": 1215.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.214271,
+            "ending_equity_usd": 100060.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -1215.0,
+                "equity_close_usd": 98785.0,
+                "daily_return_pct": -1.215
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 99040.0,
+                "daily_return_pct": 0.25814
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 99295.0,
+                "daily_return_pct": 0.25747
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 99550.0,
+                "daily_return_pct": 0.25681
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 99805.0,
+                "daily_return_pct": 0.25615
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 100060.0,
+                "daily_return_pct": 0.2555
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 13.0,
+          "risk_cap_points": 80.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": -340.0,
+            "net_nq_points_after_costs": -17.0,
+            "expectancy_usd_per_trade": -56.67,
+            "profit_factor": 0.789474,
+            "average_win_usd": 255.0,
+            "average_loss_usd_abs": 1615.0,
+            "avg_win_to_avg_loss_ratio": 0.157895,
+            "break_even_win_rate_from_sample_payoff_pct": 86.3636,
+            "largest_loss_usd": -1615.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": -1.127165,
+            "daily_return_sortino_annualized_252": -1.30713,
+            "daily_return_calmar_annualized_252": -8.252846,
+            "daily_close_max_drawdown_usd": 1615.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.615,
+            "ending_equity_usd": 99660.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -1615.0,
+                "equity_close_usd": 98385.0,
+                "daily_return_pct": -1.615
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 255.0,
+                "equity_close_usd": 98640.0,
+                "daily_return_pct": 0.25919
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 255.0,
+                "equity_close_usd": 98895.0,
+                "daily_return_pct": 0.25852
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 255.0,
+                "equity_close_usd": 99150.0,
+                "daily_return_pct": 0.25785
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 255.0,
+                "equity_close_usd": 99405.0,
+                "daily_return_pct": 0.25719
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 255.0,
+                "equity_close_usd": 99660.0,
+                "daily_return_pct": 0.25653
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 20.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 1560.0,
+            "net_nq_points_after_costs": 78.0,
+            "expectancy_usd_per_trade": 260.0,
+            "profit_factor": 4.759036,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 415.0,
+            "avg_win_to_avg_loss_ratio": 0.951807,
+            "break_even_win_rate_from_sample_payoff_pct": 51.2346,
+            "largest_loss_usd": -415.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 12.445091,
+            "daily_return_sortino_annualized_252": 24.247065,
+            "daily_return_calmar_annualized_252": 224.120359,
+            "daily_close_max_drawdown_usd": 415.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.408625,
+            "ending_equity_usd": 101560.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -415.0,
+                "equity_close_usd": 99585.0,
+                "daily_return_pct": -0.415
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 99980.0,
+                "daily_return_pct": 0.39665
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100375.0,
+                "daily_return_pct": 0.39508
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 100770.0,
+                "daily_return_pct": 0.39352
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 101165.0,
+                "daily_return_pct": 0.39198
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101560.0,
+                "daily_return_pct": 0.39045
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 30.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 1360.0,
+            "net_nq_points_after_costs": 68.0,
+            "expectancy_usd_per_trade": 226.67,
+            "profit_factor": 3.211382,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 615.0,
+            "avg_win_to_avg_loss_ratio": 0.642276,
+            "break_even_win_rate_from_sample_payoff_pct": 60.8911,
+            "largest_loss_usd": -615.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 8.710518,
+            "daily_return_sortino_annualized_252": 14.295683,
+            "daily_return_calmar_annualized_252": 125.849331,
+            "daily_close_max_drawdown_usd": 615.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.606748,
+            "ending_equity_usd": 101360.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -615.0,
+                "equity_close_usd": 99385.0,
+                "daily_return_pct": -0.615
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 99780.0,
+                "daily_return_pct": 0.39744
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 100175.0,
+                "daily_return_pct": 0.39587
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 100570.0,
+                "daily_return_pct": 0.39431
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100965.0,
+                "daily_return_pct": 0.39276
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101360.0,
+                "daily_return_pct": 0.39122
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 40.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 1160.0,
+            "net_nq_points_after_costs": 58.0,
+            "expectancy_usd_per_trade": 193.33,
+            "profit_factor": 2.423313,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 815.0,
+            "avg_win_to_avg_loss_ratio": 0.484663,
+            "break_even_win_rate_from_sample_payoff_pct": 67.3554,
+            "largest_loss_usd": -815.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 6.215284,
+            "daily_return_sortino_annualized_252": 9.228539,
+            "daily_return_calmar_annualized_252": 77.35254,
+            "daily_close_max_drawdown_usd": 815.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 0.805654,
+            "ending_equity_usd": 101160.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -815.0,
+                "equity_close_usd": 99185.0,
+                "daily_return_pct": -0.815
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 99580.0,
+                "daily_return_pct": 0.39825
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 99975.0,
+                "daily_return_pct": 0.39667
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 100370.0,
+                "daily_return_pct": 0.3951
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100765.0,
+                "daily_return_pct": 0.39354
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 101160.0,
+                "daily_return_pct": 0.392
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 60.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 760.0,
+            "net_nq_points_after_costs": 38.0,
+            "expectancy_usd_per_trade": 126.67,
+            "profit_factor": 1.625514,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 1215.0,
+            "avg_win_to_avg_loss_ratio": 0.325103,
+            "break_even_win_rate_from_sample_payoff_pct": 75.4658,
+            "largest_loss_usd": -1215.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 3.090137,
+            "daily_return_sortino_annualized_252": 4.099093,
+            "daily_return_calmar_annualized_252": 31.046258,
+            "daily_close_max_drawdown_usd": 1215.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.205836,
+            "ending_equity_usd": 100760.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -1215.0,
+                "equity_close_usd": 98785.0,
+                "daily_return_pct": -1.215
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 99180.0,
+                "daily_return_pct": 0.39986
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 99575.0,
+                "daily_return_pct": 0.39827
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 99970.0,
+                "daily_return_pct": 0.39669
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 100365.0,
+                "daily_return_pct": 0.39512
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 100760.0,
+                "daily_return_pct": 0.39356
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        },
+        {
+          "target_points": 20.0,
+          "risk_cap_points": 80.0,
+          "all": {
+            "sessions": 6,
+            "trades": 6,
+            "wins": 5,
+            "losses": 1,
+            "win_rate_pct": 83.3333,
+            "wilson_95_pct": [
+              43.65,
+              96.99
+            ],
+            "net_usd": 360.0,
+            "net_nq_points_after_costs": 18.0,
+            "expectancy_usd_per_trade": 60.0,
+            "profit_factor": 1.22291,
+            "average_win_usd": 395.0,
+            "average_loss_usd_abs": 1615.0,
+            "avg_win_to_avg_loss_ratio": 0.244582,
+            "break_even_win_rate_from_sample_payoff_pct": 80.3483,
+            "largest_loss_usd": -1615.0,
+            "longest_consecutive_loss_streak": 1,
+            "daily_return_sharpe_annualized_252": 1.211912,
+            "daily_return_sortino_annualized_252": 1.510805,
+            "daily_return_calmar_annualized_252": 10.123838,
+            "daily_close_max_drawdown_usd": 1615.0,
+            "daily_close_max_drawdown_pct_of_peak_equity": 1.609207,
+            "ending_equity_usd": 100360.0,
+            "weekly_trade_counts": {
+              "2026-W51": 5,
+              "2026-W52": 1
+            },
+            "weeks_with_at_least_3_trades": 1,
+            "observed_weeks": 2,
+            "daily_equity": [
+              {
+                "session_et": "2026-12-14",
+                "net_usd": -1615.0,
+                "equity_close_usd": 98385.0,
+                "daily_return_pct": -1.615
+              },
+              {
+                "session_et": "2026-12-15",
+                "net_usd": 395.0,
+                "equity_close_usd": 98780.0,
+                "daily_return_pct": 0.40148
+              },
+              {
+                "session_et": "2026-12-16",
+                "net_usd": 395.0,
+                "equity_close_usd": 99175.0,
+                "daily_return_pct": 0.39988
+              },
+              {
+                "session_et": "2026-12-17",
+                "net_usd": 395.0,
+                "equity_close_usd": 99570.0,
+                "daily_return_pct": 0.39829
+              },
+              {
+                "session_et": "2026-12-18",
+                "net_usd": 395.0,
+                "equity_close_usd": 99965.0,
+                "daily_return_pct": 0.39671
+              },
+              {
+                "session_et": "2026-12-21",
+                "net_usd": 395.0,
+                "equity_close_usd": 100360.0,
+                "daily_return_pct": 0.39514
+              }
+            ],
+            "ratio_basis": "Daily net PnL is assigned to entry session and compounded against prior session equity. Includes zero-trade observed RTH days. Sharpe and Sortino use 252-session annualization; Calmar uses compounded annualized return / daily-close max drawdown. Daily-close marks miss intraday floating drawdown. Ratios are unstable on these short, selected samples."
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "The NQ1! 16-session sample was used during strategy screening; its later five-session slice is not an untouched final test.",
+    "The Yahoo NQ=F sample has only six completed RTH sessions and does not establish annual performance.",
+    "Sharpe, Sortino, and Calmar annualization from 6\u201316 sessions is descriptive arithmetic, not stable estimation.",
+    "Drawdown is based on session-close equity from completed trades; it omits intraday mark-to-market, queue position, and unmodeled execution costs.",
+    "All rows are included. This diagnostic does not select a new Pine default."
+  ]
+}

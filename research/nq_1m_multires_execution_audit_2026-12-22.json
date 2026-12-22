@@ -1,0 +1,1427 @@
+{
+  "status": "frozen_candidate_multires_exit_audit",
+  "candidate": {
+    "pine_sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f",
+    "entry_chart": "standard NQ 1m",
+    "entry": "confirmed 1m Supertrend flip; next 1m open",
+    "signal": "ATR14/factor3.5; confirmed 20m Heikin Ashi Supertrend gate",
+    "target_points": 20,
+    "initial_risk_cap_points": 80,
+    "cooldown_minutes": 360,
+    "assumed_slippage_ticks": 2,
+    "commission_per_side_usd": 2.5,
+    "point_value_usd_per_point": 20
+  },
+  "sources": [
+    {
+      "path": "icarus_free_1m_supertrend_candidate.pine",
+      "sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f",
+      "bytes": 11283
+    },
+    {
+      "path": "user_nq_chart_exports/NQ1!_1_3.csv",
+      "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+      "rows": 22068,
+      "first_utc": "2026-08-30T22:00:00+00:00",
+      "last_utc": "2026-09-22T01:47:00+00:00"
+    },
+    {
+      "path": "user_nq_chart_exports/NQ1!_9.csv",
+      "sha256": "791b48fbe0c50397537d39c25a91fd509093fb722ba4835cc3abc739c8f6817c",
+      "rows": 20196,
+      "first_utc": "2025-07-31T22:00:00+00:00",
+      "last_utc": "2026-09-22T02:00:00+00:00"
+    },
+    {
+      "path": "user_nq_chart_exports/NQ1!_60.csv",
+      "sha256": "0d78edafee6ed71b5ecb8b6b72179531deb4447755f15cb3d77ad9631c9326e5",
+      "rows": 21967,
+      "first_utc": "2023-01-02T23:00:00+00:00",
+      "last_utc": "2026-09-22T01:00:00+00:00"
+    },
+    {
+      "path": "user_nq_tick_exports/NQ_30s.csv",
+      "sha256": "4c33476b6ce4a18ff992147ae4acbd68109df2b566f60b41a2573073058868e1",
+      "rows": 22063,
+      "first_utc": "2026-09-09T22:00:00+00:00",
+      "last_utc": "2026-09-21T20:59:30+00:00"
+    },
+    {
+      "path": "user_nq_tick_exports/NQ_10s.csv",
+      "sha256": "d94d4050b7a39f688a3689b7877544c84f78d3cc76abd601038754e6acf23d36",
+      "rows": 24506,
+      "first_utc": "2026-09-16T22:00:00+00:00",
+      "last_utc": "2026-09-21T20:59:50+00:00"
+    },
+    {
+      "path": "user_nq_tick_exports/NQ_1s.csv",
+      "sha256": "e6324fff59bf31916a7620e0de2711da815585d6cfa36e7e176dff8a8e074aca",
+      "rows": 51828,
+      "first_utc": "2026-09-20T22:00:00+00:00",
+      "last_utc": "2026-09-21T20:59:58+00:00"
+    },
+    {
+      "path": "user_nq_tick_exports/NQ_1000tick.csv",
+      "sha256": "f2c2452d8d45768bb5b32ef752b8706415b9f5ba7cac7cabe4099ca4fddcda3d",
+      "rows": 26113,
+      "first_utc": "2026-06-14T22:00:00+00:00",
+      "last_utc": "2026-09-22T06:01:50+00:00"
+    },
+    {
+      "path": "user_nq_tick_exports/NQ_1tick.csv",
+      "sha256": "4e667289eabaf0eaa98a777c52a591d34da38cedf3ed795e2e91f31619ef81a5",
+      "rows": 672,
+      "first_utc": "2026-09-22T05:48:54+00:00",
+      "last_utc": "2026-09-22T05:54:06+00:00",
+      "columns": [
+        "time",
+        "close"
+      ]
+    }
+  ],
+  "base_replay": {
+    "rth_sessions": 16,
+    "trade_count": 16,
+    "wins": 15,
+    "losses": 1,
+    "metrics": {
+      "sessions": 16,
+      "trades": 16,
+      "trades_per_session": 1.0,
+      "trades_per_5_sessions": 5.0,
+      "wins": 15,
+      "losses": 1,
+      "win_rate_pct": 93.75,
+      "net_usd": 5575.0,
+      "expectancy_usd_per_trade": 348.4375,
+      "profit_factor": 16.928571428571427,
+      "average_win_usd": 395.0,
+      "average_loss_usd": -350.0,
+      "max_trade_close_drawdown_usd": 350.0,
+      "exit_reasons": {
+        "target": 15,
+        "stop": 1
+      }
+    },
+    "trade_rows": [
+      {
+        "entry_et": "2026-08-31T09:36:00-04:00",
+        "exit_et": "2026-08-31T09:47:00-04:00",
+        "side": "short",
+        "entry_fill": 29409.75,
+        "exit_fill": 29389.75,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-01T11:07:00-04:00",
+        "exit_et": "2026-09-01T11:15:00-04:00",
+        "side": "short",
+        "entry_fill": 29198.25,
+        "exit_fill": 29178.25,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-02T09:31:00-04:00",
+        "exit_et": "2026-09-02T09:37:00-04:00",
+        "side": "short",
+        "entry_fill": 29064.25,
+        "exit_fill": 29044.25,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-03T10:20:00-04:00",
+        "exit_et": "2026-09-03T10:23:00-04:00",
+        "side": "long",
+        "entry_fill": 29344.25,
+        "exit_fill": 29364.25,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-04T10:13:00-04:00",
+        "exit_et": "2026-09-04T10:20:00-04:00",
+        "side": "short",
+        "entry_fill": 29605.5,
+        "exit_fill": 29585.5,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-07T09:37:00-04:00",
+        "exit_et": "2026-09-07T10:38:00-04:00",
+        "side": "short",
+        "entry_fill": 29607.0,
+        "exit_fill": 29624.25,
+        "exit_reason": "stop",
+        "net_usd": -350.0
+      },
+      {
+        "entry_et": "2026-09-08T09:32:00-04:00",
+        "exit_et": "2026-09-08T09:32:00-04:00",
+        "side": "short",
+        "entry_fill": 29634.75,
+        "exit_fill": 29614.75,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-09T10:19:00-04:00",
+        "exit_et": "2026-09-09T10:21:00-04:00",
+        "side": "short",
+        "entry_fill": 29505.0,
+        "exit_fill": 29485.0,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-10T11:55:00-04:00",
+        "exit_et": "2026-09-10T12:07:00-04:00",
+        "side": "short",
+        "entry_fill": 29205.0,
+        "exit_fill": 29185.0,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-11T09:45:00-04:00",
+        "exit_et": "2026-09-11T09:46:00-04:00",
+        "side": "long",
+        "entry_fill": 29434.5,
+        "exit_fill": 29454.5,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-14T11:06:00-04:00",
+        "exit_et": "2026-09-14T11:06:00-04:00",
+        "side": "long",
+        "entry_fill": 29031.25,
+        "exit_fill": 29051.25,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-15T10:11:00-04:00",
+        "exit_et": "2026-09-15T10:13:00-04:00",
+        "side": "short",
+        "entry_fill": 29363.0,
+        "exit_fill": 29343.0,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-16T13:54:00-04:00",
+        "exit_et": "2026-09-16T13:58:00-04:00",
+        "side": "long",
+        "entry_fill": 29448.5,
+        "exit_fill": 29468.5,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-17T10:00:00-04:00",
+        "exit_et": "2026-09-17T10:14:00-04:00",
+        "side": "long",
+        "entry_fill": 29690.0,
+        "exit_fill": 29710.0,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-18T09:59:00-04:00",
+        "exit_et": "2026-09-18T10:01:00-04:00",
+        "side": "short",
+        "entry_fill": 29773.0,
+        "exit_fill": 29753.0,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      },
+      {
+        "entry_et": "2026-09-21T11:01:00-04:00",
+        "exit_et": "2026-09-21T11:04:00-04:00",
+        "side": "long",
+        "entry_fill": 30556.75,
+        "exit_fill": 30576.75,
+        "exit_reason": "target",
+        "net_usd": 395.0
+      }
+    ]
+  },
+  "time_based_subbar_replays": [
+    {
+      "source": {
+        "path": "user_nq_tick_exports/NQ_30s.csv",
+        "sha256": "4c33476b6ce4a18ff992147ae4acbd68109df2b566f60b41a2573073058868e1",
+        "rows": 22063,
+        "first_utc": "2026-09-09T22:00:00+00:00",
+        "last_utc": "2026-09-21T20:59:30+00:00"
+      },
+      "bar_seconds": 30,
+      "accepted_rth_dates_et": [
+        "2026-09-10",
+        "2026-09-11",
+        "2026-09-14",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "daily_coverage": {
+        "2026-08-31": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-01": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-02": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-03": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-04": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-07": {
+          "rth_minutes": 210,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-08": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-09": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-10": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-11": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-14": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-15": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-16": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-17": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-18": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        },
+        "2026-09-21": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 2,
+          "max_children_per_minute": 2,
+          "accepted": true
+        }
+      },
+      "replay_metrics": {
+        "sessions": 8,
+        "trades": 8,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 8,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 3160.0,
+        "expectancy_usd_per_trade": 395.0,
+        "profit_factor": null,
+        "average_win_usd": 395.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 8
+        }
+      },
+      "same_trade_outcomes": 8,
+      "compared_trades": 8,
+      "changed_exit_timestamps": 4,
+      "trade_comparisons": [
+        {
+          "one_minute": {
+            "entry_et": "2026-09-10T11:55:00-04:00",
+            "exit_et": "2026-09-10T12:07:00-04:00",
+            "side": "short",
+            "entry_fill": 29205.0,
+            "exit_fill": 29185.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-10T11:55:00-04:00",
+            "exit_et": "2026-09-10T12:07:30-04:00",
+            "side": "short",
+            "entry_fill": 29205.0,
+            "exit_fill": 29185.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 30
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-11T09:45:00-04:00",
+            "exit_et": "2026-09-11T09:46:00-04:00",
+            "side": "long",
+            "entry_fill": 29434.5,
+            "exit_fill": 29454.5,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-11T09:45:00-04:00",
+            "exit_et": "2026-09-11T09:46:00-04:00",
+            "side": "long",
+            "entry_fill": 29434.5,
+            "exit_fill": 29454.5,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 0
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-14T11:06:00-04:00",
+            "exit_et": "2026-09-14T11:06:00-04:00",
+            "side": "long",
+            "entry_fill": 29031.25,
+            "exit_fill": 29051.25,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-14T11:06:00-04:00",
+            "exit_et": "2026-09-14T11:06:00-04:00",
+            "side": "long",
+            "entry_fill": 29031.25,
+            "exit_fill": 29051.25,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 0
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-15T10:11:00-04:00",
+            "exit_et": "2026-09-15T10:13:00-04:00",
+            "side": "short",
+            "entry_fill": 29363.0,
+            "exit_fill": 29343.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-15T10:11:00-04:00",
+            "exit_et": "2026-09-15T10:13:30-04:00",
+            "side": "short",
+            "entry_fill": 29363.0,
+            "exit_fill": 29343.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 30
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-16T13:54:00-04:00",
+            "exit_et": "2026-09-16T13:58:00-04:00",
+            "side": "long",
+            "entry_fill": 29448.5,
+            "exit_fill": 29468.5,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-16T13:54:00-04:00",
+            "exit_et": "2026-09-16T13:58:00-04:00",
+            "side": "long",
+            "entry_fill": 29448.5,
+            "exit_fill": 29468.5,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 0
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-17T10:00:00-04:00",
+            "exit_et": "2026-09-17T10:14:00-04:00",
+            "side": "long",
+            "entry_fill": 29690.0,
+            "exit_fill": 29710.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-17T10:00:00-04:00",
+            "exit_et": "2026-09-17T10:14:00-04:00",
+            "side": "long",
+            "entry_fill": 29690.0,
+            "exit_fill": 29710.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 0
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-18T09:59:00-04:00",
+            "exit_et": "2026-09-18T10:01:00-04:00",
+            "side": "short",
+            "entry_fill": 29773.0,
+            "exit_fill": 29753.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-18T09:59:00-04:00",
+            "exit_et": "2026-09-18T10:01:30-04:00",
+            "side": "short",
+            "entry_fill": 29773.0,
+            "exit_fill": 29753.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 30
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-21T11:01:00-04:00",
+            "exit_et": "2026-09-21T11:04:00-04:00",
+            "side": "long",
+            "entry_fill": 30556.75,
+            "exit_fill": 30576.75,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-21T11:01:00-04:00",
+            "exit_et": "2026-09-21T11:04:30-04:00",
+            "side": "long",
+            "entry_fill": 30556.75,
+            "exit_fill": 30576.75,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 30
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "user_nq_tick_exports/NQ_10s.csv",
+        "sha256": "d94d4050b7a39f688a3689b7877544c84f78d3cc76abd601038754e6acf23d36",
+        "rows": 24506,
+        "first_utc": "2026-09-16T22:00:00+00:00",
+        "last_utc": "2026-09-21T20:59:50+00:00"
+      },
+      "bar_seconds": 10,
+      "accepted_rth_dates_et": [
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "daily_coverage": {
+        "2026-08-31": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-01": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-02": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-03": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-04": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-07": {
+          "rth_minutes": 210,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-08": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-09": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-10": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-11": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-14": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-15": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-16": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": 0,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-17": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 6,
+          "max_children_per_minute": 6,
+          "accepted": true
+        },
+        "2026-09-18": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 6,
+          "max_children_per_minute": 6,
+          "accepted": true
+        },
+        "2026-09-21": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": 390,
+          "min_children_per_minute": 6,
+          "max_children_per_minute": 6,
+          "accepted": true
+        }
+      },
+      "replay_metrics": {
+        "sessions": 3,
+        "trades": 3,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 3,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1185.0,
+        "expectancy_usd_per_trade": 395.0,
+        "profit_factor": null,
+        "average_win_usd": 395.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 3
+        }
+      },
+      "same_trade_outcomes": 3,
+      "compared_trades": 3,
+      "changed_exit_timestamps": 3,
+      "trade_comparisons": [
+        {
+          "one_minute": {
+            "entry_et": "2026-09-17T10:00:00-04:00",
+            "exit_et": "2026-09-17T10:14:00-04:00",
+            "side": "long",
+            "entry_fill": 29690.0,
+            "exit_fill": 29710.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-17T10:00:00-04:00",
+            "exit_et": "2026-09-17T10:14:20-04:00",
+            "side": "long",
+            "entry_fill": 29690.0,
+            "exit_fill": 29710.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 20
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-18T09:59:00-04:00",
+            "exit_et": "2026-09-18T10:01:00-04:00",
+            "side": "short",
+            "entry_fill": 29773.0,
+            "exit_fill": 29753.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-18T09:59:00-04:00",
+            "exit_et": "2026-09-18T10:01:40-04:00",
+            "side": "short",
+            "entry_fill": 29773.0,
+            "exit_fill": 29753.0,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 40
+        },
+        {
+          "one_minute": {
+            "entry_et": "2026-09-21T11:01:00-04:00",
+            "exit_et": "2026-09-21T11:04:00-04:00",
+            "side": "long",
+            "entry_fill": 30556.75,
+            "exit_fill": 30576.75,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-21T11:01:00-04:00",
+            "exit_et": "2026-09-21T11:04:50-04:00",
+            "side": "long",
+            "entry_fill": 30556.75,
+            "exit_fill": 30576.75,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 50
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "user_nq_tick_exports/NQ_1s.csv",
+        "sha256": "e6324fff59bf31916a7620e0de2711da815585d6cfa36e7e176dff8a8e074aca",
+        "rows": 51828,
+        "first_utc": "2026-09-20T22:00:00+00:00",
+        "last_utc": "2026-09-21T20:59:58+00:00"
+      },
+      "bar_seconds": 1,
+      "accepted_rth_dates_et": [
+        "2026-09-21"
+      ],
+      "daily_coverage": {
+        "2026-08-31": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-01": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-02": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-03": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-04": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-07": {
+          "rth_minutes": 210,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-08": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-09": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-10": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-11": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-14": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-15": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-16": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-17": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-18": {
+          "rth_minutes": 390,
+          "minutes_covered": 0,
+          "minute_ohlc_exact": 0,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 0,
+          "max_children_per_minute": 0,
+          "accepted": false
+        },
+        "2026-09-21": {
+          "rth_minutes": 390,
+          "minutes_covered": 390,
+          "minute_ohlc_exact": 390,
+          "expected_child_count_minutes": null,
+          "min_children_per_minute": 44,
+          "max_children_per_minute": 60,
+          "accepted": true
+        }
+      },
+      "replay_metrics": {
+        "sessions": 1,
+        "trades": 1,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 395.0,
+        "expectancy_usd_per_trade": 395.0,
+        "profit_factor": null,
+        "average_win_usd": 395.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 1
+        }
+      },
+      "same_trade_outcomes": 1,
+      "compared_trades": 1,
+      "changed_exit_timestamps": 1,
+      "trade_comparisons": [
+        {
+          "one_minute": {
+            "entry_et": "2026-09-21T11:01:00-04:00",
+            "exit_et": "2026-09-21T11:04:00-04:00",
+            "side": "long",
+            "entry_fill": 30556.75,
+            "exit_fill": 30576.75,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "lower_timeframe": {
+            "entry_et": "2026-09-21T11:01:00-04:00",
+            "exit_et": "2026-09-21T11:04:56-04:00",
+            "side": "long",
+            "entry_fill": 30556.75,
+            "exit_fill": 30576.75,
+            "exit_reason": "target",
+            "net_usd": 395.0
+          },
+          "same_trade_outcome_and_fill": true,
+          "exit_timestamp_shift_seconds": 56
+        }
+      ]
+    }
+  ],
+  "100tick_audit": {
+    "common_window_rth_dates": 13,
+    "common_window_full_390m_dates": 11,
+    "common_minutes": 4828,
+    "contained_100tick_bars": 23158,
+    "active_exit_minutes": 120,
+    "active_exit_minutes_with_contained_bars": 70,
+    "active_exit_minutes_exact_high_low": 34,
+    "dual_touch_minutes": 0,
+    "contained_target_trades": 11,
+    "contained_stop_trades": 0,
+    "fallback_stop_trades": 1,
+    "fallback_target_trades": 0,
+    "baseline_metrics_in_common_window": {
+      "sessions": 13,
+      "trades": 12,
+      "trades_per_session": 0.9230769230769231,
+      "trades_per_5_sessions": 4.615384615384615,
+      "wins": 11,
+      "losses": 1,
+      "win_rate_pct": 91.66666666666667,
+      "net_usd": 3995.0,
+      "expectancy_usd_per_trade": 332.9166666666667,
+      "profit_factor": 12.414285714285715,
+      "average_win_usd": 395.0,
+      "average_loss_usd": -350.0,
+      "max_trade_close_drawdown_usd": 350.0,
+      "exit_reasons": {
+        "target": 11,
+        "stop": 1
+      }
+    },
+    "partial_100tick_metrics": {
+      "sessions": 13,
+      "trades": 12,
+      "trades_per_session": 0.9230769230769231,
+      "trades_per_5_sessions": 4.615384615384615,
+      "wins": 11,
+      "losses": 1,
+      "win_rate_pct": 91.66666666666667,
+      "net_usd": 3995.0,
+      "expectancy_usd_per_trade": 332.9166666666667,
+      "profit_factor": 12.414285714285715,
+      "average_win_usd": 395.0,
+      "average_loss_usd": -350.0,
+      "max_trade_close_drawdown_usd": 350.0,
+      "exit_reasons": {
+        "target": 11,
+        "stop": 1
+      }
+    },
+    "changed_trade_outcomes": 0,
+    "limitations": [
+      "100-tick OHLC aggregates are not trade-by-trade NQ tape. Exact fills and queue position are unobserved.",
+      "Only bars with the next timestamp inside the same minute qualify. Missing triggers use 1m OHLC. Dual touches use stop first.",
+      "September inputs participated in selection. No independent returns, native TradingView parity or live performance inferred."
+    ]
+  },
+  "1000tick_exit_check": {
+    "source": {
+      "path": "user_nq_tick_exports/NQ_1000tick.csv",
+      "sha256": "f2c2452d8d45768bb5b32ef752b8706415b9f5ba7cac7cabe4099ca4fddcda3d",
+      "rows": 26113,
+      "first_utc": "2026-06-14T22:00:00+00:00",
+      "last_utc": "2026-09-22T06:01:50+00:00"
+    },
+    "timestamps_preserved_at_nanoseconds": true,
+    "safe_bar_rule": "For each minute, include every volume bar except the final bar that starts in that minute; the next volume-bar start must remain in the same minute.",
+    "safe_bar_outside_parent_1m_range": 0,
+    "bracket_trades": 16,
+    "safe_bar_exit_touches": 8,
+    "target_trades_with_safe_touch": 8,
+    "unresolved_target_trades": 7,
+    "unresolved_stops": 1,
+    "trade_rows": [
+      {
+        "trade": {
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "side": "short",
+          "entry_fill": 29409.75,
+          "exit_fill": 29389.75,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 2,
+        "exit_level": 29389.75,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-01T11:07:00-04:00",
+          "exit_et": "2026-09-01T11:15:00-04:00",
+          "side": "short",
+          "entry_fill": 29198.25,
+          "exit_fill": 29178.25,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29178.25,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-02T09:31:00-04:00",
+          "exit_et": "2026-09-02T09:37:00-04:00",
+          "side": "short",
+          "entry_fill": 29064.25,
+          "exit_fill": 29044.25,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 1,
+        "exit_level": 29044.25,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "side": "long",
+          "entry_fill": 29344.25,
+          "exit_fill": 29364.25,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29364.25,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "side": "short",
+          "entry_fill": 29605.5,
+          "exit_fill": 29585.5,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 1,
+        "exit_level": 29585.5,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "side": "short",
+          "entry_fill": 29607.0,
+          "exit_fill": 29624.25,
+          "exit_reason": "stop",
+          "net_usd": -350.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29623.75,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "side": "short",
+          "entry_fill": 29634.75,
+          "exit_fill": 29614.75,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 2,
+        "exit_level": 29614.75,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "side": "short",
+          "entry_fill": 29505.0,
+          "exit_fill": 29485.0,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 1,
+        "exit_level": 29485.0,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "side": "short",
+          "entry_fill": 29205.0,
+          "exit_fill": 29185.0,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29185.0,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "side": "long",
+          "entry_fill": 29434.5,
+          "exit_fill": 29454.5,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 2,
+        "exit_level": 29454.5,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-14T11:06:00-04:00",
+          "exit_et": "2026-09-14T11:06:00-04:00",
+          "side": "long",
+          "entry_fill": 29031.25,
+          "exit_fill": 29051.25,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 1,
+        "exit_level": 29051.25,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-15T10:11:00-04:00",
+          "exit_et": "2026-09-15T10:13:00-04:00",
+          "side": "short",
+          "entry_fill": 29363.0,
+          "exit_fill": 29343.0,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29343.0,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "side": "long",
+          "entry_fill": 29448.5,
+          "exit_fill": 29468.5,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29468.5,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "side": "long",
+          "entry_fill": 29690.0,
+          "exit_fill": 29710.0,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 1,
+        "exit_level": 29710.0,
+        "exit_level_touched_in_safe_bar": true,
+        "strictly_traded_through_level": true,
+        "resolution": "target/stop touch corroborated in contained volume bar"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "side": "short",
+          "entry_fill": 29773.0,
+          "exit_fill": 29753.0,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 29753.0,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      },
+      {
+        "trade": {
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "side": "long",
+          "entry_fill": 30556.75,
+          "exit_fill": 30576.75,
+          "exit_reason": "target",
+          "net_usd": 395.0
+        },
+        "safe_1000tick_bars_in_exit_minute": 0,
+        "exit_level": 30576.75,
+        "exit_level_touched_in_safe_bar": false,
+        "strictly_traded_through_level": false,
+        "resolution": "unresolved by contained volume bars; retain 1m result"
+      }
+    ]
+  },
+  "one_tick_scope": {
+    "source": {
+      "path": "user_nq_tick_exports/NQ_1tick.csv",
+      "sha256": "4e667289eabaf0eaa98a777c52a591d34da38cedf3ed795e2e91f31619ef81a5",
+      "rows": 672,
+      "first_utc": "2026-09-22T05:48:54+00:00",
+      "last_utc": "2026-09-22T05:54:06+00:00",
+      "columns": [
+        "time",
+        "close"
+      ]
+    },
+    "interpretation": "672 close-only records from 2026-09-22 05:48:54 through 05:54:06 UTC; outside the RTH trades scored here and not a full tick tape."
+  },
+  "limitations": [
+    "All samples are from the same September development tape used to screen/select the candidate; none is an independent performance holdout.",
+    "Time-based OHLC subbars establish which interval touched a level, not transaction-by-transaction fills, queue position, or top/bottom tick fills.",
+    "Tick-count bars are OHLC aggregates; 1000-tick bars are sparse inside one-minute exits. Unresolved exits retain the conservative 1m outcome.",
+    "No TradingView broker-emulator or live fill parity is established by these files."
+  ]
+}

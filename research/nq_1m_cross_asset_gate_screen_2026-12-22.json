@@ -1,0 +1,2157 @@
+{
+  "status": "development_screen_only_small_sample_not_independent_validation",
+  "screen_date": "2026-12-22",
+  "candidate": {
+    "pine_sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f",
+    "entry_series": "standard NQ 1-minute OHLC",
+    "entry_rule": "confirmed NQ Supertrend(14,3.5) flip at next 1m open",
+    "native_direction_gate": "confirmed NQ 20m HA Supertrend(14,3.5)",
+    "target_points": 20.0,
+    "initial_stop_rule": "Pine candidate Supertrend-based stop, capped to 80 NQ points; 1m close-based Supertrend trailing applies to later bars",
+    "minimum_entry_spacing_minutes": 360,
+    "entry_hours": "RTH 09:30-15:59 ET; no overnight entry",
+    "flattening": "flat at observed RTH session end",
+    "costs": {
+      "slippage_ticks_per_market_side": 2,
+      "nq_tick_size_points": 0.25,
+      "commission_usd_per_side": 2.5,
+      "nq_point_value_usd_per_point": 20.0
+    },
+    "position_size": "one NQ contract",
+    "data_source_of_signals_and_fills": "selected NQ standard 1m OHLC archive member",
+    "execution_ambiguity_rule": "within each 1m bar, stop is assumed first if both stop and target are touched; target fills at requested limit; market entry/stop/flip/close use the stated 2-tick adverse slippage"
+  },
+  "predeclared_cases_only": [
+    "nq_20m_ha_baseline",
+    "nq_plus_es_20m_ha",
+    "nq_plus_ym_20m_ha",
+    "nq_plus_es_and_ym_20m_ha",
+    "nq_plus_two_of_es_ym_gc_si_pl_pa"
+  ],
+  "asset_mapping": {
+    "state_direction": "Supertrend direction on HA-converted completed 20m bars, +1 bullish and -1 bearish",
+    "cross_asset_qualification": "same direction as the NQ flip",
+    "majority_rule": "2 or more of the six named symbols must match the NQ flip; missing joined context is not counted as aligned",
+    "asset_ids": {
+      "ES": 21,
+      "YM": 22,
+      "GC": 23,
+      "SI": 24,
+      "PL": 25,
+      "PA": 26
+    },
+    "vote_id": 90,
+    "BTC_note": "CME BTC 1m OHLC is loaded and its exact timestamp/20m context coverage is reported; BTC is not part of any gate because the five gate cases were predeclared without it."
+  },
+  "archive": {
+    "path": "/workspace/multi-level-csv-chart-types.zip",
+    "sha256": "f003a8f6b045adecc1c89e44ce02b2154a98734f1b34d56f1e34a44c014a1444",
+    "sources": {
+      "NQ": {
+        "symbol": "NQ",
+        "member": "Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+        "sha256_uncompressed_member": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+        "bytes_uncompressed_member": 942493,
+        "rows": 22068,
+        "first_utc": "2026-08-30T22:00:00+00:00",
+        "last_utc": "2026-09-22T01:47:00+00:00",
+        "unique_timestamps": 22068,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 176460,
+        "one_minute_gap_count": 22051,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "ES": {
+        "symbol": "ES",
+        "member": "Csv files for different chart types/CME_MINI_DL_ES1!, 1 5.csv",
+        "sha256_uncompressed_member": "319d031407f995e5e991aa0b926fc07638050ac054b2b82ccc3aad96ba73bdb8",
+        "bytes_uncompressed_member": 1269959,
+        "rows": 22080,
+        "first_utc": "2026-08-30T22:00:00+00:00",
+        "last_utc": "2026-09-22T02:03:00+00:00",
+        "unique_timestamps": 22080,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 176460,
+        "one_minute_gap_count": 22059,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "YM": {
+        "symbol": "YM",
+        "member": "Csv files for different chart types/CBOT_MINI_DL_YM1!, 1 5.csv",
+        "sha256_uncompressed_member": "a7152c5f564196ebfc057616f1d17bda067ecc15f264b7606c1b215962319a69",
+        "bytes_uncompressed_member": 1204149,
+        "rows": 21218,
+        "first_utc": "2026-08-30T22:00:00+00:00",
+        "last_utc": "2026-09-22T02:03:00+00:00",
+        "unique_timestamps": 21218,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 176460,
+        "one_minute_gap_count": 20536,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "GC": {
+        "symbol": "GC",
+        "member": "Csv files for different chart types/COMEX_DL_GC1!, 1 5.csv",
+        "sha256_uncompressed_member": "c909ff51feb662930decb98c30c6232ccb487879570c64041b01728b3988a48f",
+        "bytes_uncompressed_member": 1296509,
+        "rows": 22159,
+        "first_utc": "2026-08-30T22:00:00+00:00",
+        "last_utc": "2026-09-22T02:04:00+00:00",
+        "unique_timestamps": 22159,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60.0,
+        "max_gap_seconds": 176460,
+        "one_minute_gap_count": 22127,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "SI": {
+        "symbol": "SI",
+        "member": "Csv files for different chart types/COMEX_DL_SI1!, 1 5.csv",
+        "sha256_uncompressed_member": "47a7ce28eef117bda7cbdb5660ee780711aa74332fa2b19a60e0ae23e505b9b4",
+        "bytes_uncompressed_member": 1273019,
+        "rows": 21424,
+        "first_utc": "2026-08-30T22:00:00+00:00",
+        "last_utc": "2026-09-22T02:04:00+00:00",
+        "unique_timestamps": 21424,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 176460,
+        "one_minute_gap_count": 20786,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "PL": {
+        "symbol": "PL",
+        "member": "Csv files for different chart types/NYMEX_DL_PL1!, 1 5.csv",
+        "sha256_uncompressed_member": "aa3598a97caac8e6bf507f717a06cf54d545a02402d6b0f678fdffc32993a130",
+        "bytes_uncompressed_member": 1529900,
+        "rows": 24526,
+        "first_utc": "2026-08-23T22:00:00+00:00",
+        "last_utc": "2026-09-22T02:04:00+00:00",
+        "unique_timestamps": 24526,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 176460,
+        "one_minute_gap_count": 21660,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "PA": {
+        "symbol": "PA",
+        "member": "Csv files for different chart types/NYMEX_DL_PA1!, 1 5.csv",
+        "sha256_uncompressed_member": "3c3c0e4ba9759beb802f1e8957cd9f0db617aa70b94478daae42994fcfdb1fd4",
+        "bytes_uncompressed_member": 1258317,
+        "rows": 21164,
+        "first_utc": "2026-08-09T22:00:00+00:00",
+        "last_utc": "2026-09-22T02:00:00+00:00",
+        "unique_timestamps": 21164,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 195540,
+        "one_minute_gap_count": 14278,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      },
+      "BTC": {
+        "symbol": "BTC",
+        "member": "Csv files for different chart types/CME_DL_BTC1!, 1.csv",
+        "sha256_uncompressed_member": "2d68af953cac56905251d6d84abcd8b35fc359322daed2de15decdac25747076",
+        "bytes_uncompressed_member": 772369,
+        "rows": 22067,
+        "first_utc": "2026-08-21T21:10:00+00:00",
+        "last_utc": "2026-09-21T21:35:00+00:00",
+        "unique_timestamps": 22067,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "median_gap_seconds": 60.0,
+        "max_gap_seconds": 33960,
+        "one_minute_gap_count": 17881,
+        "columns_used": [
+          "time",
+          "open",
+          "high",
+          "low",
+          "close"
+        ],
+        "other_exported_columns_ignored": []
+      }
+    }
+  },
+  "coverage_validation": {
+    "nq_rth_1m_bars": 6060,
+    "nq_rth_bars_exactly_matched_by_each_1m_source": {
+      "NQ": {
+        "matched": 6060,
+        "missing": 0,
+        "coverage_pct": 100.0
+      },
+      "ES": {
+        "matched": 6060,
+        "missing": 0,
+        "coverage_pct": 100.0
+      },
+      "YM": {
+        "matched": 6048,
+        "missing": 12,
+        "coverage_pct": 99.8019801980198
+      },
+      "GC": {
+        "matched": 6059,
+        "missing": 1,
+        "coverage_pct": 99.98349834983499
+      },
+      "SI": {
+        "matched": 6040,
+        "missing": 20,
+        "coverage_pct": 99.66996699669967
+      },
+      "PL": {
+        "matched": 5699,
+        "missing": 361,
+        "coverage_pct": 94.04290429042905
+      },
+      "PA": {
+        "matched": 3931,
+        "missing": 2129,
+        "coverage_pct": 64.86798679867987
+      },
+      "BTC": {
+        "matched": 5650,
+        "missing": 410,
+        "coverage_pct": 93.23432343234323
+      }
+    },
+    "nq_rth_bars_in_exact_8_symbol_common_timestamp_intersection": 3612,
+    "nq_rth_bars_without_all_8_symbol_exact_timestamp": 2448,
+    "all_8_symbol_common_timestamp_count": 8353,
+    "all_8_symbol_common_first_utc": "2026-08-31T02:51:00+00:00",
+    "all_8_symbol_common_last_utc": "2026-09-21T20:59:00+00:00",
+    "exact_common_timestamp_coverage_by_predeclared_case": {
+      "nq_20m_ha_baseline": {
+        "symbols_requiring_exact_1m_timestamp": [
+          "NQ"
+        ],
+        "common_nq_rth_timestamps": 6060,
+        "common_pct_of_nq_rth": 100.0,
+        "first_common_utc": "2026-08-31T13:30:00+00:00",
+        "last_common_utc": "2026-09-21T19:59:00+00:00"
+      },
+      "nq_plus_es_20m_ha": {
+        "symbols_requiring_exact_1m_timestamp": [
+          "NQ",
+          "ES"
+        ],
+        "common_nq_rth_timestamps": 6060,
+        "common_pct_of_nq_rth": 100.0,
+        "first_common_utc": "2026-08-31T13:30:00+00:00",
+        "last_common_utc": "2026-09-21T19:59:00+00:00"
+      },
+      "nq_plus_ym_20m_ha": {
+        "symbols_requiring_exact_1m_timestamp": [
+          "NQ",
+          "YM"
+        ],
+        "common_nq_rth_timestamps": 6048,
+        "common_pct_of_nq_rth": 99.8019801980198,
+        "first_common_utc": "2026-08-31T13:30:00+00:00",
+        "last_common_utc": "2026-09-21T19:59:00+00:00"
+      },
+      "nq_plus_es_and_ym_20m_ha": {
+        "symbols_requiring_exact_1m_timestamp": [
+          "NQ",
+          "ES",
+          "YM"
+        ],
+        "common_nq_rth_timestamps": 6048,
+        "common_pct_of_nq_rth": 99.8019801980198,
+        "first_common_utc": "2026-08-31T13:30:00+00:00",
+        "last_common_utc": "2026-09-21T19:59:00+00:00"
+      },
+      "nq_plus_two_of_es_ym_gc_si_pl_pa": {
+        "symbols_requiring_exact_1m_timestamp": [
+          "NQ",
+          "ES",
+          "YM",
+          "GC",
+          "SI",
+          "PL",
+          "PA"
+        ],
+        "common_nq_rth_timestamps": 3814,
+        "common_pct_of_nq_rth": 62.93729372937294,
+        "first_common_utc": "2026-08-31T13:35:00+00:00",
+        "last_common_utc": "2026-09-21T19:59:00+00:00"
+      }
+    },
+    "join_rule": "20m context is indexed by the NQ signal-bar UTC timestamp; a cross-asset state is unavailable unless that exact 1m timestamp exists in the source and the latest completed HTF bar is no more than one 20m interval stale. No nearest-bar interpolation is used."
+  },
+  "htf_diagnostics": {
+    "NQ": {
+      "aggregated_20m_bars": 1104,
+      "first_20m_utc": "2026-08-30T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T01:40:00+00:00",
+      "direction_ready_20m_bars": 1091,
+      "mapped_rth_bars_with_confirmed_fresh_context": 6060,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "ES": {
+      "aggregated_20m_bars": 1105,
+      "first_20m_utc": "2026-08-30T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T02:00:00+00:00",
+      "direction_ready_20m_bars": 1092,
+      "mapped_rth_bars_with_confirmed_fresh_context": 6060,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "YM": {
+      "aggregated_20m_bars": 1105,
+      "first_20m_utc": "2026-08-30T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T02:00:00+00:00",
+      "direction_ready_20m_bars": 1092,
+      "mapped_rth_bars_with_confirmed_fresh_context": 6048,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "GC": {
+      "aggregated_20m_bars": 1110,
+      "first_20m_utc": "2026-08-30T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T02:00:00+00:00",
+      "direction_ready_20m_bars": 1097,
+      "mapped_rth_bars_with_confirmed_fresh_context": 6059,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "SI": {
+      "aggregated_20m_bars": 1110,
+      "first_20m_utc": "2026-08-30T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T02:00:00+00:00",
+      "direction_ready_20m_bars": 1097,
+      "mapped_rth_bars_with_confirmed_fresh_context": 6040,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "PL": {
+      "aggregated_20m_bars": 1455,
+      "first_20m_utc": "2026-08-23T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T02:00:00+00:00",
+      "direction_ready_20m_bars": 1442,
+      "mapped_rth_bars_with_confirmed_fresh_context": 5699,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "PA": {
+      "aggregated_20m_bars": 2031,
+      "first_20m_utc": "2026-08-09T22:00:00+00:00",
+      "last_20m_utc": "2026-09-22T02:00:00+00:00",
+      "direction_ready_20m_bars": 2018,
+      "mapped_rth_bars_with_confirmed_fresh_context": 3927,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    },
+    "BTC": {
+      "aggregated_20m_bars": 1777,
+      "first_20m_utc": "2026-08-21T21:00:00+00:00",
+      "last_20m_utc": "2026-09-21T21:20:00+00:00",
+      "direction_ready_20m_bars": 1764,
+      "mapped_rth_bars_with_confirmed_fresh_context": 5650,
+      "interpretation": "20m standard OHLC is built from this symbol's supplied 1m standard OHLC, converted to HA, then Supertrend(14,3.5); the context is completed-bar only."
+    }
+  },
+  "split": {
+    "method": "chronological 70/30 by observed NQ RTH dates; no row-level shuffle",
+    "total_rth_sessions": 16,
+    "development_sessions": 11,
+    "holdout_sessions": 5,
+    "development_first_et_date": "2026-08-31",
+    "development_last_et_date": "2026-09-14",
+    "holdout_first_et_date": "2026-09-15",
+    "holdout_last_et_date": "2026-09-21",
+    "holdout_status": "used only as the predeclared chronological descriptive split; this small archive is not a final untouched validation sample"
+  },
+  "rth_flip_coverage": {
+    "nq_20m_ha_baseline": {
+      "rth_nq_flips": 118,
+      "gate_qualified_flips": 57
+    },
+    "nq_plus_es_20m_ha": {
+      "rth_nq_flips": 118,
+      "gate_qualified_flips": 54
+    },
+    "nq_plus_ym_20m_ha": {
+      "rth_nq_flips": 118,
+      "gate_qualified_flips": 44
+    },
+    "nq_plus_es_and_ym_20m_ha": {
+      "rth_nq_flips": 118,
+      "gate_qualified_flips": 44
+    },
+    "nq_plus_two_of_es_ym_gc_si_pl_pa": {
+      "rth_nq_flips": 118,
+      "gate_qualified_flips": 54
+    }
+  },
+  "baseline_control": {
+    "previous_frozen_candidate_replay_expected": {
+      "trades": 16,
+      "wins": 15,
+      "win_rate_pct": 93.75,
+      "profit_factor": 16.928571428571427,
+      "net_usd": 5575.0,
+      "max_trade_close_drawdown_usd": 350.0
+    },
+    "this_replay_baseline": {
+      "trades": 16,
+      "wins": 15,
+      "win_rate_pct": 93.75,
+      "profit_factor": 16.928571428571427,
+      "net_usd": 5575.0,
+      "max_trade_close_drawdown_usd": 350.0
+    },
+    "exact_match": true,
+    "note": "A mismatch is reported rather than tuned away. The NQ 20m HA context is reconstructed from the exact supplied NQ 1m member, so initial-history differences can alter it versus a long native HTF export."
+  },
+  "cases": {
+    "nq_20m_ha_baseline": {
+      "description": "NQ 1m candidate with its own confirmed NQ 20m HA direction gate",
+      "gate_ids": [
+        20
+      ],
+      "rth_next_open_eligible_nq_flips_before_gate": 118,
+      "rth_next_open_eligible_nq_flips_passing_gate_before_spacing": 57,
+      "full_sample": {
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 15,
+        "losses": 1,
+        "win_rate_pct": 93.75,
+        "net_usd": 5575.0,
+        "expectancy_usd_per_trade": 348.4375,
+        "profit_factor": 16.928571428571427,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -350.0,
+        "max_trade_close_drawdown_usd": 350.0,
+        "exit_reasons": {
+          "target": 15,
+          "stop": 1
+        },
+        "win_rate_wilson_95_lower_pct": 71.67126242970107,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 348.4375,
+          "daily_pnl_sample_stdev_usd": 186.25,
+          "annualized_sharpe_zero_rf_session_pnl": 29.698114548694818,
+          "annualized_sortino_zero_target_session_pnl": 63.214558110793256,
+          "annualized_calmar_from_session_pnl": 250.875,
+          "max_trade_close_drawdown_usd": 350.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.35,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": 395.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 395.0,
+            "2026-09-15": 395.0,
+            "2026-09-16": 395.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 4,
+          "weeks_with_3_or_more_trades": 3,
+          "mean_trades_per_observed_week": 4.0,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "development_70pct": {
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 10,
+        "losses": 1,
+        "win_rate_pct": 90.9090909090909,
+        "net_usd": 3600.0,
+        "expectancy_usd_per_trade": 327.27272727272725,
+        "profit_factor": 11.285714285714286,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -350.0,
+        "max_trade_close_drawdown_usd": 350.0,
+        "exit_reasons": {
+          "target": 10,
+          "stop": 1
+        },
+        "win_rate_wilson_95_lower_pct": 62.26415635484044,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 327.27272727272725,
+          "daily_pnl_sample_stdev_usd": 224.6259517104339,
+          "annualized_sharpe_zero_rf_session_pnl": 23.12864316872115,
+          "annualized_sortino_zero_target_session_pnl": 49.23096903056359,
+          "annualized_calmar_from_session_pnl": 235.63636363636363,
+          "max_trade_close_drawdown_usd": 350.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.35,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": 395.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 3,
+          "weeks_with_3_or_more_trades": 2,
+          "mean_trades_per_observed_week": 3.6666666666666665,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "chronological_holdout_30pct": {
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 5,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1975.0,
+        "expectancy_usd_per_trade": 395.0,
+        "profit_factor": null,
+        "average_win_usd": 395.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 5
+        },
+        "win_rate_wilson_95_lower_pct": 56.55175352168252,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 395.0,
+          "daily_pnl_sample_stdev_usd": 0.0,
+          "annualized_sharpe_zero_rf_session_pnl": null,
+          "annualized_sortino_zero_target_session_pnl": null,
+          "annualized_calmar_from_session_pnl": null,
+          "max_trade_close_drawdown_usd": 0.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.0,
+          "daily_pnl_usd_by_et_session": {
+            "2026-09-15": 395.0,
+            "2026-09-16": 395.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W38": {
+              "sessions": 4,
+              "trades": 4
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 2,
+          "weeks_with_3_or_more_trades": 1,
+          "mean_trades_per_observed_week": 2.5,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "trade_rows": [
+        {
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "side": "short",
+          "entry_fill": 29409.75,
+          "exit_fill": 29389.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-01T11:07:00-04:00",
+          "exit_et": "2026-09-01T11:15:00-04:00",
+          "side": "short",
+          "entry_fill": 29198.25,
+          "exit_fill": 29178.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-02T09:31:00-04:00",
+          "exit_et": "2026-09-02T09:37:00-04:00",
+          "side": "short",
+          "entry_fill": 29064.25,
+          "exit_fill": 29044.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "side": "long",
+          "entry_fill": 29344.25,
+          "exit_fill": 29364.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "side": "short",
+          "entry_fill": 29605.5,
+          "exit_fill": 29585.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "side": "short",
+          "entry_fill": 29607.0,
+          "exit_fill": 29624.25,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -350.0
+        },
+        {
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "side": "short",
+          "entry_fill": 29634.75,
+          "exit_fill": 29614.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "side": "short",
+          "entry_fill": 29505.0,
+          "exit_fill": 29485.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "side": "short",
+          "entry_fill": 29205.0,
+          "exit_fill": 29185.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "side": "long",
+          "entry_fill": 29434.5,
+          "exit_fill": 29454.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-14T11:06:00-04:00",
+          "exit_et": "2026-09-14T11:06:00-04:00",
+          "side": "long",
+          "entry_fill": 29031.25,
+          "exit_fill": 29051.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-15T10:11:00-04:00",
+          "exit_et": "2026-09-15T10:13:00-04:00",
+          "side": "short",
+          "entry_fill": 29363.0,
+          "exit_fill": 29343.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "side": "long",
+          "entry_fill": 29448.5,
+          "exit_fill": 29468.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "side": "long",
+          "entry_fill": 29690.0,
+          "exit_fill": 29710.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "side": "short",
+          "entry_fill": 29773.0,
+          "exit_fill": 29753.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "side": "long",
+          "entry_fill": 30556.75,
+          "exit_fill": 30576.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        }
+      ]
+    },
+    "nq_plus_es_20m_ha": {
+      "description": "Baseline plus ES 20m HA direction alignment",
+      "gate_ids": [
+        20,
+        21
+      ],
+      "rth_next_open_eligible_nq_flips_before_gate": 118,
+      "rth_next_open_eligible_nq_flips_passing_gate_before_spacing": 54,
+      "full_sample": {
+        "sessions": 16,
+        "trades": 15,
+        "trades_per_session": 0.9375,
+        "trades_per_5_sessions": 4.6875,
+        "wins": 13,
+        "losses": 2,
+        "win_rate_pct": 86.66666666666667,
+        "net_usd": 4025.0,
+        "expectancy_usd_per_trade": 268.3333333333333,
+        "profit_factor": 4.626126126126126,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -555.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "target": 13,
+          "stop": 2
+        },
+        "win_rate_wilson_95_lower_pct": 62.11801716767764,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 251.5625,
+          "daily_pnl_sample_stdev_usd": 338.21944922392225,
+          "annualized_sharpe_zero_rf_session_pnl": 11.807218343893101,
+          "annualized_sortino_zero_target_session_pnl": 19.09088778712242,
+          "annualized_calmar_from_session_pnl": 83.41282894736842,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": 395.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0,
+            "2026-09-15": -760.0,
+            "2026-09-16": 395.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 5,
+              "trades": 4
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 4,
+          "weeks_with_3_or_more_trades": 3,
+          "mean_trades_per_observed_week": 3.75,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "development_70pct": {
+        "sessions": 11,
+        "trades": 10,
+        "trades_per_session": 0.9090909090909091,
+        "trades_per_5_sessions": 4.545454545454546,
+        "wins": 9,
+        "losses": 1,
+        "win_rate_pct": 90.0,
+        "net_usd": 3205.0,
+        "expectancy_usd_per_trade": 320.5,
+        "profit_factor": 10.157142857142857,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -350.0,
+        "max_trade_close_drawdown_usd": 350.0,
+        "exit_reasons": {
+          "target": 9,
+          "stop": 1
+        },
+        "win_rate_wilson_95_lower_pct": 59.584997320476155,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 291.3636363636364,
+          "daily_pnl_sample_stdev_usd": 243.49631320710904,
+          "annualized_sharpe_zero_rf_session_pnl": 18.995171945374604,
+          "annualized_sortino_zero_target_session_pnl": 43.82923770637676,
+          "annualized_calmar_from_session_pnl": 209.78181818181818,
+          "max_trade_close_drawdown_usd": 350.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.35,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": 395.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 3,
+          "weeks_with_3_or_more_trades": 2,
+          "mean_trades_per_observed_week": 3.3333333333333335,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "chronological_holdout_30pct": {
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 4,
+        "losses": 1,
+        "win_rate_pct": 80.0,
+        "net_usd": 820.0,
+        "expectancy_usd_per_trade": 164.0,
+        "profit_factor": 2.0789473684210527,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -760.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 4
+        },
+        "win_rate_wilson_95_lower_pct": 37.55346297625253,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 164.0,
+          "daily_pnl_sample_stdev_usd": 516.5317028024514,
+          "annualized_sharpe_zero_rf_session_pnl": 5.040192646380972,
+          "annualized_sortino_zero_target_session_pnl": 7.659766456013188,
+          "annualized_calmar_from_session_pnl": 54.37894736842105,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-09-15": -760.0,
+            "2026-09-16": 395.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W38": {
+              "sessions": 4,
+              "trades": 4
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 2,
+          "weeks_with_3_or_more_trades": 1,
+          "mean_trades_per_observed_week": 2.5,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "trade_rows": [
+        {
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "side": "short",
+          "entry_fill": 29409.75,
+          "exit_fill": 29389.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-01T11:07:00-04:00",
+          "exit_et": "2026-09-01T11:15:00-04:00",
+          "side": "short",
+          "entry_fill": 29198.25,
+          "exit_fill": 29178.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-02T11:16:00-04:00",
+          "exit_et": "2026-09-02T11:25:00-04:00",
+          "side": "long",
+          "entry_fill": 29170.5,
+          "exit_fill": 29190.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "side": "long",
+          "entry_fill": 29344.25,
+          "exit_fill": 29364.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "side": "short",
+          "entry_fill": 29605.5,
+          "exit_fill": 29585.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "side": "short",
+          "entry_fill": 29607.0,
+          "exit_fill": 29624.25,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -350.0
+        },
+        {
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "side": "short",
+          "entry_fill": 29634.75,
+          "exit_fill": 29614.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "side": "short",
+          "entry_fill": 29505.0,
+          "exit_fill": 29485.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "side": "short",
+          "entry_fill": 29205.0,
+          "exit_fill": 29185.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "side": "long",
+          "entry_fill": 29434.5,
+          "exit_fill": 29454.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-15T12:13:00-04:00",
+          "exit_et": "2026-09-15T12:22:00-04:00",
+          "side": "short",
+          "entry_fill": 29245.75,
+          "exit_fill": 29283.5,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -760.0
+        },
+        {
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "side": "long",
+          "entry_fill": 29448.5,
+          "exit_fill": 29468.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "side": "long",
+          "entry_fill": 29690.0,
+          "exit_fill": 29710.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "side": "short",
+          "entry_fill": 29773.0,
+          "exit_fill": 29753.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "side": "long",
+          "entry_fill": 30556.75,
+          "exit_fill": 30576.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        }
+      ]
+    },
+    "nq_plus_ym_20m_ha": {
+      "description": "Baseline plus YM 20m HA direction alignment",
+      "gate_ids": [
+        20,
+        22
+      ],
+      "rth_next_open_eligible_nq_flips_before_gate": 118,
+      "rth_next_open_eligible_nq_flips_passing_gate_before_spacing": 44,
+      "full_sample": {
+        "sessions": 16,
+        "trades": 13,
+        "trades_per_session": 0.8125,
+        "trades_per_5_sessions": 4.0625,
+        "wins": 10,
+        "losses": 3,
+        "win_rate_pct": 76.92307692307692,
+        "net_usd": 2090.0,
+        "expectancy_usd_per_trade": 160.76923076923077,
+        "profit_factor": 2.1236559139784945,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -620.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "target": 10,
+          "session_close": 1,
+          "stop": 2
+        },
+        "win_rate_wilson_95_lower_pct": 49.74362405327249,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 130.625,
+          "daily_pnl_sample_stdev_usd": 412.2979303044503,
+          "annualized_sharpe_zero_rf_session_pnl": 5.029391218422255,
+          "annualized_sortino_zero_target_session_pnl": 7.381653796223822,
+          "annualized_calmar_from_session_pnl": 43.3125,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": -750.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0,
+            "2026-09-15": -760.0,
+            "2026-09-16": 0.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 5,
+              "trades": 3
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 4,
+          "weeks_with_3_or_more_trades": 3,
+          "mean_trades_per_observed_week": 3.25,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "development_70pct": {
+        "sessions": 11,
+        "trades": 10,
+        "trades_per_session": 0.9090909090909091,
+        "trades_per_5_sessions": 4.545454545454546,
+        "wins": 8,
+        "losses": 2,
+        "win_rate_pct": 80.0,
+        "net_usd": 2060.0,
+        "expectancy_usd_per_trade": 206.0,
+        "profit_factor": 2.8727272727272726,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -550.0,
+        "max_trade_close_drawdown_usd": 750.0,
+        "exit_reasons": {
+          "target": 8,
+          "session_close": 1,
+          "stop": 1
+        },
+        "win_rate_wilson_95_lower_pct": 49.01624715366418,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 187.27272727272728,
+          "daily_pnl_sample_stdev_usd": 393.3723658085532,
+          "annualized_sharpe_zero_rf_session_pnl": 7.5573747437500325,
+          "annualized_sortino_zero_target_session_pnl": 11.913129491448776,
+          "annualized_calmar_from_session_pnl": 62.92363636363636,
+          "max_trade_close_drawdown_usd": 750.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.75,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": -750.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 3,
+          "weeks_with_3_or_more_trades": 2,
+          "mean_trades_per_observed_week": 3.3333333333333335,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "chronological_holdout_30pct": {
+        "sessions": 5,
+        "trades": 3,
+        "trades_per_session": 0.6,
+        "trades_per_5_sessions": 3.0,
+        "wins": 2,
+        "losses": 1,
+        "win_rate_pct": 66.66666666666667,
+        "net_usd": 30.0,
+        "expectancy_usd_per_trade": 10.0,
+        "profit_factor": 1.0394736842105263,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -760.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 2
+        },
+        "win_rate_wilson_95_lower_pct": 20.765960080204767,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 6.0,
+          "daily_pnl_sample_stdev_usd": 471.5585859678519,
+          "annualized_sharpe_zero_rf_session_pnl": 0.20198348632086757,
+          "annualized_sortino_zero_target_session_pnl": 0.28023535814682393,
+          "annualized_calmar_from_session_pnl": 1.9894736842105263,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-09-15": -760.0,
+            "2026-09-16": 0.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W38": {
+              "sessions": 4,
+              "trades": 3
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 2,
+          "weeks_with_3_or_more_trades": 1,
+          "mean_trades_per_observed_week": 1.5,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "trade_rows": [
+        {
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "side": "short",
+          "entry_fill": 29409.75,
+          "exit_fill": 29389.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-01T15:54:00-04:00",
+          "exit_et": "2026-09-01T16:00:00-04:00",
+          "side": "short",
+          "entry_fill": 29090.0,
+          "exit_fill": 29127.25,
+          "exit_reason": "session_close",
+          "net_usd_after_commissions_and_assumed_slippage": -750.0
+        },
+        {
+          "entry_et": "2026-09-02T11:16:00-04:00",
+          "exit_et": "2026-09-02T11:25:00-04:00",
+          "side": "long",
+          "entry_fill": 29170.5,
+          "exit_fill": 29190.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "side": "long",
+          "entry_fill": 29344.25,
+          "exit_fill": 29364.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "side": "short",
+          "entry_fill": 29605.5,
+          "exit_fill": 29585.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "side": "short",
+          "entry_fill": 29607.0,
+          "exit_fill": 29624.25,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -350.0
+        },
+        {
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "side": "short",
+          "entry_fill": 29634.75,
+          "exit_fill": 29614.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "side": "short",
+          "entry_fill": 29505.0,
+          "exit_fill": 29485.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "side": "short",
+          "entry_fill": 29205.0,
+          "exit_fill": 29185.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "side": "long",
+          "entry_fill": 29434.5,
+          "exit_fill": 29454.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-15T12:13:00-04:00",
+          "exit_et": "2026-09-15T12:22:00-04:00",
+          "side": "short",
+          "entry_fill": 29245.75,
+          "exit_fill": 29283.5,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -760.0
+        },
+        {
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "side": "long",
+          "entry_fill": 29690.0,
+          "exit_fill": 29710.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "side": "short",
+          "entry_fill": 29773.0,
+          "exit_fill": 29753.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        }
+      ]
+    },
+    "nq_plus_es_and_ym_20m_ha": {
+      "description": "Baseline plus both ES and YM 20m HA direction alignment",
+      "gate_ids": [
+        20,
+        21,
+        22
+      ],
+      "rth_next_open_eligible_nq_flips_before_gate": 118,
+      "rth_next_open_eligible_nq_flips_passing_gate_before_spacing": 44,
+      "full_sample": {
+        "sessions": 16,
+        "trades": 13,
+        "trades_per_session": 0.8125,
+        "trades_per_5_sessions": 4.0625,
+        "wins": 10,
+        "losses": 3,
+        "win_rate_pct": 76.92307692307692,
+        "net_usd": 2090.0,
+        "expectancy_usd_per_trade": 160.76923076923077,
+        "profit_factor": 2.1236559139784945,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -620.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "target": 10,
+          "session_close": 1,
+          "stop": 2
+        },
+        "win_rate_wilson_95_lower_pct": 49.74362405327249,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 130.625,
+          "daily_pnl_sample_stdev_usd": 412.2979303044503,
+          "annualized_sharpe_zero_rf_session_pnl": 5.029391218422255,
+          "annualized_sortino_zero_target_session_pnl": 7.381653796223822,
+          "annualized_calmar_from_session_pnl": 43.3125,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": -750.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0,
+            "2026-09-15": -760.0,
+            "2026-09-16": 0.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 5,
+              "trades": 3
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 4,
+          "weeks_with_3_or_more_trades": 3,
+          "mean_trades_per_observed_week": 3.25,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "development_70pct": {
+        "sessions": 11,
+        "trades": 10,
+        "trades_per_session": 0.9090909090909091,
+        "trades_per_5_sessions": 4.545454545454546,
+        "wins": 8,
+        "losses": 2,
+        "win_rate_pct": 80.0,
+        "net_usd": 2060.0,
+        "expectancy_usd_per_trade": 206.0,
+        "profit_factor": 2.8727272727272726,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -550.0,
+        "max_trade_close_drawdown_usd": 750.0,
+        "exit_reasons": {
+          "target": 8,
+          "session_close": 1,
+          "stop": 1
+        },
+        "win_rate_wilson_95_lower_pct": 49.01624715366418,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 187.27272727272728,
+          "daily_pnl_sample_stdev_usd": 393.3723658085532,
+          "annualized_sharpe_zero_rf_session_pnl": 7.5573747437500325,
+          "annualized_sortino_zero_target_session_pnl": 11.913129491448776,
+          "annualized_calmar_from_session_pnl": 62.92363636363636,
+          "max_trade_close_drawdown_usd": 750.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.75,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": -750.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 3,
+          "weeks_with_3_or_more_trades": 2,
+          "mean_trades_per_observed_week": 3.3333333333333335,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "chronological_holdout_30pct": {
+        "sessions": 5,
+        "trades": 3,
+        "trades_per_session": 0.6,
+        "trades_per_5_sessions": 3.0,
+        "wins": 2,
+        "losses": 1,
+        "win_rate_pct": 66.66666666666667,
+        "net_usd": 30.0,
+        "expectancy_usd_per_trade": 10.0,
+        "profit_factor": 1.0394736842105263,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -760.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 2
+        },
+        "win_rate_wilson_95_lower_pct": 20.765960080204767,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 6.0,
+          "daily_pnl_sample_stdev_usd": 471.5585859678519,
+          "annualized_sharpe_zero_rf_session_pnl": 0.20198348632086757,
+          "annualized_sortino_zero_target_session_pnl": 0.28023535814682393,
+          "annualized_calmar_from_session_pnl": 1.9894736842105263,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-09-15": -760.0,
+            "2026-09-16": 0.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W38": {
+              "sessions": 4,
+              "trades": 3
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 2,
+          "weeks_with_3_or_more_trades": 1,
+          "mean_trades_per_observed_week": 1.5,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "trade_rows": [
+        {
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "side": "short",
+          "entry_fill": 29409.75,
+          "exit_fill": 29389.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-01T15:54:00-04:00",
+          "exit_et": "2026-09-01T16:00:00-04:00",
+          "side": "short",
+          "entry_fill": 29090.0,
+          "exit_fill": 29127.25,
+          "exit_reason": "session_close",
+          "net_usd_after_commissions_and_assumed_slippage": -750.0
+        },
+        {
+          "entry_et": "2026-09-02T11:16:00-04:00",
+          "exit_et": "2026-09-02T11:25:00-04:00",
+          "side": "long",
+          "entry_fill": 29170.5,
+          "exit_fill": 29190.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "side": "long",
+          "entry_fill": 29344.25,
+          "exit_fill": 29364.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "side": "short",
+          "entry_fill": 29605.5,
+          "exit_fill": 29585.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "side": "short",
+          "entry_fill": 29607.0,
+          "exit_fill": 29624.25,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -350.0
+        },
+        {
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "side": "short",
+          "entry_fill": 29634.75,
+          "exit_fill": 29614.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "side": "short",
+          "entry_fill": 29505.0,
+          "exit_fill": 29485.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "side": "short",
+          "entry_fill": 29205.0,
+          "exit_fill": 29185.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "side": "long",
+          "entry_fill": 29434.5,
+          "exit_fill": 29454.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-15T12:13:00-04:00",
+          "exit_et": "2026-09-15T12:22:00-04:00",
+          "side": "short",
+          "entry_fill": 29245.75,
+          "exit_fill": 29283.5,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -760.0
+        },
+        {
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "side": "long",
+          "entry_fill": 29690.0,
+          "exit_fill": 29710.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "side": "short",
+          "entry_fill": 29773.0,
+          "exit_fill": 29753.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        }
+      ]
+    },
+    "nq_plus_two_of_es_ym_gc_si_pl_pa": {
+      "description": "Baseline plus at least 2 of ES/YM/GC/SI/PL/PA 20m HA directions matching the NQ flip",
+      "gate_ids": [
+        20,
+        90
+      ],
+      "rth_next_open_eligible_nq_flips_before_gate": 118,
+      "rth_next_open_eligible_nq_flips_passing_gate_before_spacing": 54,
+      "full_sample": {
+        "sessions": 16,
+        "trades": 15,
+        "trades_per_session": 0.9375,
+        "trades_per_5_sessions": 4.6875,
+        "wins": 13,
+        "losses": 2,
+        "win_rate_pct": 86.66666666666667,
+        "net_usd": 4025.0,
+        "expectancy_usd_per_trade": 268.3333333333333,
+        "profit_factor": 4.626126126126126,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -555.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "target": 13,
+          "stop": 2
+        },
+        "win_rate_wilson_95_lower_pct": 62.11801716767764,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 251.5625,
+          "daily_pnl_sample_stdev_usd": 338.21944922392225,
+          "annualized_sharpe_zero_rf_session_pnl": 11.807218343893101,
+          "annualized_sortino_zero_target_session_pnl": 19.09088778712242,
+          "annualized_calmar_from_session_pnl": 83.41282894736842,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": 395.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0,
+            "2026-09-15": -760.0,
+            "2026-09-16": 395.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 5,
+              "trades": 4
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 4,
+          "weeks_with_3_or_more_trades": 3,
+          "mean_trades_per_observed_week": 3.75,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "development_70pct": {
+        "sessions": 11,
+        "trades": 10,
+        "trades_per_session": 0.9090909090909091,
+        "trades_per_5_sessions": 4.545454545454546,
+        "wins": 9,
+        "losses": 1,
+        "win_rate_pct": 90.0,
+        "net_usd": 3205.0,
+        "expectancy_usd_per_trade": 320.5,
+        "profit_factor": 10.157142857142857,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -350.0,
+        "max_trade_close_drawdown_usd": 350.0,
+        "exit_reasons": {
+          "target": 9,
+          "stop": 1
+        },
+        "win_rate_wilson_95_lower_pct": 59.584997320476155,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 291.3636363636364,
+          "daily_pnl_sample_stdev_usd": 243.49631320710904,
+          "annualized_sharpe_zero_rf_session_pnl": 18.995171945374604,
+          "annualized_sortino_zero_target_session_pnl": 43.82923770637676,
+          "annualized_calmar_from_session_pnl": 209.78181818181818,
+          "max_trade_close_drawdown_usd": 350.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.35,
+          "daily_pnl_usd_by_et_session": {
+            "2026-08-31": 395.0,
+            "2026-09-01": 395.0,
+            "2026-09-02": 395.0,
+            "2026-09-03": 395.0,
+            "2026-09-04": 395.0,
+            "2026-09-07": -350.0,
+            "2026-09-08": 395.0,
+            "2026-09-09": 395.0,
+            "2026-09-10": 395.0,
+            "2026-09-11": 395.0,
+            "2026-09-14": 0.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W36": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W37": {
+              "sessions": 5,
+              "trades": 5
+            },
+            "2026-W38": {
+              "sessions": 1,
+              "trades": 0
+            }
+          },
+          "observed_iso_weeks": 3,
+          "weeks_with_3_or_more_trades": 2,
+          "mean_trades_per_observed_week": 3.3333333333333335,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "chronological_holdout_30pct": {
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 4,
+        "losses": 1,
+        "win_rate_pct": 80.0,
+        "net_usd": 820.0,
+        "expectancy_usd_per_trade": 164.0,
+        "profit_factor": 2.0789473684210527,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -760.0,
+        "max_trade_close_drawdown_usd": 760.0,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 4
+        },
+        "win_rate_wilson_95_lower_pct": 37.55346297625253,
+        "max_entries_per_rth_day": 1,
+        "minimum_same_day_gap_minutes": null,
+        "risk": {
+          "mean_daily_pnl_usd_including_zero_trade_sessions": 164.0,
+          "daily_pnl_sample_stdev_usd": 516.5317028024514,
+          "annualized_sharpe_zero_rf_session_pnl": 5.040192646380972,
+          "annualized_sortino_zero_target_session_pnl": 7.659766456013188,
+          "annualized_calmar_from_session_pnl": 54.37894736842105,
+          "max_trade_close_drawdown_usd": 760.0,
+          "max_trade_close_drawdown_pct_of_100k_initial_capital": 0.76,
+          "daily_pnl_usd_by_et_session": {
+            "2026-09-15": -760.0,
+            "2026-09-16": 395.0,
+            "2026-09-17": 395.0,
+            "2026-09-18": 395.0,
+            "2026-09-21": 395.0
+          },
+          "ratio_caveat": "Annualized ratios are mechanically computed from this very short session-PnL sample; they are not stable estimates or evidence of future risk-adjusted performance."
+        },
+        "weekly": {
+          "sessions_and_trades_by_iso_week": {
+            "2026-W38": {
+              "sessions": 4,
+              "trades": 4
+            },
+            "2026-W39": {
+              "sessions": 1,
+              "trades": 1
+            }
+          },
+          "observed_iso_weeks": 2,
+          "weeks_with_3_or_more_trades": 1,
+          "mean_trades_per_observed_week": 2.5,
+          "caveat": "Observed weeks are partial at archive edges; this count is descriptive only."
+        }
+      },
+      "trade_rows": [
+        {
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "side": "short",
+          "entry_fill": 29409.75,
+          "exit_fill": 29389.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-01T11:07:00-04:00",
+          "exit_et": "2026-09-01T11:15:00-04:00",
+          "side": "short",
+          "entry_fill": 29198.25,
+          "exit_fill": 29178.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-02T09:31:00-04:00",
+          "exit_et": "2026-09-02T09:37:00-04:00",
+          "side": "short",
+          "entry_fill": 29064.25,
+          "exit_fill": 29044.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "side": "long",
+          "entry_fill": 29344.25,
+          "exit_fill": 29364.25,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "side": "short",
+          "entry_fill": 29605.5,
+          "exit_fill": 29585.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "side": "short",
+          "entry_fill": 29607.0,
+          "exit_fill": 29624.25,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -350.0
+        },
+        {
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "side": "short",
+          "entry_fill": 29634.75,
+          "exit_fill": 29614.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "side": "short",
+          "entry_fill": 29505.0,
+          "exit_fill": 29485.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "side": "short",
+          "entry_fill": 29205.0,
+          "exit_fill": 29185.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "side": "long",
+          "entry_fill": 29434.5,
+          "exit_fill": 29454.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-15T12:13:00-04:00",
+          "exit_et": "2026-09-15T12:22:00-04:00",
+          "side": "short",
+          "entry_fill": 29245.75,
+          "exit_fill": 29283.5,
+          "exit_reason": "stop",
+          "net_usd_after_commissions_and_assumed_slippage": -760.0
+        },
+        {
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "side": "long",
+          "entry_fill": 29448.5,
+          "exit_fill": 29468.5,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "side": "long",
+          "entry_fill": 29690.0,
+          "exit_fill": 29710.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "side": "short",
+          "entry_fill": 29773.0,
+          "exit_fill": 29753.0,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        },
+        {
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "side": "long",
+          "entry_fill": 30556.75,
+          "exit_fill": 30576.75,
+          "exit_reason": "target",
+          "net_usd_after_commissions_and_assumed_slippage": 395.0
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "The source archive covers only a small sample of 1m NQ sessions and about the same date window for the cross-asset files; the full-sample and later-split ratios are development-screen statistics only.",
+    "The split holdout was included in the predeclared five-case screen and therefore is not an untouched final validation set.",
+    "Cross-asset 20m HA states are reconstructed from each selected 1m standard-OHLC source, not copied from native 20m TradingView feeds; exchange session aggregation, data vendor gaps, chart merge details and real-time latency may differ.",
+    "Exact price-path sequence inside 1m bars is unknown. Conservative stop-first ordering does not establish exact stop/target sequencing, queue position, or live fills.",
+    "Sharpe, Sortino and Calmar are included for completeness but are highly unstable with this sample; no annualized ratio is evidence of robust long-run performance.",
+    "No result demonstrates a 92% long-run win rate, at least 3 trades per week, positive results across assets, or future profitability. Sample size and regime breadth are insufficient for those conclusions."
+  ]
+}

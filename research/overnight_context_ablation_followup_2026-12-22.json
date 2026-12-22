@@ -1,0 +1,1403 @@
+{
+  "candidate": {
+    "cooldown_minutes": 360,
+    "data_scope_note": "The source 1m chart session setting is not preserved in the CSV metadata. The ETH candidate cell uses all observed non-maintenance 1m bars as an upper-context model. The Pine script explicitly forces extended ETH for the 20m HA gate, while its 1m Supertrend follows the chart session setting.",
+    "entry": "confirmed 1m regular-OHLC Supertrend(14,3.5) flip; next RTH 1m open",
+    "execution": "same regular 1m OHLC path for every context variant; stop first on same-bar target/stop ambiguity; target at limit; market exits pay 2 adverse ticks; $2.50 per side; flatten at RTH close",
+    "gate": "confirmed 20m Heikin Ashi Supertrend(14,3.5), direction match",
+    "risk_cap_points": 80.0,
+    "target_points": 20.0
+  },
+  "candidate_parity": {
+    "candidate_native_export_metrics": {
+      "average_loss_usd": -350.0,
+      "average_win_usd": 395.0,
+      "exit_reasons": {
+        "stop": 1,
+        "target": 15
+      },
+      "expectancy_usd_per_trade": 348.4375,
+      "losses": 1,
+      "max_trade_close_drawdown_usd": 350.0,
+      "net_usd": 5575.0,
+      "profit_factor": 16.928571428571427,
+      "sessions": 16,
+      "trades": 16,
+      "trades_per_5_sessions": 5.0,
+      "trades_per_session": 1.0,
+      "win_rate_pct": 93.75,
+      "wins": 15
+    },
+    "candidate_native_export_trade_signatures_match": true,
+    "candidate_trades": 16,
+    "independent_full_eth_trades": 16
+  },
+  "limitations": [
+    "This is a 16-session NQ development tape, not long-run or independent validation; the 70/30 split was already touched by prior parameter search.",
+    "The indicator context comparison only tests whether ETH bars alter fixed Supertrend states and the frozen candidate replay; it cannot establish that overnight context causes or predicts PnL.",
+    "CSV metadata does not identify the TradingView chart session setting; a Free-plan live chart can therefore realize a different 1m indicator history from the ETH cell.",
+    "Execution is a bar-based replay with deterministic conservative ambiguity rules, not queue-priority, bid/ask, latency, fees beyond the specified commission, or live-fill evidence.",
+    "Annualized risk ratios on 5-16 sessions are descriptive and unstable."
+  ],
+  "results": [
+    {
+      "all": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 385.74413503477103,
+        "daily_sharpe_252": 29.698114548694818,
+        "daily_sortino_252": 63.21455811079326,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 15
+        },
+        "expectancy_usd_per_trade": 348.4375,
+        "losses": 1,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 5575.0,
+        "profit_factor": 16.928571428571427,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 93.75,
+        "wins": 15
+      },
+      "context_definition": "eth uses every observed 1m record outside the 17:00-18:00 ET maintenance interval; rth uses weekdays 09:30-16:00 ET only",
+      "diagnostics": {
+        "one_minute_context_bars": 22068,
+        "one_minute_flip_count_rth": 119,
+        "one_minute_flip_count_total_context": 451,
+        "one_minute_ready_bars": 22055,
+        "rth_gate_qualified_flip_count": 57
+      },
+      "holdout": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": null,
+        "daily_sharpe_252": null,
+        "daily_sortino_252": null,
+        "exit_reasons": {
+          "target": 5
+        },
+        "expectancy_usd_per_trade": 395.0,
+        "losses": 0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 100.0,
+        "wins": 5
+      },
+      "max_entries_per_session": 1,
+      "trade_rows": [
+        {
+          "direction": "short",
+          "entry": 29409.75,
+          "entry_et": "2026-08-31T09:36:00-04:00",
+          "exit": 29389.75,
+          "exit_et": "2026-08-31T09:47:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29198.25,
+          "entry_et": "2026-09-01T11:07:00-04:00",
+          "exit": 29178.25,
+          "exit_et": "2026-09-01T11:15:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29064.25,
+          "entry_et": "2026-09-02T09:31:00-04:00",
+          "exit": 29044.25,
+          "exit_et": "2026-09-02T09:37:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29344.25,
+          "entry_et": "2026-09-03T10:20:00-04:00",
+          "exit": 29364.25,
+          "exit_et": "2026-09-03T10:23:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29605.5,
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit": 29585.5,
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29607.0,
+          "entry_et": "2026-09-07T09:37:00-04:00",
+          "exit": 29624.25,
+          "exit_et": "2026-09-07T10:38:00-04:00",
+          "pnl_usd": -350.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "short",
+          "entry": 29634.75,
+          "entry_et": "2026-09-08T09:32:00-04:00",
+          "exit": 29614.75,
+          "exit_et": "2026-09-08T09:32:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29505.0,
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit": 29485.0,
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29205.0,
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit": 29185.0,
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29434.5,
+          "entry_et": "2026-09-11T09:45:00-04:00",
+          "exit": 29454.5,
+          "exit_et": "2026-09-11T09:46:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29031.25,
+          "entry_et": "2026-09-14T11:06:00-04:00",
+          "exit": 29051.25,
+          "exit_et": "2026-09-14T11:06:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29363.0,
+          "entry_et": "2026-09-15T10:11:00-04:00",
+          "exit": 29343.0,
+          "exit_et": "2026-09-15T10:13:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29448.5,
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit": 29468.5,
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29690.0,
+          "entry_et": "2026-09-17T10:00:00-04:00",
+          "exit": 29710.0,
+          "exit_et": "2026-09-17T10:14:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29773.0,
+          "entry_et": "2026-09-18T09:59:00-04:00",
+          "exit": 29753.0,
+          "exit_et": "2026-09-18T10:01:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 30556.75,
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit": 30576.75,
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        }
+      ],
+      "trades_by_session": {
+        "2026-08-31": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-01": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-02": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-03": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-04": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-07": {
+          "net_usd": -350.0,
+          "trades": 1,
+          "wins": 0
+        },
+        "2026-09-08": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-09": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-10": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-11": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-14": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-15": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-16": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-17": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-18": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-21": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        }
+      },
+      "train": {
+        "average_loss_usd": -350.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 356.6923061257328,
+        "daily_sharpe_252": 23.128643168721155,
+        "daily_sortino_252": 49.2309690305636,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 10
+        },
+        "expectancy_usd_per_trade": 327.27272727272725,
+        "losses": 1,
+        "max_trade_close_drawdown_usd": 350.0,
+        "net_usd": 3600.0,
+        "profit_factor": 11.285714285714286,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 90.9090909090909,
+        "wins": 10
+      },
+      "variant": "eth_1m__eth_20mHA"
+    },
+    {
+      "all": {
+        "average_loss_usd": -928.3333333333334,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 26.661751986755267,
+        "daily_sharpe_252": 5.218093548350426,
+        "daily_sortino_252": 6.850616874201434,
+        "exit_reasons": {
+          "session_close": 1,
+          "stop": 2,
+          "target": 14
+        },
+        "expectancy_usd_per_trade": 161.47058823529412,
+        "losses": 3,
+        "max_trade_close_drawdown_usd": 1995.0,
+        "net_usd": 2745.0,
+        "profit_factor": 1.985637342908438,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 16,
+        "trades": 17,
+        "trades_per_5_sessions": 5.3125,
+        "trades_per_session": 1.0625,
+        "win_rate_pct": 82.3529411764706,
+        "wins": 14
+      },
+      "context_definition": "eth uses every observed 1m record outside the 17:00-18:00 ET maintenance interval; rth uses weekdays 09:30-16:00 ET only",
+      "diagnostics": {
+        "one_minute_context_bars": 6060,
+        "one_minute_flip_count_rth": 118,
+        "one_minute_flip_count_total_context": 118,
+        "one_minute_ready_bars": 6047,
+        "rth_gate_qualified_flip_count": 54
+      },
+      "holdout": {
+        "average_loss_usd": 0.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": null,
+        "daily_sharpe_252": null,
+        "daily_sortino_252": null,
+        "exit_reasons": {
+          "target": 5
+        },
+        "expectancy_usd_per_trade": 395.0,
+        "losses": 0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "net_usd": 1975.0,
+        "profit_factor": null,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 100.0,
+        "wins": 5
+      },
+      "max_entries_per_session": 2,
+      "trade_rows": [
+        {
+          "direction": "short",
+          "entry": 29379.0,
+          "entry_et": "2026-08-31T12:01:00-04:00",
+          "exit": 29409.25,
+          "exit_et": "2026-08-31T12:12:00-04:00",
+          "pnl_usd": -610.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "short",
+          "entry": 29096.5,
+          "entry_et": "2026-09-01T09:31:00-04:00",
+          "exit": 29076.5,
+          "exit_et": "2026-09-01T09:31:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29090.0,
+          "entry_et": "2026-09-01T15:54:00-04:00",
+          "exit": 29127.25,
+          "exit_et": "2026-09-01T16:00:00-04:00",
+          "pnl_usd": -750.0,
+          "reason": "session_close"
+        },
+        {
+          "direction": "long",
+          "entry": 29170.5,
+          "entry_et": "2026-09-02T11:16:00-04:00",
+          "exit": 29190.5,
+          "exit_et": "2026-09-02T11:25:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29349.0,
+          "entry_et": "2026-09-03T10:21:00-04:00",
+          "exit": 29278.0,
+          "exit_et": "2026-09-03T10:40:00-04:00",
+          "pnl_usd": -1425.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "short",
+          "entry": 29605.5,
+          "entry_et": "2026-09-04T10:13:00-04:00",
+          "exit": 29585.5,
+          "exit_et": "2026-09-04T10:20:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29602.75,
+          "entry_et": "2026-09-07T10:59:00-04:00",
+          "exit": 29582.75,
+          "exit_et": "2026-09-07T11:15:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29601.25,
+          "entry_et": "2026-09-08T09:33:00-04:00",
+          "exit": 29581.25,
+          "exit_et": "2026-09-08T09:33:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29505.0,
+          "entry_et": "2026-09-09T10:19:00-04:00",
+          "exit": 29485.0,
+          "exit_et": "2026-09-09T10:21:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29205.0,
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit": 29185.0,
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29379.25,
+          "entry_et": "2026-09-11T09:31:00-04:00",
+          "exit": 29399.25,
+          "exit_et": "2026-09-11T09:33:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29031.25,
+          "entry_et": "2026-09-14T11:06:00-04:00",
+          "exit": 29051.25,
+          "exit_et": "2026-09-14T11:06:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29363.0,
+          "entry_et": "2026-09-15T10:11:00-04:00",
+          "exit": 29343.0,
+          "exit_et": "2026-09-15T10:13:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29448.5,
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit": 29468.5,
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29712.0,
+          "entry_et": "2026-09-17T11:26:00-04:00",
+          "exit": 29732.0,
+          "exit_et": "2026-09-17T11:41:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29751.5,
+          "entry_et": "2026-09-18T10:02:00-04:00",
+          "exit": 29731.5,
+          "exit_et": "2026-09-18T10:02:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 30556.75,
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit": 30576.75,
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        }
+      ],
+      "trades_by_session": {
+        "2026-08-31": {
+          "net_usd": -610.0,
+          "trades": 1,
+          "wins": 0
+        },
+        "2026-09-01": {
+          "net_usd": -355.0,
+          "trades": 2,
+          "wins": 1
+        },
+        "2026-09-02": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-03": {
+          "net_usd": -1425.0,
+          "trades": 1,
+          "wins": 0
+        },
+        "2026-09-04": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-07": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-08": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-09": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-10": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-11": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-14": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-15": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-16": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-17": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-18": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-21": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        }
+      },
+      "train": {
+        "average_loss_usd": -928.3333333333334,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 9.629542860958319,
+        "daily_sharpe_252": 1.8211632420468868,
+        "daily_sortino_252": 2.3176171989715777,
+        "exit_reasons": {
+          "session_close": 1,
+          "stop": 2,
+          "target": 9
+        },
+        "expectancy_usd_per_trade": 64.16666666666667,
+        "losses": 3,
+        "max_trade_close_drawdown_usd": 1995.0,
+        "net_usd": 770.0,
+        "profit_factor": 1.2764811490125674,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 11,
+        "trades": 12,
+        "trades_per_5_sessions": 5.454545454545454,
+        "trades_per_session": 1.0909090909090908,
+        "win_rate_pct": 75.0,
+        "wins": 9
+      },
+      "variant": "rth_1m__eth_20mHA"
+    },
+    {
+      "all": {
+        "average_loss_usd": -590.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 120.18772817670532,
+        "daily_sharpe_252": 12.521840826326256,
+        "daily_sortino_252": 19.543963700896033,
+        "exit_reasons": {
+          "stop": 2,
+          "target": 14
+        },
+        "expectancy_usd_per_trade": 271.875,
+        "losses": 2,
+        "max_trade_close_drawdown_usd": 795.0,
+        "net_usd": 4350.0,
+        "profit_factor": 4.686440677966102,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 87.5,
+        "wins": 14
+      },
+      "context_definition": "eth uses every observed 1m record outside the 17:00-18:00 ET maintenance interval; rth uses weekdays 09:30-16:00 ET only",
+      "diagnostics": {
+        "one_minute_context_bars": 22068,
+        "one_minute_flip_count_rth": 119,
+        "one_minute_flip_count_total_context": 451,
+        "one_minute_ready_bars": 22055,
+        "rth_gate_qualified_flip_count": 53
+      },
+      "holdout": {
+        "average_loss_usd": -795.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 60.759964276722826,
+        "daily_sharpe_252": 4.683148870319193,
+        "daily_sortino_252": 7.009996422238792,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 4
+        },
+        "expectancy_usd_per_trade": 157.0,
+        "losses": 1,
+        "max_trade_close_drawdown_usd": 795.0,
+        "net_usd": 785.0,
+        "profit_factor": 1.9874213836477987,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 80.0,
+        "wins": 4
+      },
+      "max_entries_per_session": 1,
+      "trade_rows": [
+        {
+          "direction": "short",
+          "entry": 29423.25,
+          "entry_et": "2026-08-31T14:35:00-04:00",
+          "exit": 29403.25,
+          "exit_et": "2026-08-31T14:38:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29198.25,
+          "entry_et": "2026-09-01T11:07:00-04:00",
+          "exit": 29178.25,
+          "exit_et": "2026-09-01T11:15:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29064.25,
+          "entry_et": "2026-09-02T09:31:00-04:00",
+          "exit": 29044.25,
+          "exit_et": "2026-09-02T09:37:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29264.5,
+          "entry_et": "2026-09-03T10:02:00-04:00",
+          "exit": 29244.5,
+          "exit_et": "2026-09-03T10:08:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29535.5,
+          "entry_et": "2026-09-04T12:09:00-04:00",
+          "exit": 29555.5,
+          "exit_et": "2026-09-04T12:20:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29625.5,
+          "entry_et": "2026-09-07T10:39:00-04:00",
+          "exit": 29606.5,
+          "exit_et": "2026-09-07T10:57:00-04:00",
+          "pnl_usd": -385.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "long",
+          "entry": 29543.5,
+          "entry_et": "2026-09-08T10:51:00-04:00",
+          "exit": 29563.5,
+          "exit_et": "2026-09-08T10:59:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29539.0,
+          "entry_et": "2026-09-09T10:50:00-04:00",
+          "exit": 29559.0,
+          "exit_et": "2026-09-09T11:00:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29205.0,
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit": 29185.0,
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29429.75,
+          "entry_et": "2026-09-11T11:07:00-04:00",
+          "exit": 29449.75,
+          "exit_et": "2026-09-11T11:22:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29005.0,
+          "entry_et": "2026-09-14T10:25:00-04:00",
+          "exit": 28985.0,
+          "exit_et": "2026-09-14T10:26:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29286.5,
+          "entry_et": "2026-09-15T11:18:00-04:00",
+          "exit": 29306.5,
+          "exit_et": "2026-09-15T11:55:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29448.5,
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit": 29468.5,
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29673.75,
+          "entry_et": "2026-09-17T09:32:00-04:00",
+          "exit": 29653.75,
+          "exit_et": "2026-09-17T09:33:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29762.0,
+          "entry_et": "2026-09-18T10:53:00-04:00",
+          "exit": 29722.5,
+          "exit_et": "2026-09-18T11:16:00-04:00",
+          "pnl_usd": -795.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "long",
+          "entry": 30556.75,
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit": 30576.75,
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        }
+      ],
+      "trades_by_session": {
+        "2026-08-31": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-01": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-02": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-03": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-04": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-07": {
+          "net_usd": -385.0,
+          "trades": 1,
+          "wins": 0
+        },
+        "2026-09-08": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-09": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-10": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-11": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-14": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-15": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-16": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-17": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-18": {
+          "net_usd": -795.0,
+          "trades": 1,
+          "wins": 0
+        },
+        "2026-09-21": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        }
+      },
+      "train": {
+        "average_loss_usd": -385.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 319.76247311530017,
+        "daily_sharpe_252": 21.876047581155884,
+        "daily_sortino_252": 44.32030419039375,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 10
+        },
+        "expectancy_usd_per_trade": 324.09090909090907,
+        "losses": 1,
+        "max_trade_close_drawdown_usd": 385.0,
+        "net_usd": 3565.0,
+        "profit_factor": 10.25974025974026,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 90.9090909090909,
+        "wins": 10
+      },
+      "variant": "eth_1m__rth_20mHA"
+    },
+    {
+      "all": {
+        "average_loss_usd": -822.5,
+        "average_win_usd": 375.9375,
+        "daily_calmar_252": 107.41942012853707,
+        "daily_sharpe_252": 11.22478211295851,
+        "daily_sortino_252": 18.01234003416223,
+        "exit_reasons": {
+          "session_close": 1,
+          "stop": 2,
+          "target": 15
+        },
+        "expectancy_usd_per_trade": 242.77777777777777,
+        "losses": 2,
+        "max_trade_close_drawdown_usd": 895.0,
+        "net_usd": 4370.0,
+        "profit_factor": 3.6565349544072947,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 16,
+        "trades": 18,
+        "trades_per_5_sessions": 5.625,
+        "trades_per_session": 1.125,
+        "win_rate_pct": 88.88888888888889,
+        "wins": 16
+      },
+      "context_definition": "eth uses every observed 1m record outside the 17:00-18:00 ET maintenance interval; rth uses weekdays 09:30-16:00 ET only",
+      "diagnostics": {
+        "one_minute_context_bars": 6060,
+        "one_minute_flip_count_rth": 118,
+        "one_minute_flip_count_total_context": 118,
+        "one_minute_ready_bars": 6047,
+        "rth_gate_qualified_flip_count": 54
+      },
+      "holdout": {
+        "average_loss_usd": -895.0,
+        "average_win_usd": 395.0,
+        "daily_calmar_252": 45.88462562176236,
+        "daily_sharpe_252": 3.769781071091385,
+        "daily_sortino_252": 5.433539197438979,
+        "exit_reasons": {
+          "stop": 1,
+          "target": 4
+        },
+        "expectancy_usd_per_trade": 137.0,
+        "losses": 1,
+        "max_trade_close_drawdown_usd": 895.0,
+        "net_usd": 685.0,
+        "profit_factor": 1.76536312849162,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_5_sessions": 5.0,
+        "trades_per_session": 1.0,
+        "win_rate_pct": 80.0,
+        "wins": 4
+      },
+      "max_entries_per_session": 2,
+      "trade_rows": [
+        {
+          "direction": "short",
+          "entry": 29423.25,
+          "entry_et": "2026-08-31T14:35:00-04:00",
+          "exit": 29403.25,
+          "exit_et": "2026-08-31T14:38:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29096.5,
+          "entry_et": "2026-09-01T09:31:00-04:00",
+          "exit": 29076.5,
+          "exit_et": "2026-09-01T09:31:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29090.0,
+          "entry_et": "2026-09-01T15:54:00-04:00",
+          "exit": 29127.25,
+          "exit_et": "2026-09-01T16:00:00-04:00",
+          "pnl_usd": -750.0,
+          "reason": "session_close"
+        },
+        {
+          "direction": "short",
+          "entry": 29140.0,
+          "entry_et": "2026-09-02T10:51:00-04:00",
+          "exit": 29120.0,
+          "exit_et": "2026-09-02T10:58:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29264.5,
+          "entry_et": "2026-09-03T10:02:00-04:00",
+          "exit": 29244.5,
+          "exit_et": "2026-09-03T10:08:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29566.25,
+          "entry_et": "2026-09-04T09:31:00-04:00",
+          "exit": 29586.25,
+          "exit_et": "2026-09-04T09:31:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29538.25,
+          "entry_et": "2026-09-04T15:34:00-04:00",
+          "exit": 29558.25,
+          "exit_et": "2026-09-04T15:50:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29591.25,
+          "entry_et": "2026-09-07T11:33:00-04:00",
+          "exit": 29596.0,
+          "exit_et": "2026-09-07T12:24:00-04:00",
+          "pnl_usd": 90.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "long",
+          "entry": 29531.25,
+          "entry_et": "2026-09-08T10:45:00-04:00",
+          "exit": 29551.25,
+          "exit_et": "2026-09-08T10:53:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29536.5,
+          "entry_et": "2026-09-09T09:56:00-04:00",
+          "exit": 29556.5,
+          "exit_et": "2026-09-09T09:59:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "short",
+          "entry": 29205.0,
+          "entry_et": "2026-09-10T11:55:00-04:00",
+          "exit": 29185.0,
+          "exit_et": "2026-09-10T12:07:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29429.75,
+          "entry_et": "2026-09-11T11:07:00-04:00",
+          "exit": 29449.75,
+          "exit_et": "2026-09-11T11:22:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29021.5,
+          "entry_et": "2026-09-14T09:49:00-04:00",
+          "exit": 29041.5,
+          "exit_et": "2026-09-14T09:49:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29292.5,
+          "entry_et": "2026-09-15T11:19:00-04:00",
+          "exit": 29248.0,
+          "exit_et": "2026-09-15T12:09:00-04:00",
+          "pnl_usd": -895.0,
+          "reason": "stop"
+        },
+        {
+          "direction": "long",
+          "entry": 29448.5,
+          "entry_et": "2026-09-16T13:54:00-04:00",
+          "exit": 29468.5,
+          "exit_et": "2026-09-16T13:58:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29712.0,
+          "entry_et": "2026-09-17T11:26:00-04:00",
+          "exit": 29732.0,
+          "exit_et": "2026-09-17T11:41:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 29814.5,
+          "entry_et": "2026-09-18T09:31:00-04:00",
+          "exit": 29834.5,
+          "exit_et": "2026-09-18T09:31:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        },
+        {
+          "direction": "long",
+          "entry": 30556.75,
+          "entry_et": "2026-09-21T11:01:00-04:00",
+          "exit": 30576.75,
+          "exit_et": "2026-09-21T11:04:00-04:00",
+          "pnl_usd": 395.0,
+          "reason": "target"
+        }
+      ],
+      "trades_by_session": {
+        "2026-08-31": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-01": {
+          "net_usd": -355.0,
+          "trades": 2,
+          "wins": 1
+        },
+        "2026-09-02": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-03": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-04": {
+          "net_usd": 790.0,
+          "trades": 2,
+          "wins": 2
+        },
+        "2026-09-07": {
+          "net_usd": 90.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-08": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-09": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-10": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-11": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-14": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-15": {
+          "net_usd": -895.0,
+          "trades": 1,
+          "wins": 0
+        },
+        "2026-09-16": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-17": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-18": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        },
+        "2026-09-21": {
+          "net_usd": 395.0,
+          "trades": 1,
+          "wins": 1
+        }
+      },
+      "train": {
+        "average_loss_usd": -750.0,
+        "average_win_usd": 369.5833333333333,
+        "daily_calmar_252": 172.14221403841415,
+        "daily_sharpe_252": 19.1403771769,
+        "daily_sortino_252": 49.68360117931878,
+        "exit_reasons": {
+          "session_close": 1,
+          "stop": 1,
+          "target": 11
+        },
+        "expectancy_usd_per_trade": 283.46153846153845,
+        "losses": 1,
+        "max_trade_close_drawdown_usd": 750.0,
+        "net_usd": 3685.0,
+        "profit_factor": 5.913333333333333,
+        "ratio_basis": "Daily PnL attributed to entry date / fixed $100,000; 252-session annualization; unstable on 5-16 sessions.",
+        "sessions": 11,
+        "trades": 13,
+        "trades_per_5_sessions": 5.909090909090909,
+        "trades_per_session": 1.1818181818181819,
+        "win_rate_pct": 92.3076923076923,
+        "wins": 12
+      },
+      "variant": "rth_1m__rth_20mHA"
+    }
+  ],
+  "rth_only_20m_ha_aggregation": {
+    "ha_source": "causally transformed from complete RTH-only 20m standard OHLC bins",
+    "incomplete_bin_examples": [],
+    "incomplete_bins_excluded": 0,
+    "retained_complete_bins": 311,
+    "scope": "rth_only",
+    "timeframe_minutes": 20
+  },
+  "runner_sha256": "02f1e19e71bedae76fa62ac5fb98f401fa1ba942b725839c1fbfb42739755cd5",
+  "sample": {
+    "chronology": "70/30 split by observed RTH session dates; trade attribution by entry date. Same observations were used by the broader 14,400-configuration search; the later slice is not untouched.",
+    "dates_et": [
+      "2026-08-31",
+      "2026-09-01",
+      "2026-09-02",
+      "2026-09-03",
+      "2026-09-04",
+      "2026-09-07",
+      "2026-09-08",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-11",
+      "2026-09-14",
+      "2026-09-15",
+      "2026-09-16",
+      "2026-09-17",
+      "2026-09-18",
+      "2026-09-21"
+    ],
+    "holdout_first_et": "2026-09-15",
+    "holdout_last_et": "2026-09-21",
+    "holdout_sessions": 5,
+    "partial_session_dates_et": [
+      "2026-09-07"
+    ],
+    "rth_sessions": 16,
+    "train_last_et": "2026-09-14",
+    "train_sessions": 11
+  },
+  "signal_and_trade_comparisons": {
+    "eth_1m__rth_20mHA_vs_full_eth_baseline": {
+      "baseline_only_entries": 11,
+      "baseline_trade_count": 16,
+      "common_entry_pnl_changed_count": 0,
+      "comparison_only_entries": 11,
+      "comparison_trade_count": 16,
+      "same_direction_entry_timestamp_count": 5
+    },
+    "one_minute_signal_set_full_vs_rth": {
+      "full_eth_1m_rth_flip_signals": 119,
+      "full_eth_only_timestamps": 17,
+      "rth_only_1m_flip_signals": 118,
+      "rth_only_only_timestamps": 16,
+      "same_timestamp_opposite_direction": 0,
+      "same_timestamp_same_direction": 102,
+      "signal_timestamp_jaccard": 0.7555555555555555,
+      "union_timestamp_count": 135
+    },
+    "rth_1m__eth_20mHA_vs_full_eth_baseline": {
+      "baseline_only_entries": 9,
+      "baseline_trade_count": 16,
+      "common_entry_pnl_changed_count": 0,
+      "comparison_only_entries": 10,
+      "comparison_trade_count": 17,
+      "same_direction_entry_timestamp_count": 7
+    },
+    "rth_both_vs_full_eth_baseline": {
+      "baseline_only_entries": 13,
+      "baseline_trade_count": 16,
+      "common_entry_pnl_changed_count": 0,
+      "comparison_only_entries": 15,
+      "comparison_trade_count": 18,
+      "same_direction_entry_timestamp_count": 3
+    }
+  },
+  "source": {
+    "nq_1m_regular": {
+      "first_utc": "2026-08-30T22:00:00+00:00",
+      "last_utc": "2026-09-22T01:47:00+00:00",
+      "median_gap_seconds": 60,
+      "path": "/workspace/user_nq_chart_exports/NQ1!_1_3.csv",
+      "rows": 22068,
+      "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d"
+    },
+    "nq_20m_ha_native": {
+      "first_utc": "2025-07-31T22:00:00+00:00",
+      "last_utc": "2026-09-22T02:00:00+00:00",
+      "median_gap_seconds": 1200,
+      "path": "/workspace/user_nq_chart_exports/NQ1!_9.csv",
+      "rows": 20196,
+      "sha256": "791b48fbe0c50397537d39c25a91fd509093fb722ba4835cc3abc739c8f6817c"
+    }
+  },
+  "status": "fixed_parameter_context_ablation_descriptive_only"
+}

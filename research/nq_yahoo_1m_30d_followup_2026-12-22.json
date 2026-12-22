@@ -1,0 +1,78 @@
+{
+  "task": "Yahoo NQ=F 1m 30-calendar-day availability request ending 2026-12-22",
+  "status": "provider_denied_or_unavailable",
+  "source_limits": [
+    "Unauthenticated public chart endpoint only; no credential, cookie, crumb, retry, or spend.",
+    "Local-only normalized OHLCV if returned; never upload raw bars."
+  ],
+  "http_status": 429,
+  "response_content_type": "text/html",
+  "provider_error": {
+    "body_prefix": "Edge: Too Many Requests"
+  },
+  "request": {
+    "method": "GET",
+    "host": "query1.finance.yahoo.com",
+    "symbol": "NQ=F",
+    "interval": "1m",
+    "period1_utc": "2026-11-23T00:00:00+00:00",
+    "period2_utc_exclusive": "2026-12-23T00:00:00+00:00",
+    "auth": "none",
+    "cookies": "none",
+    "retries": 0
+  },
+  "csv_written": false,
+  "response_attribution": "Not independently attributed to Yahoo upstream versus an egress edge; only HTTP status, content-type, and body prefix were captured.",
+  "replay_status": "SKIPPED_NO_BARS_RETURNED",
+  "sensitivity_status": "SKIPPED_NO_BARS_RETURNED",
+  "new_rth_sessions_available": 0,
+  "new_independent_rth_sessions_added_vs_prior_snapshot": 0,
+  "prior_six_session_baseline": {
+    "source_csv_path": "/workspace/nq_yahoo_NQF_1m_2026-12-22_refresh.csv",
+    "source_csv_sha256": "d5eb4179ef02a0c9748efb080b42d3d3fbec17538cd15f63f89159d09f4afc45",
+    "rth_session_dates_et": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "metrics": {
+      "sessions": 6,
+      "trades": 6,
+      "trades_per_session": 1.0,
+      "trades_per_5_sessions": 5.0,
+      "wins": 5,
+      "losses": 1,
+      "win_rate_pct": 83.33333333333333,
+      "net_usd": 360.0,
+      "expectancy_usd_per_trade": 60.0,
+      "profit_factor": 1.2229102167182662,
+      "average_win_usd": 395.0,
+      "average_loss_usd": -1615.0,
+      "max_trade_close_drawdown_usd": 1615.0,
+      "exit_reasons": {
+        "stop": 1,
+        "target": 5
+      }
+    },
+    "weekly": {
+      "2026-W51": {
+        "observed_sessions": 5,
+        "trades": 5,
+        "wins": 4,
+        "win_rate_pct": 80.0,
+        "net_usd": -35.0
+      },
+      "2026-W52": {
+        "observed_sessions": 1,
+        "trades": 1,
+        "wins": 1,
+        "win_rate_pct": 100.0,
+        "net_usd": 395.0
+      }
+    },
+    "interpretation": "Prior snapshot only; not a result from the denied 30-day request."
+  }
+}

@@ -227,3 +227,11 @@ No research conclusion is final until the relevant agent output is read, local s
 - Reserved README, `docs/GOAL_SPEC.md`, and this worklog under coordination UPDATE `20261222T115744Z-current-goal-contract` before the documentation change.
 - Replaced the previous loose 85–87% screen language with the user's latest minimums: 92% accuracy floor / 95% goal, ≥3 completed trades in every full ET week, 160–200 annual target, ≥13 NQ points, PF≥2.1 with PF9 stretch target, and at least four hours between same-day entries (six hours in the current candidate). Added time/price precision measurement and causal macro/fundamental/cross-asset input requirements.
 - This is only the durable evaluation contract; no candidate is currently qualified against it.
+
+### 2026-12-22 12:12 UTC — candidate scorecard aligned to current objective
+
+- Read back the top all-sample row in `research/icarus_1m_st_mtf_grid_14400_summary.json`: Supertrend(14, 3.5), confirmed 20m HA direction, TP20, risk cap 80, and 360-minute spacing. It is a 16-trade result from 16 observed NQ RTH sessions, not a qualified strategy.
+- Reconciled the archived compact row with the exact grid output: 15/16 wins (93.75%, Wilson 95% interval 71.7–98.9%), PF 16.929, +$5,575, $350 trade-close drawdown. Chronological training is 10/11 (90.91%); the five-session later slice is 5/5, only 1.56 trades per five sessions. Calendar-week trade counts are 5/5/5/1.
+- The sample fails the new 92% training floor and the every-week three-trade minimum. The later slice was already used in screening and its five winners do not establish the requested long-run rate. This source/tape is still same-development data.
+- Freshly ran `python -B research/test_free_pine_candidate_static.py`: 7/7 static checks passed. This verifies source patterns only; TradingView compilation and broker-emulator parity remain unverified.
+- The older `research/icarus_free_1m_candidate_replay.py` and its saved JSON describe a separate ATR(10)/factor(3)/60m-standard-gated profile, not this latest Pine candidate. Do not cite that older replay as Pine parity evidence.

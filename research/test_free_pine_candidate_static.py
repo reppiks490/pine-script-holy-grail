@@ -1,4 +1,5 @@
 from pathlib import Path
+import math
 import re
 import unittest
 
@@ -9,6 +10,49 @@ if not SOURCE.exists():
 
 
 class FreePineCandidateStaticTests(unittest.TestCase):
+    def test_strategy_sets_simulated_margin_for_both_sides(self):
+        declaration = SOURCE.read_text().split("strategy(", 1)[1].split(")", 1)[0]
+        for side in ("long", "short"):
+            with self.subTest(side=side):
+                self.assertRegex(declaration, rf"\bmargin_{side}\s*=\s*10(?:\.0+)?\s*(?:,|$)")
+
+    def test_cooldown_uses_fills_including_entry_bar_round_trips(self):
+        pine = SOURCE.read_text()
+        timing = pine[pine.index("int lastEntryTs ="):pine.index("bool cooldownOK")]
+        self.assertIn("strategy.opentrades.entry_time(0)", timing)
+        self.assertIn("strategy.closedtrades.entry_time(strategy.closedtrades - 1)", timing)
+        self.assertIn("time_close - lastEntryTs >= cooldownMinutes * 60000", pine)
+        self.assertNotRegex(pine, r"\blastEntryTs\s*:=\s*time(?:_close)?\b")
+
+    def test_each_htf_gate_requires_a_ready_supertrend_line(self):
+        pine = SOURCE.read_text()
+        for period, suffix in ((10, "10Ha"), (20, "20Ha"), (60, "60")):
+            with self.subTest(period=period):
+                gate = pine.split(f"bool pass{period} =", 1)[1].splitlines()[0]
+                self.assertIn(f"not na(st{suffix}Line) and", gate)
+                self.assertIn(f"not na(dir{suffix}) and", gate)
+                self.assertIn(f"dir{suffix} == dir1m", gate)
+
+    def test_missing_close_bar_uses_order_session_deadline(self):
+        pine = SOURCE.read_text()
+        self.assertIn("var int orderSessionCloseTs = na", pine)
+        self.assertIn("orderSessionCloseTs := effectiveRthCloseTs", pine)
+        self.assertRegex(pine, r"\bor\s+\(not na\(orderSessionCloseTs\) and time_close >= orderSessionCloseTs\)")
+        self.assertIn("if flip and nextOpenInRTH and not eodBar", pine)
+        close_block = pine.split("if barstate.isconfirmed and eodBar", 1)[1].split("// Trail", 1)[0]
+        self.assertRegex(close_block, r"strategy\.close_all\([^)]*immediately=true")
+        self.assertIn("orderSessionCloseTs := na", close_block)
+
+    def test_stop_tick_rounding_handles_float_boundary(self):
+        pine = SOURCE.read_text()
+        self.assertIn("math.ceil(risk / syminfo.mintick - 1e-10)", pine)
+
+        # A ratio just above an integer can be float noise; epsilon adjustment
+        # keeps the relative loss distance aligned with tick-rounded research.
+        ratio = 12 + 5e-11
+        self.assertEqual(math.ceil(ratio), 13)
+        self.assertEqual(math.ceil(ratio - 1e-10), 12)
+
     def test_strategy_entries_have_fill_alert_messages(self):
         pine = SOURCE.read_text()
         self.assertNotIn("alertcondition(", pine)
@@ -54,7 +98,7 @@ class FreePineCandidateStaticTests(unittest.TestCase):
 
     def test_early_close_flattening_uses_explicit_et_schedule(self):
         pine = SOURCE.read_text()
-        self.assertIn('input.string("2026-09-07@13:00"', pine)
+        self.assertIn('input.string("2026-09-07@13:00;2026-11-26@13:00;2026-11-27@13:15"', pine)
         self.assertIn("f_rth_close_timestamp(earlyCloseSchedule)", pine)
         self.assertIn("time_close < effectiveRthCloseTs", pine)
         self.assertIn("time_close >= effectiveRthCloseTs", pine)

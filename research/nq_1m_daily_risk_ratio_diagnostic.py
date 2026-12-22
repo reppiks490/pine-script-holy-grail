@@ -58,6 +58,7 @@ def summarize(source: dict[str, Any], row: dict[str, Any], split: str) -> dict[s
     equity = START_EQUITY
     peak = equity
     max_dd = 0.0
+    max_dd_pct = 0.0
     daily_returns: list[float] = []
     daily_equity: list[dict[str, Any]] = []
     for day in days:
@@ -66,6 +67,8 @@ def summarize(source: dict[str, Any], row: dict[str, Any], split: str) -> dict[s
         equity += day_pnl[day]
         peak = max(peak, equity)
         max_dd = max(max_dd, peak - equity)
+        # A later equity high cannot reduce an earlier drawdown.
+        max_dd_pct = max(max_dd_pct, (peak - equity) / peak)
         daily_returns.append(daily_return)
         daily_equity.append({"session_et": day.isoformat(), "net_usd": round(day_pnl[day], 2),
                              "equity_close_usd": round(equity, 2),
@@ -78,7 +81,6 @@ def summarize(source: dict[str, Any], row: dict[str, Any], split: str) -> dict[s
                     if daily_returns else 0.0)
     sharpe = mean / stdev * math.sqrt(SESSIONS_PER_YEAR) if stdev else None
     sortino = mean / downside_rms * math.sqrt(SESSIONS_PER_YEAR) if downside_rms else None
-    max_dd_pct = max_dd / (START_EQUITY + max(0.0, max((x["equity_close_usd"] for x in daily_equity), default=START_EQUITY) - START_EQUITY))
     cagr = ((equity / START_EQUITY) ** (SESSIONS_PER_YEAR / len(days)) - 1
             if days and equity > 0 else None)
     calmar = cagr / max_dd_pct if cagr is not None and max_dd_pct > 0 else None

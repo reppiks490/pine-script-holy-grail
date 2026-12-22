@@ -25,7 +25,7 @@ Start: 2026-12-22 10:05:25 UTC.
 
 ### 2026-12-22 09:57–10:05 UTC — resumed research / federation inventory
 
-- Waited for selected Cloud environment `ccarenv_b64_Y2NhcmVudl9kNmEyZTgyYmM4NjQ4MTkxYjBjNThkY2QzZGI3NzRkMQ`; environment status: connected/running, network unrestricted, repo access default.
+- Verified the selected Cloud environment was connected and running with unrestricted network access and default repository access.
 - Inspected available workspace files, recent NQ 1m refresh and user high-resolution NQ exports. The refresh has 8,355 rows; local `mnq_5m_through_oct23.csv` is 140,609 rows but its final timestamp is 2026-09-18 21:00 UTC, so its filename does not reflect its actual endpoint.
 - Read Icarus coordination/data access instructions and remote manifest/health evidence. Remote Sentinel generated 2026-12-22 09:29 UTC; reported cached Databento 5m feeds as stale/not selected. Do not infer current NQ feed availability from presence of a credential or workflow.
 - Observed pre-existing Engine source modifications listed above; left them untouched.

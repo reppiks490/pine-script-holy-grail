@@ -1,0 +1,33 @@
+{
+  "active": true,
+  "current_phase": "deep-interview",
+  "state": {
+    "source": "deep-dive",
+    "interview_id": "pine-script-holy-grail-deep-interview",
+    "slug": "pine-script-holy-grail",
+    "initial_idea": "Produce a Pine v6 strategy for standard OHLC 1-minute NQ that meets the repository's GOAL_SPEC performance and execution contract.",
+    "type": "brownfield",
+    "trace_path": ".omc/specs/deep-dive-trace-pine-script-holy-grail.md",
+    "spec_path": null,
+    "trace_result": "Pine default margin may reject NQ orders; Pine/replay timing has differences; current performance evidence is small, selected, and not independently validated. Massive NQZ6 1m cross-source stress (58 trades, 81.03% wins, PF 1.151; later 16 sessions 73.68%, PF 0.703, -$2,335) and a 60-case bracket/spacing screen (zero passes) failed performance thresholds. The calendar window overlaps earlier 5m research; TradingView compile and an untouched future holdout remain pending.",
+    "rounds": [],
+    "current_ambiguity": 1.0,
+    "threshold": 0.2,
+    "threshold_source": "default",
+    "codebase_context": "Repository defines a 1-minute standard-OHLC NQ strategy with confirmed 10m/20m HA context, explicit costs, full-week frequency, and forward validation. Current ICARUS candidate is a selected research lead; no TradingView compile or untouched 1-minute holdout is present.",
+    "pending_user_input": {
+      "status": "awaiting",
+      "question": "What validation input can be provided: a complete untouched 1-minute NQ export or TradingView compile/replay results?",
+      "context": "Linked data sources do not contain a suitable untouched period. The Massive NQZ6 cross-source replay and 60-case bracket/spacing sensitivity failed accuracy/PF thresholds and overlap earlier 5m research. TradingView compilation remains unverified because the Cloud browser failed at startup with 'the gaas-browser node_repl sandbox cannot be disabled' in two attempts."
+    },
+    "topology": {
+      "status": "pending",
+      "confirmed_at": null,
+      "components": [],
+      "deferrals": [],
+      "last_targeted_component_id": null
+    },
+    "challenge_modes_used": [],
+    "ontology_snapshots": []
+  }
+}

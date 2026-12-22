@@ -28,11 +28,15 @@ class AuditSourcePathTests(unittest.TestCase):
             workspace_root / "user_nq_tick_exports" / "NQ_100tick.csv",
         )
         self.assertTrue(audit.PINE.is_file())
-        self.assertTrue(audit.TICKS.is_file())
         self.assertEqual(audit.source(audit.PINE)["file"],
                          "pine/icarus_free_1m_supertrend_candidate.pine")
-        self.assertEqual(audit.source(audit.TICKS)["file"],
-                         "user_nq_tick_exports/NQ_100tick.csv")
+
+    @unittest.skipUnless(audit.TICKS.exists(), f"External export unavailable: {audit.TICKS}")
+    def test_external_tick_export_matches_frozen_source(self):
+        self.assertTrue(audit.TICKS.is_file())
+        source = audit.source(audit.TICKS)
+        self.assertEqual(source["file"], "user_nq_tick_exports/NQ_100tick.csv")
+        self.assertEqual(source["sha256"], audit.FROZEN[audit.TICKS])
 
 
 if __name__ == "__main__":

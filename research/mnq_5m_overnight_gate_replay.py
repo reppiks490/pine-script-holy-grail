@@ -11,11 +11,19 @@ from collections import Counter, defaultdict
 from datetime import datetime, time, timedelta
 from pathlib import Path
 
-sys.path.insert(0, "/workspace")
-import mnq_5m_supertrend_locked_proxy as base  # noqa: E402
+import nq_1m_supertrend_ride_research as rr
 
-rr, tr = base.rr, base.tr
 OUT = Path(__file__).resolve().parent
+
+
+def _load_proxy():
+    # Only full replays need the proxy's external /workspace/trading_research.py.
+    if "/workspace" in sys.path:
+        sys.path.remove("/workspace")
+    # Preserve the former workspace-first lookup when an external proxy exists.
+    sys.path.insert(0, "/workspace")
+    import mnq_5m_supertrend_locked_proxy as base
+    return base
 
 
 def overnight_features(bars):
@@ -64,6 +72,7 @@ def allowed(gate, side, feature):
 
 
 def replay_gated(bars, d5, line, mapped, features, gate):
+    base = _load_proxy()
     rth, days = rr.rth_calendar(bars)
     last = {base.day(b.ts): b.ts for b in rth}
     gaps = {b.ts for a, b in zip(rth, rth[1:])
@@ -157,6 +166,7 @@ def replay_gated(bars, d5, line, mapped, features, gate):
 
 
 def main():
+    base = _load_proxy()
     bars = base.read_source()
     d5, line, mapped, meta = base.contexts(bars)
     features = overnight_features(bars)

@@ -1,0 +1,45 @@
+<!-- Parent: ../AGENTS.md -->
+<!-- Generated: 2026-12-22 | Updated: 2026-12-22 -->
+
+# research
+
+## Purpose
+
+This directory contains Python research runners, frozen specifications, derived metrics, and local regression tests.
+
+## Key Files
+
+| File | Description |
+|------|-------------|
+| `icarus_free_1m_candidate_replay.py` | 1-minute candidate replay entry point |
+| `icarus_1m_st_mtf_grid.py` | 14,400-setting 1-minute screen |
+| `nq_1m_supertrend_ride_research.py` | Shared 1-minute Supertrend replay logic |
+| `massive_nq_1m_bracket_sensitivity.py` | 60-case target/risk/cooldown stress sensitivity |
+| `massive_nq_1m_bracket_sensitivity_2026-10-01_to-2026-12-11.json` | Derived sensitivity summary; no raw bars |
+| `massive_nq_front_month_1m_stress.py` | Frozen ICARUS replay for an external Massive NQ 1m feed |
+| `massive_nq_1m_stress_NQZ6_2026-10-01_to_2026-12-11.json` | Derived cross-source stress summary; no raw bars |
+| `nq_1m_daily_risk_ratio_diagnostic.py` | Daily risk-ratio summary calculations |
+| `test_free_pine_candidate_static.py` | Static Pine source assertions |
+| `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
+
+## For AI Agents
+
+- Keep source data outside the public repository and record file hashes, date ranges, sessions, point values, and costs.
+- Preserve the difference between NQ 1-minute execution evidence and MNQ 5-minute proxy evidence.
+- Do not call a reused holdout an untouched test.
+- Keep external workspace dependencies lazy where pure helper tests can run without them.
+- A missing external CSV should be surfaced as an explicit skip or blocker, not replaced with fabricated bars.
+
+## Testing Requirements
+
+- Run `python -B -m unittest discover -s research -p 'test_*.py'`.
+- Full replay scripts may require user-owned market data and an external `trading_research` module.
+
+## Dependencies
+
+### Internal
+
+- Pine source lives in `../pine/`.
+- Acceptance rules live in `../docs/GOAL_SPEC.md`.
+
+<!-- MANUAL: Add new runner contracts below this line. -->

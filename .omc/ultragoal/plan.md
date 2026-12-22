@@ -1,0 +1,29 @@
+# Ultragoal Plan: Pine Script Holy Grail
+
+## Objective
+
+Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contract in `docs/GOAL_SPEC.md`, and support any performance claim with TradingView compilation, realistic costs, and an untouched chronological holdout.
+
+## Ordered Goals
+
+| ID | Goal | Acceptance evidence | Status |
+|----|------|---------------------|--------|
+| G001 | Make the current Pine candidate's simulation and session handling explicit and safe | Explicit 10% illustrative margin, filled-entry cooldown, ready HTF values, close-deadline catch-up, preserved alert payloads | Complete in working tree; TradingView compile still pending |
+| G002 | Make local QA repeatable and reports accurate | Research suite runs with external-data checks explicitly skipped; drawdown percentage uses contemporaneous peaks; weekly reporting excludes partial weeks from the minimum | Complete in working tree |
+| G003 | Verify the candidate in TradingView | Pine v6 compilation and one-contract order-fill parity on the intended standard 1-minute NQ symbol | Blocked in this chat: Cloud browser call failed with `the gaas-browser node_repl sandbox cannot be disabled` |
+| G004 | Qualify the performance goal | Untouched 1-minute NQ holdout clears accuracy, full-week frequency, target, PF, drawdown, and risk criteria after costs | Blocked: NQZ6 stress, the 60-case bracket/spacing sensitivity, and the other session's 59-week NQ/MNQ baseline fail accuracy/PF; untouched future data and TradingView compile remain pending |
+
+## Current Evidence
+
+- The existing 14,400-setting screen leader returned 15/16 wins overall and 10/11 in training; the later five-trade slice was used during screening.
+- Existing 5-minute MNQ proxy and short Yahoo stress samples do not establish the 1-minute NQ goal.
+- The current Pine source has not been compiled in TradingView.
+- A Cloud browser compile attempt failed with `the gaas-browser node_repl sandbox cannot be disabled`; no Pine compiler result was obtained.
+- The 10% strategy margin is an illustrative emulator assumption, not a broker margin quote.
+- Massive NQZ6 1m stress result (2026-10-01 through 2026-12-11): 58 trades, 81.03% wins, PF 1.151; the later 16-session split was 73.68% wins, PF 0.703 and -$2,335.
+- Massive bracket/spacing sensitivity: zero of 60 settings passed the combined 92% / PF2.1 / three-trades-per-five-sessions screen in the full, train, or later slice.
+- Other Codex session's 59-week development baseline: NQ at 2 ticks 221/323 wins (68.42%), PF0.9674, -$2,900; MNQ at 2 ticks 215/323 (66.56%), PF0.7778, -$2,146. Its report is on remote branch `codex/pine-order-tick-parity-20261222`; the data files are outside this workspace and the period is development data.
+
+## Next Probe
+
+Compile the revised source in TradingView, confirm a one-contract NQ fill under the selected strategy Properties, and reconcile an untouched 1-minute data period against the research ledger. Keep the goal active until those checks clear.

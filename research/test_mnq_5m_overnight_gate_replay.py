@@ -1,13 +1,10 @@
-import importlib.util
 from datetime import datetime
 from pathlib import Path
+import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "research" / "mnq_5m_overnight_gate_replay.py"
-SPEC = importlib.util.spec_from_file_location("mnq_overnight_gate_replay", SOURCE)
-MODULE = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(MODULE)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mnq_5m_overnight_gate_replay as MODULE  # noqa: E402
 
 
 def bar(local_time, open_, high, low, close):

@@ -2,6 +2,8 @@
 strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
      overlay=true,
      initial_capital=100000,
+     margin_long=10,
+     margin_short=10,
      currency=currency.USD,
      default_qty_type=strategy.fixed,
      default_qty_value=1,
@@ -16,6 +18,8 @@ strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
      fill_orders_on_standard_ohlc=true)
 
 // Lean research candidate for a STANDARD 1-minute NQ chart.
+// The 10% simulated margin assumption on both sides is illustrative. Actual
+// broker rates vary. Pine v6's 100% default can reject a full NQ on $100k.
 // Signals use standard 1m OHLC, not Heikin Ashi; entries are limited to the
 // regular-session window. Saved inputs match the strongest pooled row in the
 // 14,400-case screen: 20m HA gate, ATR 14/factor 3.5, TP20, risk cap 80, and
@@ -31,8 +35,8 @@ float targetPts = input.float(20.0, "Fixed target (points; minimum 13)", minval=
 float maxInitialRiskPts = input.float(80.0, "Maximum initial risk (points)", minval=1.0, step=0.25, group=G1)
 int cooldownMinutes = input.int(360, "Minimum spacing between entries (minutes)", minval=240, maxval=1440, group=G1,
      tooltip="Blocks entries and reversals until this many minutes have elapsed since the last entry. The four-hour minimum limits RTH entries to at most two per day.")
-string earlyCloseSchedule = input.string("2026-09-07@13:00", "Early closes (ET; YYYY-MM-DD@HH:MM)", group=G1,
-     tooltip="Semicolon-separated ET close overrides, no spaces (YYYY-MM-DD@HH:MM). Duplicate dates use the earlier close. Default includes the 2026-09-07 13:00 close from the research tape; maintain future dates.")
+string earlyCloseSchedule = input.string("2026-09-07@13:00;2026-11-26@13:00;2026-11-27@13:15", "Early closes (ET; YYYY-MM-DD@HH:MM)", group=G1,
+     tooltip="Semicolon-separated ET close overrides, no spaces (YYYY-MM-DD@HH:MM). Duplicate dates use the earlier close. Defaults cover the observed Sep 7 close, Nov 26 trading halt and Nov 27 early close in 2026. Maintain future dates.")
 string gateMode = input.string("20m HA", "Entry direction gate", options=["None", "10m HA", "20m HA", "10m+20m HA", "60m Standard", "10m HA+60m Standard", "20m HA+60m Standard", "10m+20m HA+60m Standard"], group=G1,
      tooltip="Research selector. 10m/20m values use confirmed Heikin Ashi Supertrend; the 60m value uses confirmed standard candles.")
 bool showContext = input.bool(true, "Show 1m, 10m, 20m, and 60m context", group=G1)
@@ -121,15 +125,18 @@ int rthOpenTs = timestamp(TZ, year(time, TZ), month(time, TZ), dayofmonth(time, 
 if barstate.isfirst and not closeScheduleValid
     runtime.error("Invalid early-close schedule. Use YYYY-MM-DD@HH:MM entries separated by semicolons, without spaces.")
 bool nextOpenInRTH = weekday and time_close >= rthOpenTs and time_close < effectiveRthCloseTs - 60000
-bool eodBar = inRTH and time_close >= effectiveRthCloseTs
+// Carry the order's absolute ET close across gaps, even a jump to tomorrow.
+var int orderSessionCloseTs = na
+bool eodBar = (inRTH and time_close >= effectiveRthCloseTs) or
+     (not na(orderSessionCloseTs) and time_close >= orderSessionCloseTs)
 
 bool stReady = not na(dir1m) and not na(st1mLine)
 bool flip = barstate.isconfirmed and chartOK and stReady and flip1m
 // Pine ta.supertrend direction < 0 is bullish; direction > 0 is bearish.
 int signalSide = dir1m < 0 ? 1 : -1
-bool pass10 = not na(dir10Ha) and dir10Ha == dir1m
-bool pass20 = not na(dir20Ha) and dir20Ha == dir1m
-bool pass60 = not na(dir60) and dir60 == dir1m
+bool pass10 = not na(st10HaLine) and not na(dir10Ha) and dir10Ha == dir1m
+bool pass20 = not na(st20HaLine) and not na(dir20Ha) and dir20Ha == dir1m
+bool pass60 = not na(st60Line) and not na(dir60) and dir60 == dir1m
 bool gateDirectionPass = switch gateMode
     "None" => true
     "10m HA" => pass10
@@ -142,7 +149,11 @@ bool gateDirectionPass = switch gateMode
     => false
 bool gatePass = flip and gateDirectionPass
 
-var int lastEntryTs = na
+// One contract, no pyramiding. The latest open trade includes reversals.
+// A round trip on its entry bar exists only in the closed-trades ledger.
+// A rejected order changes neither timestamp.
+int lastEntryTs = strategy.opentrades > 0 ? strategy.opentrades.entry_time(0) :
+     strategy.closedtrades > 0 ? strategy.closedtrades.entry_time(strategy.closedtrades - 1) : na
 bool cooldownOK = na(lastEntryTs) or time_close - lastEntryTs >= cooldownMinutes * 60000
 
 f_floor_tick(float price) => math.floor(price / syminfo.mintick + 1e-10) * syminfo.mintick
@@ -151,7 +162,7 @@ f_stop_ticks(int side, float signalClose, float stLine, float maxRisk) =>
     float projectedEntry = signalClose + side * 2.0 * syminfo.mintick
     float fromST = side > 0 ? projectedEntry - stLine : stLine - projectedEntry
     float risk = fromST > 0 ? math.min(maxRisk, fromST) : maxRisk
-    int(math.max(1, math.ceil(risk / syminfo.mintick)))
+    int(math.max(1, math.ceil(risk / syminfo.mintick - 1e-10)))
 
 var int pendingSide = 0
 var int pendingBar = na
@@ -175,17 +186,17 @@ if pendingSide != 0 and bar_index > pendingBar
         float rawStop = fillPrice - pendingSide * riskPts
         liveStop := pendingSide > 0 ? f_floor_tick(rawStop) : f_ceil_tick(rawStop)
         liveTarget := fillPrice + pendingSide * targetPts
-        pendingSide := 0
-        pendingBar := na
-        pendingST := na
-    else if strategy.position_size == 0
-        pendingSide := 0
-        pendingBar := na
-        pendingST := na
+    // A next-open market order has now filled or been rejected.
+    pendingSide := 0
+    pendingBar := na
+    pendingST := na
+
+if strategy.position_size == 0 and pendingSide == 0
+    orderSessionCloseTs := na
 
 // Confirmed 1m flips are entered at the next available open. Opposite signals
 // exit an existing position even when the HTF gate/cooldown blocks reversal.
-if flip and nextOpenInRTH
+if flip and nextOpenInRTH and not eodBar
     bool oppositeOpen = strategy.position_size * signalSide < 0
     bool flatAndReady = strategy.position_size == 0 and pendingSide == 0 and not closedThisBar
     if (oppositeOpen or flatAndReady) and cooldownOK and gatePass
@@ -199,7 +210,7 @@ if flip and nextOpenInRTH
         pendingSide := signalSide
         pendingBar := bar_index
         pendingST := st1mLine
-        lastEntryTs := time_close
+        orderSessionCloseTs := effectiveRthCloseTs
         liveStop := na
         liveTarget := na
         if signalSide > 0
@@ -226,9 +237,8 @@ if flip and nextOpenInRTH
         liveStop := na
         liveTarget := na
 
-// Stop routing one minute before the configured close and cancel orders on the
-// close bar when the chart supplies it. Pine market orders have no time-in-force;
-// a chart gap across the boundary can delay cancellation until the next tick.
+// Pine cannot act during a gap or undo a delayed market fill. A missing close
+// bar delays the emulator close until the first available confirmed bar.
 if barstate.isconfirmed and eodBar
     strategy.cancel_all()
     if strategy.position_size != 0
@@ -239,6 +249,7 @@ if barstate.isconfirmed and eodBar
     pendingSide := 0
     pendingBar := na
     pendingST := na
+    orderSessionCloseTs := na
 
 // Trail from a completed 1m bar only for the next bar.
 if barstate.isconfirmed and strategy.position_size > 0 and not eodBar and not flipExitQueued

@@ -20,6 +20,8 @@ The separate compact 1-minute Supertrend candidate uses standard OHLC entries an
 
 No script has been compiled in TradingView in this session. Neither the PULSE candidate nor the compact 1m rider meets the requested accuracy, payoff, drawdown, and risk-ratio goals together; neither is promoted as profitable.
 
+Replay artifacts: [corrected full-tape runner](research/pulse_stop_cap_current_engine_replay.py), [full-tape aggregate](research/pulse_stop_cap_current_engine_replay_2026-12-22_summary.json), [later-feed finalist runner](research/pulse_finalists_yahoo_recent_replay.py), and [later-feed aggregate](research/pulse_finalists_yahoo_recent_2026-12-22_summary.json). The full explanation is in the [PULSE correction handoff](handoffs/2026-12-22_pulse_timestamp_gap_correction.md).
+
 ## Research coverage
 
 Research spans include a 14,400-setting 1m Supertrend / HA gate screen on 16 RTH sessions, a 1,024-cell cross-asset/timeframe bracket screen, a 1,298-cell OHLC grid, and earlier PULSE input and interaction sweeps. They vary data windows, models, and execution assumptions; they are not exhaustive over every interaction among 200+ PULSE inputs. The PULSE input screen is only a shortlist: corrected current-engine replays do not reproduce the old positive stop-cap result. Download the [1,298-cell OHLC grid](research/basic_ohlc_1298_candidate_screen.csv), [1,024-cell cross-asset grid](research/cross_asset_1024_screen_compact.csv), and [768-cell 1m rider grid](research/nq_1m_st_ride_768_grid_compact.csv). The cross-asset screen had fewer than 30 OOS trades in every cell. Full evidence and parity boundaries are in the dated handoffs below.

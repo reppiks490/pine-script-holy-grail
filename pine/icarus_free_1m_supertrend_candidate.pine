@@ -156,7 +156,7 @@ f_stop_ticks(int side, float signalClose, float stLine, float maxRisk) =>
     float projectedEntry = signalClose + side * 2.0 * syminfo.mintick
     float fromST = side > 0 ? projectedEntry - stLine : stLine - projectedEntry
     float risk = fromST > 0 ? math.min(maxRisk, fromST) : maxRisk
-    int(math.max(1, math.ceil(risk / syminfo.mintick)))
+    int(math.max(1, math.ceil(risk / syminfo.mintick - 1e-10)))
 
 var int pendingSide = 0
 var int pendingBar = na

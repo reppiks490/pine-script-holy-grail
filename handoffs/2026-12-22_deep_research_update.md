@@ -11,7 +11,13 @@ The closest measured PULSE profile to the requested trade rate and win rate is a
 - Standard OHLC signal source, regular-session entry window, end-of-day flat
 - Research costs: $2.50 commission per side and two ticks of adverse slippage
 
-This profile is useful as the current benchmark, but it does **not** reach the requested profit factor of 9. It also falls slightly below PF 2.1 in the long historical holdout, and the separate recent-feed sample is unstable. No profile in this research establishes a 9:1 result or top-/bottom-tick execution. This is a 10-minute PULSE benchmark, not the final requested 1-minute architecture. The displayed 10m/20m Heikin Ashi Supertrends in this PULSE source are context/plots only; they do not gate the measured entries. The separate 1-minute Supertrend rider below tests that architecture but has not met the performance targets.
+This profile is useful as the current benchmark, but it does **not** reach the requested profit factor of 9. It also falls slightly below PF 2.1 in the long historical holdout, and the separate recent-feed sample is unstable. No profile in this research establishes a 9:1 result or top-/bottom-tick execution.
+
+This is a 10-minute PULSE benchmark, not the final requested 1-minute architecture. The displayed 10m/20m Heikin Ashi Supertrends in this PULSE source are context/plots only; they do not gate the measured entries. The separate 1-minute Supertrend rider below tests that architecture but has not met the performance targets.
+
+## Search coverage
+
+Across separate research grids, 3,090 configuration cells were screened: 1,298 causal basic-OHLC candidates across 11 asset/timeframe groups, 1,024 cross-asset ATR bracket cells, and 768 one-minute Supertrend-rider cells. In addition, 50 PULSE evolved parameter specs and 25 PULSE interaction profiles were swept on training data, followed by targeted gap, overnight-cutoff, HA-context, cooldown, and execution-resolution ablations. The grids use different signals and assumptions, so the cell counts are search coverage, not comparable trades. The work has not exhaustively crossed every interaction among the 200+ PULSE inputs.
 
 ## Strongest balanced measured candidate: PULSE 10m
 
@@ -30,7 +36,7 @@ Because many configurations were explored against this same historical period, t
 
 A separate Yahoo NQ five-minute feed covers 2026-10-12 through 2026-12-22. It is not continuous with the historical MNQ-labelled tape. The same five-vote/no-bias/no-cycle/TP13/SL100/four-hour profile generated 27 trades: 92.59% wins, PF 1.983, +$3,160, $3,215 drawdown, and approximately 2.6 trades/week. In the equal-trade split, 13 trades won 84.62%, PF was 0.872 and net was -$410; the later 14 trades all won. The recent result is therefore not stable enough to infer a live edge.
 
-The same profile was also run on the raw five-minute MNQ tape, at MNQ's actual $2/point value (rather than NQ-scaled $20/point). It generated 410 trades overall, 88.05% wins, PF 0.972, -$217 net, and $1,919 drawdown. Its 208-trade holdout was 88.94%, PF 0.969, -$125 net and $986 drawdown. This lower-timeframe/contract check loses after the same $2.50/side and two-tick costs. Results are highly sensitive to chart timeframe and point value.
+A separate recorded-CORE five-minute MNQ profile sharing the headline overrides (five-vote gate, no session/cycle bias, TP13/SL100, one contract) was run at MNQ's actual $2/point value. It also changed several active base inputs from the current PULSE Pine defaults (including RATE lengths, Market Profile, and OHLC flags), so it is not a pure timeframe ablation of the 10-minute candidate. It generated 410 trades overall, 88.05% wins, PF 0.972, -$217 net, and $1,919 drawdown. Its 208-trade holdout was 88.94%, PF 0.969, -$125 net and $986 drawdown after $2.50/side and two-tick costs. It is a negative result for that separate profile; see the profile-parity audit before comparing it to PULSE 10m.
 
 A screened `conf=6, session bias=on, 180m gap` profile made 24/25 recent trades winners (96%, PF 5.10, +$4,920, $1,200 DD). That 25-trade run was selected after testing the same short recent tape; its historical holdout was only 91.45%, PF 2.06. It is a follow-up hypothesis, not the chosen profile or independent proof.
 

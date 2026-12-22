@@ -38,3 +38,7 @@ Over 3,000 configuration cells were screened across separate OHLC, cross-asset, 
 - `docs/DATA_SOURCES.md`: data ranges, sources, and limitations.
 
 Start with the [deep research handoff](handoffs/2026-12-22_deep_research_update.md), the [goal contract](docs/GOAL_SPEC.md), and the [data audit](docs/DATA_SOURCES.md).
+
+## Latest 1-minute grid — 2026-12-22
+
+The compact Free-plan 1-minute Supertrend candidate and its 4,800-setting screen are documented in the [latest handoff](handoffs/2026-12-22_free_plan_1m_grid_update.md). On the 16-session regular-OHLC NQ export, the default candidate returned 18 trades, 83.33% wins and PF 1.568; its 11-session training slice was 75% / PF 0.941. The 4,800-setting grid produced no configuration meeting 92% wins, three trades per five sessions and PF 9 across the full sample, training slice and later slice. The later slice was used during the search and is now development data. The new Pine file has not yet been compiled in TradingView.

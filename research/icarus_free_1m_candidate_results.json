@@ -1,0 +1,1656 @@
+{
+  "status": "short_sample_screen_only",
+  "candidate": "regular 1m Supertrend flip entries with confirmed exported 60m standard-candle Supertrend gate; confirmed 10m/20m Heikin Ashi are display-only in Pine; 13 point minimum target; 80 point initial risk cap; 360 minute entry spacing default",
+  "sources": {
+    "1m": {
+      "path": "/workspace/user_nq_chart_exports/NQ1!_1_3.csv",
+      "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+      "sha256": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+      "rows": 22068,
+      "first_utc": "2026-08-30T22:00:00+00:00",
+      "last_utc": "2026-09-22T01:47:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 176460,
+      "duplicate_timestamps": 0,
+      "non_monotone_timestamps": 0,
+      "ohlc_violations": 0,
+      "off_nq_tick_ohlc_values": 0
+    },
+    "native_htf_exports": {
+      "60": {
+        "path": "/workspace/user_nq_chart_exports/NQ1!_60.csv",
+        "archive_member": "chart_types.zip :: Csv files for different chart types/CME_MINI_DL_NQ1!, 1 3.csv",
+        "sha256": "0d78edafee6ed71b5ecb8b6b72179531deb4447755f15cb3d77ad9631c9326e5",
+        "rows": 21967,
+        "first_utc": "2023-01-02T23:00:00+00:00",
+        "last_utc": "2026-09-22T01:00:00+00:00",
+        "median_gap_seconds": 3600,
+        "max_gap_seconds": 266400,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "off_nq_tick_ohlc_values": 0
+      }
+    }
+  },
+  "split": {
+    "sessions_total": 16,
+    "train_sessions": 11,
+    "train_first_date_et": "2026-08-31",
+    "train_last_date_et": "2026-09-14",
+    "holdout_sessions": 5,
+    "holdout_first_date_et": "2026-09-15",
+    "holdout_last_date_et": "2026-09-21",
+    "rule": "chronological 70/30 split by observed RTH session date; trade metrics attributed to entry date"
+  },
+  "method": {
+    "entry": "standard 1m Supertrend (ATR 10, factor 3) flip at a confirmed 1m close; market entry at next RTH 1m open",
+    "htf": "native exported standard 60m Supertrend (ATR 10, factor 3); 60m is the single default gate; 10m/20m Heikin Ashi are Pine display-only and are not part of this replay",
+    "htf_availability": "Only the prior completed HTF value is mapped to each 1m bar open; equivalent intended Pine shape is request.security(..., [st[1], dir[1]], lookahead_on). This timing remains unverified in TradingView for this exact Pine source.",
+    "execution": "1m regular OHLC; next-open market fills, 2 ticks adverse market slippage, stop-first same-bar ambiguity, resting target at exact limit, $2.50 per side, one NQ contract; Supertrend trail updates after close; RTH-only entries and session-end flattening. Target is never below 13 NQ points.",
+    "cooldown": "Block entries and reversals until configured minutes have elapsed from the previous entry. The default 360 minutes allows another same-day entry only after six hours.",
+    "annualization": "None. Per-five-session frequency is shown as a local weekly proxy; sample is short and session coverage is irregular."
+  },
+  "diagnostics": {
+    "one_minute_st_ready_bars": 22059,
+    "one_minute_flip_count": 581,
+    "confirmed_native_htf_ready_at_1m_opens": {
+      "60": 22068
+    },
+    "htf_mapping": "latest exported HTF bar whose open + native duration <= 1m bar open"
+  },
+  "scorecard_targets": {
+    "win_rate": ">=92%",
+    "frequency": ">=3 trades per 5 observed RTH sessions (weekly proxy)",
+    "profit_factor": ">=9 aspiration; undefined PF when there are no losing trades does not count as meeting target",
+    "entry_spacing": "no more than 2 entries per RTH day; any same-day entries at least 360 minutes apart under default"
+  },
+  "results": [
+    {
+      "label": "tp13_risk80_no_cooldown",
+      "cooldown_minutes": 0,
+      "target_points": 13.0,
+      "max_initial_risk_points": 80.0,
+      "gates": [
+        60
+      ],
+      "all": {
+        "sessions": 16,
+        "trades": 68,
+        "trades_per_session": 4.25,
+        "trades_per_5_sessions": 21.25,
+        "wins": 50,
+        "losses": 18,
+        "win_rate_pct": 73.52941176470588,
+        "net_usd": 3110.0,
+        "expectancy_usd_per_trade": 45.73529411764706,
+        "profit_factor": 1.3226141078838174,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -535.5555555555555,
+        "max_trade_close_drawdown_usd": 1415.0,
+        "exit_reasons": {
+          "target": 50,
+          "stop": 17,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 4.403297242842011,
+        "daily_return_sortino_annualized_252": 8.508985828457899,
+        "daily_return_calmar_annualized_252": 43.80897312499777,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 48,
+        "trades_per_session": 4.363636363636363,
+        "trades_per_5_sessions": 21.818181818181817,
+        "wins": 35,
+        "losses": 13,
+        "win_rate_pct": 72.91666666666667,
+        "net_usd": 2035.0,
+        "expectancy_usd_per_trade": 42.395833333333336,
+        "profit_factor": 1.295355587808418,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -530.0,
+        "max_trade_close_drawdown_usd": 1415.0,
+        "exit_reasons": {
+          "target": 35,
+          "stop": 12,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 3.638576033486469,
+        "daily_return_sortino_annualized_252": 6.918790998012023,
+        "daily_return_calmar_annualized_252": 41.44758275608717,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 20,
+        "trades_per_session": 4.0,
+        "trades_per_5_sessions": 20.0,
+        "wins": 15,
+        "losses": 5,
+        "win_rate_pct": 75.0,
+        "net_usd": 1075.0,
+        "expectancy_usd_per_trade": 53.75,
+        "profit_factor": 1.3909090909090909,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -550.0,
+        "max_trade_close_drawdown_usd": 1310.0,
+        "exit_reasons": {
+          "target": 15,
+          "stop": 5
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 7.411948494622866,
+        "daily_return_sortino_annualized_252": 21.838431563238977,
+        "daily_return_calmar_annualized_252": 54.514115405373154,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout_trade_dates_et": [
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-16",
+        "2026-09-16",
+        "2026-09-16",
+        "2026-09-16",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-17",
+        "2026-09-17",
+        "2026-09-17",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21",
+        "2026-09-21"
+      ],
+      "all_spacing_diagnostic": {
+        "max_entries_per_rth_day": 7,
+        "at_most_two_entries_per_rth_day": false,
+        "minimum_same_day_entry_gap_minutes": 11.0,
+        "all_same_day_entries_spaced_at_least_cooldown": true,
+        "entries_spaced_more_than_six_hours_if_default_360": false
+      },
+      "goal_checks": {
+        "all": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": false,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "train": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": false,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "holdout": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": false,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        }
+      }
+    },
+    {
+      "label": "tp13_risk80_cooldown240m",
+      "cooldown_minutes": 240,
+      "target_points": 13.0,
+      "max_initial_risk_points": 80.0,
+      "gates": [
+        60
+      ],
+      "all": {
+        "sessions": 16,
+        "trades": 24,
+        "trades_per_session": 1.5,
+        "trades_per_5_sessions": 7.5,
+        "wins": 18,
+        "losses": 6,
+        "win_rate_pct": 75.0,
+        "net_usd": 660.0,
+        "expectancy_usd_per_trade": 27.5,
+        "profit_factor": 1.16793893129771,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -655.0,
+        "max_trade_close_drawdown_usd": 2365.0,
+        "exit_reasons": {
+          "target": 18,
+          "stop": 5,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 1.0741379879820456,
+        "daily_return_sortino_annualized_252": 1.292580366673742,
+        "daily_return_calmar_annualized_252": 4.615902523162421,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 17,
+        "trades_per_session": 1.5454545454545454,
+        "trades_per_5_sessions": 7.7272727272727275,
+        "wins": 11,
+        "losses": 6,
+        "win_rate_pct": 64.70588235294117,
+        "net_usd": -1125.0,
+        "expectancy_usd_per_trade": -66.17647058823529,
+        "profit_factor": 0.7137404580152672,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -655.0,
+        "max_trade_close_drawdown_usd": 2365.0,
+        "exit_reasons": {
+          "target": 11,
+          "stop": 5,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": -2.3503337704038616,
+        "daily_return_sortino_annualized_252": -2.657233938617853,
+        "daily_return_calmar_annualized_252": -9.654208482435376,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 7,
+        "trades_per_session": 1.4,
+        "trades_per_5_sessions": 7.0,
+        "wins": 7,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1785.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 7
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 40.57585488933043,
+        "daily_return_sortino_annualized_252": null,
+        "daily_return_calmar_annualized_252": null,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout_trade_dates_et": [
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "all_spacing_diagnostic": {
+        "max_entries_per_rth_day": 2,
+        "at_most_two_entries_per_rth_day": true,
+        "minimum_same_day_entry_gap_minutes": 256.0,
+        "all_same_day_entries_spaced_at_least_cooldown": true,
+        "entries_spaced_more_than_six_hours_if_default_360": false
+      },
+      "goal_checks": {
+        "all": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": false,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "train": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": false,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "holdout": {
+          "win_rate_at_least_92_pct": true,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": false,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        }
+      }
+    },
+    {
+      "label": "tp13_risk80_cooldown360m_default",
+      "cooldown_minutes": 360,
+      "target_points": 13.0,
+      "max_initial_risk_points": 80.0,
+      "gates": [
+        60
+      ],
+      "all": {
+        "sessions": 16,
+        "trades": 18,
+        "trades_per_session": 1.125,
+        "trades_per_5_sessions": 5.625,
+        "wins": 15,
+        "losses": 3,
+        "win_rate_pct": 83.33333333333333,
+        "net_usd": 1385.0,
+        "expectancy_usd_per_trade": 76.94444444444444,
+        "profit_factor": 1.5676229508196722,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -813.3333333333334,
+        "max_trade_close_drawdown_usd": 1890.0,
+        "exit_reasons": {
+          "target": 15,
+          "stop": 2,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 2.4140790234165412,
+        "daily_return_sortino_annualized_252": 2.792393480662982,
+        "daily_return_calmar_annualized_252": 12.798825982829754,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 12,
+        "trades_per_session": 1.0909090909090908,
+        "trades_per_5_sessions": 5.454545454545454,
+        "wins": 9,
+        "losses": 3,
+        "win_rate_pct": 75.0,
+        "net_usd": -145.0,
+        "expectancy_usd_per_trade": -12.083333333333334,
+        "profit_factor": 0.9405737704918032,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -813.3333333333334,
+        "max_trade_close_drawdown_usd": 1890.0,
+        "exit_reasons": {
+          "target": 9,
+          "stop": 2,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": -0.31340777208124454,
+        "daily_return_sortino_annualized_252": -0.3525806653487567,
+        "daily_return_calmar_annualized_252": -1.7299383752702233,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 6,
+        "trades_per_session": 1.2,
+        "trades_per_5_sessions": 6.0,
+        "wins": 6,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1530.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 6
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 42.595774438317235,
+        "daily_return_sortino_annualized_252": null,
+        "daily_return_calmar_annualized_252": null,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout_trade_dates_et": [
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "all_spacing_diagnostic": {
+        "max_entries_per_rth_day": 2,
+        "at_most_two_entries_per_rth_day": true,
+        "minimum_same_day_entry_gap_minutes": 370.0,
+        "all_same_day_entries_spaced_at_least_cooldown": true,
+        "entries_spaced_more_than_six_hours_if_default_360": true
+      },
+      "goal_checks": {
+        "all": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "train": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "holdout": {
+          "win_rate_at_least_92_pct": true,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        }
+      }
+    },
+    {
+      "label": "tp13_risk80_cooldown480m",
+      "cooldown_minutes": 480,
+      "target_points": 13.0,
+      "max_initial_risk_points": 80.0,
+      "gates": [
+        60
+      ],
+      "all": {
+        "sessions": 16,
+        "trades": 16,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 14,
+        "losses": 2,
+        "win_rate_pct": 87.5,
+        "net_usd": 1880.0,
+        "expectancy_usd_per_trade": 117.5,
+        "profit_factor": 2.1124260355029585,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -845.0,
+        "max_trade_close_drawdown_usd": 1140.0,
+        "exit_reasons": {
+          "target": 14,
+          "stop": 2
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 4.7722050688152216,
+        "daily_return_sortino_annualized_252": 5.89458613337612,
+        "daily_return_calmar_annualized_252": 29.904688491831042,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 11,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 9,
+        "losses": 2,
+        "win_rate_pct": 81.81818181818181,
+        "net_usd": 605.0,
+        "expectancy_usd_per_trade": 55.0,
+        "profit_factor": 1.3579881656804733,
+        "average_win_usd": 255.0,
+        "average_loss_usd": -845.0,
+        "max_trade_close_drawdown_usd": 1140.0,
+        "exit_reasons": {
+          "target": 9,
+          "stop": 2
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 1.8812004324278893,
+        "daily_return_sortino_annualized_252": 2.287781228587709,
+        "daily_return_calmar_annualized_252": 12.998682564740118,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 5,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 5,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 1275.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 5
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": null,
+        "daily_return_sortino_annualized_252": null,
+        "daily_return_calmar_annualized_252": null,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout_trade_dates_et": [
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "all_spacing_diagnostic": {
+        "max_entries_per_rth_day": 1,
+        "at_most_two_entries_per_rth_day": true,
+        "minimum_same_day_entry_gap_minutes": null,
+        "all_same_day_entries_spaced_at_least_cooldown": true,
+        "entries_spaced_more_than_six_hours_if_default_360": true
+      },
+      "goal_checks": {
+        "all": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "train": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "holdout": {
+          "win_rate_at_least_92_pct": true,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        }
+      }
+    },
+    {
+      "label": "tp20_risk80_cooldown360m",
+      "cooldown_minutes": 360,
+      "target_points": 20.0,
+      "max_initial_risk_points": 80.0,
+      "gates": [
+        60
+      ],
+      "all": {
+        "sessions": 16,
+        "trades": 18,
+        "trades_per_session": 1.125,
+        "trades_per_5_sessions": 5.625,
+        "wins": 13,
+        "losses": 5,
+        "win_rate_pct": 72.22222222222223,
+        "net_usd": 940.0,
+        "expectancy_usd_per_trade": 52.22222222222222,
+        "profit_factor": 1.2312423124231242,
+        "average_win_usd": 385.0,
+        "average_loss_usd": -813.0,
+        "max_trade_close_drawdown_usd": 1890.0,
+        "exit_reasons": {
+          "target": 12,
+          "stop": 4,
+          "session_close": 2
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 1.4011908475365087,
+        "daily_return_sortino_annualized_252": 1.6977569102079428,
+        "daily_return_calmar_annualized_252": 8.400492150246107,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 12,
+        "trades_per_session": 1.0909090909090908,
+        "trades_per_5_sessions": 5.454545454545454,
+        "wins": 9,
+        "losses": 3,
+        "win_rate_pct": 75.0,
+        "net_usd": 1115.0,
+        "expectancy_usd_per_trade": 92.91666666666667,
+        "profit_factor": 1.4569672131147542,
+        "average_win_usd": 395.0,
+        "average_loss_usd": -813.3333333333334,
+        "max_trade_close_drawdown_usd": 1890.0,
+        "exit_reasons": {
+          "target": 9,
+          "stop": 2,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 2.2387905629168414,
+        "daily_return_sortino_annualized_252": 2.7112237369921677,
+        "daily_return_calmar_annualized_252": 15.30165092308113,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 6,
+        "trades_per_session": 1.2,
+        "trades_per_5_sessions": 6.0,
+        "wins": 4,
+        "losses": 2,
+        "win_rate_pct": 66.66666666666667,
+        "net_usd": -175.0,
+        "expectancy_usd_per_trade": -29.166666666666668,
+        "profit_factor": 0.8923076923076924,
+        "average_win_usd": 362.5,
+        "average_loss_usd": -812.5,
+        "max_trade_close_drawdown_usd": 1065.0,
+        "exit_reasons": {
+          "stop": 2,
+          "session_close": 1,
+          "target": 3
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": -0.9339759717576811,
+        "daily_return_sortino_annualized_252": -1.2722433681962981,
+        "daily_return_calmar_annualized_252": -7.933614710058608,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout_trade_dates_et": [
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "all_spacing_diagnostic": {
+        "max_entries_per_rth_day": 2,
+        "at_most_two_entries_per_rth_day": true,
+        "minimum_same_day_entry_gap_minutes": 370.0,
+        "all_same_day_entries_spaced_at_least_cooldown": true,
+        "entries_spaced_more_than_six_hours_if_default_360": true
+      },
+      "goal_checks": {
+        "all": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "train": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "holdout": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        }
+      }
+    },
+    {
+      "label": "tp30_risk80_cooldown360m",
+      "cooldown_minutes": 360,
+      "target_points": 30.0,
+      "max_initial_risk_points": 80.0,
+      "gates": [
+        60
+      ],
+      "all": {
+        "sessions": 16,
+        "trades": 18,
+        "trades_per_session": 1.125,
+        "trades_per_5_sessions": 5.625,
+        "wins": 11,
+        "losses": 7,
+        "win_rate_pct": 61.111111111111114,
+        "net_usd": 110.0,
+        "expectancy_usd_per_trade": 6.111111111111111,
+        "profit_factor": 1.018018018018018,
+        "average_win_usd": 565.0,
+        "average_loss_usd": -872.1428571428571,
+        "max_trade_close_drawdown_usd": 3930.0,
+        "exit_reasons": {
+          "target": 10,
+          "stop": 6,
+          "session_close": 2
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 0.13074974402385203,
+        "daily_return_sortino_annualized_252": 0.16605363193799674,
+        "daily_return_calmar_annualized_252": 0.44443410063599026,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "train": {
+        "sessions": 11,
+        "trades": 12,
+        "trades_per_session": 1.0909090909090908,
+        "trades_per_5_sessions": 5.454545454545454,
+        "wins": 7,
+        "losses": 5,
+        "win_rate_pct": 58.333333333333336,
+        "net_usd": -315.0,
+        "expectancy_usd_per_trade": -26.25,
+        "profit_factor": 0.9296875,
+        "average_win_usd": 595.0,
+        "average_loss_usd": -896.0,
+        "max_trade_close_drawdown_usd": 3930.0,
+        "exit_reasons": {
+          "target": 7,
+          "stop": 4,
+          "session_close": 1
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": -0.4952010135856493,
+        "daily_return_sortino_annualized_252": -0.6176887608098731,
+        "daily_return_calmar_annualized_252": -1.7742321043323994,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout": {
+        "sessions": 5,
+        "trades": 6,
+        "trades_per_session": 1.2,
+        "trades_per_5_sessions": 6.0,
+        "wins": 4,
+        "losses": 2,
+        "win_rate_pct": 66.66666666666667,
+        "net_usd": 425.0,
+        "expectancy_usd_per_trade": 70.83333333333333,
+        "profit_factor": 1.2615384615384615,
+        "average_win_usd": 512.5,
+        "average_loss_usd": -812.5,
+        "max_trade_close_drawdown_usd": 1065.0,
+        "exit_reasons": {
+          "stop": 2,
+          "session_close": 1,
+          "target": 3
+        },
+        "starting_equity_usd": 100000.0,
+        "daily_return_sharpe_annualized_252": 1.9180766300195005,
+        "daily_return_sortino_annualized_252": 3.0897338941910126,
+        "daily_return_calmar_annualized_252": 22.376358826813696,
+        "risk_metric_basis": "Daily net PnL by entry session, divided by fixed $100,000 starting equity; 252-session annualization. Too few sessions for stable inference."
+      },
+      "holdout_trade_dates_et": [
+        "2026-09-15",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "all_spacing_diagnostic": {
+        "max_entries_per_rth_day": 2,
+        "at_most_two_entries_per_rth_day": true,
+        "minimum_same_day_entry_gap_minutes": 370.0,
+        "all_same_day_entries_spaced_at_least_cooldown": true,
+        "entries_spaced_more_than_six_hours_if_default_360": true
+      },
+      "goal_checks": {
+        "all": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "train": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        },
+        "holdout": {
+          "win_rate_at_least_92_pct": false,
+          "at_least_3_trades_per_5_sessions": true,
+          "profit_factor_at_least_9": false,
+          "entry_spacing_at_most_2_per_day_and_6h_gap": true,
+          "meets_all_three_numeric_targets": false,
+          "meets_numeric_targets_and_spacing": false
+        }
+      }
+    }
+  ],
+  "subbar_execution_precision_ab_default_candidate": [
+    {
+      "resolution": "30s",
+      "source": {
+        "path": "/workspace/user_nq_tick_exports/NQ_30s.csv",
+        "sha256": "4c33476b6ce4a18ff992147ae4acbd68109df2b566f60b41a2573073058868e1",
+        "rows": 22063,
+        "first_utc": "2026-09-09T22:00:00+00:00",
+        "last_utc": "2026-09-21T20:59:30+00:00"
+      },
+      "accepted_rth_sessions": 8,
+      "accepted_dates_et": [
+        "2026-09-10",
+        "2026-09-11",
+        "2026-09-14",
+        "2026-09-15",
+        "2026-09-16",
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "daily_overlap_checks": [
+        {
+          "date_et": "2026-08-31",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-01",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-02",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-03",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-04",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-07",
+          "one_minute_rth_bars": 210,
+          "subbar_count_distribution": {
+            "0": 210
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-08",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-09",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-10",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-11",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-14",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-15",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-16",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-17",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-18",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-21",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "2": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        }
+      ],
+      "baseline_1m_metrics": {
+        "sessions": 8,
+        "trades": 9,
+        "trades_per_session": 1.125,
+        "trades_per_5_sessions": 5.625,
+        "wins": 9,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 2295.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 9
+        }
+      },
+      "subbar_metrics": {
+        "sessions": 8,
+        "trades": 9,
+        "trades_per_session": 1.125,
+        "trades_per_5_sessions": 5.625,
+        "wins": 9,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 2295.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 9
+        }
+      },
+      "exact_trade_signatures_match": false,
+      "changed_trade_signatures": 4,
+      "changed_trade_summary": [
+        {
+          "direction": -1,
+          "entry_ts_utc": "2026-09-14T14:22:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-14T14:24:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-14T14:24:30+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        },
+        {
+          "direction": 1,
+          "entry_ts_utc": "2026-09-15T19:55:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-15T19:59:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-15T19:59:30+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        },
+        {
+          "direction": 1,
+          "entry_ts_utc": "2026-09-18T14:52:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-18T15:06:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-18T15:06:30+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        },
+        {
+          "direction": 1,
+          "entry_ts_utc": "2026-09-21T14:59:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-21T15:03:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-21T15:03:30+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        }
+      ]
+    },
+    {
+      "resolution": "10s",
+      "source": {
+        "path": "/workspace/user_nq_tick_exports/NQ_10s.csv",
+        "sha256": "d94d4050b7a39f688a3689b7877544c84f78d3cc76abd601038754e6acf23d36",
+        "rows": 24506,
+        "first_utc": "2026-09-16T22:00:00+00:00",
+        "last_utc": "2026-09-21T20:59:50+00:00"
+      },
+      "accepted_rth_sessions": 3,
+      "accepted_dates_et": [
+        "2026-09-17",
+        "2026-09-18",
+        "2026-09-21"
+      ],
+      "daily_overlap_checks": [
+        {
+          "date_et": "2026-08-31",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-01",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-02",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-03",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-04",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-07",
+          "one_minute_rth_bars": 210,
+          "subbar_count_distribution": {
+            "0": 210
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-08",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-09",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-10",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-11",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-14",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-15",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-16",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": false,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-17",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "6": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-18",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "6": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        },
+        {
+          "date_et": "2026-09-21",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "6": 390
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": true,
+          "accepted": true
+        }
+      ],
+      "baseline_1m_metrics": {
+        "sessions": 3,
+        "trades": 3,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 3,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 765.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 3
+        }
+      },
+      "subbar_metrics": {
+        "sessions": 3,
+        "trades": 3,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 3,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 765.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 3
+        }
+      },
+      "exact_trade_signatures_match": false,
+      "changed_trade_signatures": 2,
+      "changed_trade_summary": [
+        {
+          "direction": 1,
+          "entry_ts_utc": "2026-09-18T14:52:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-18T15:06:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-18T15:06:40+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        },
+        {
+          "direction": 1,
+          "entry_ts_utc": "2026-09-21T14:59:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-21T15:03:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-21T15:03:30+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        }
+      ]
+    },
+    {
+      "resolution": "1s",
+      "source": {
+        "path": "/workspace/user_nq_tick_exports/NQ_1s.csv",
+        "sha256": "e6324fff59bf31916a7620e0de2711da815585d6cfa36e7e176dff8a8e074aca",
+        "rows": 51828,
+        "first_utc": "2026-09-20T22:00:00+00:00",
+        "last_utc": "2026-09-21T20:59:58+00:00"
+      },
+      "accepted_rth_sessions": 1,
+      "accepted_dates_et": [
+        "2026-09-21"
+      ],
+      "daily_overlap_checks": [
+        {
+          "date_et": "2026-08-31",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-01",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-02",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-03",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-04",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-07",
+          "one_minute_rth_bars": 210,
+          "subbar_count_distribution": {
+            "0": 210
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-08",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-09",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-10",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-11",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-14",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-15",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-16",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-17",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-18",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "0": 390
+          },
+          "all_minutes_covered": false,
+          "all_minute_ohlc_reaggregates_exactly": false,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": false
+        },
+        {
+          "date_et": "2026-09-21",
+          "one_minute_rth_bars": 390,
+          "subbar_count_distribution": {
+            "44": 1,
+            "47": 1,
+            "48": 2,
+            "49": 3,
+            "50": 1,
+            "51": 4,
+            "52": 2,
+            "53": 6,
+            "54": 6,
+            "55": 9,
+            "56": 23,
+            "57": 29,
+            "58": 55,
+            "59": 71,
+            "60": 177
+          },
+          "all_minutes_covered": true,
+          "all_minute_ohlc_reaggregates_exactly": true,
+          "expected_subbar_count_all_minutes": null,
+          "accepted": true
+        }
+      ],
+      "baseline_1m_metrics": {
+        "sessions": 1,
+        "trades": 1,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 255.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 1
+        }
+      },
+      "subbar_metrics": {
+        "sessions": 1,
+        "trades": 1,
+        "trades_per_session": 1.0,
+        "trades_per_5_sessions": 5.0,
+        "wins": 1,
+        "losses": 0,
+        "win_rate_pct": 100.0,
+        "net_usd": 255.0,
+        "expectancy_usd_per_trade": 255.0,
+        "profit_factor": null,
+        "average_win_usd": 255.0,
+        "average_loss_usd": 0.0,
+        "max_trade_close_drawdown_usd": 0.0,
+        "exit_reasons": {
+          "target": 1
+        }
+      },
+      "exact_trade_signatures_match": false,
+      "changed_trade_signatures": 1,
+      "changed_trade_summary": [
+        {
+          "direction": 1,
+          "entry_ts_utc": "2026-09-21T14:59:00+00:00",
+          "baseline_1m": {
+            "exit_ts_utc": "2026-09-21T15:03:00+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          },
+          "subbar": {
+            "exit_ts_utc": "2026-09-21T15:03:38+00:00",
+            "exit_reason": "target",
+            "pnl_usd": 255.0
+          }
+        }
+      ]
+    }
+  ],
+  "top_bottom_tick_precision_diagnostic": {
+    "nq_mintick_points": 0.25,
+    "one_minute_ohlc_values_on_tick_grid": true,
+    "individual_tick_data": "NQ_1tick.csv covers only 2026-09-22 05:48:54\u201305:54:06 UTC (outside the scored RTH sample); it does not verify RTH top/bottom execution.",
+    "lower_timeframe_bars": "The 30s export overlaps 8 fully validated RTH sessions; 10s overlaps 3 fully validated RTH sessions (2026-09-17, 2026-09-18, 2026-09-21; its file begins at 2026-09-16 22:00 UTC); 1s overlaps one fully validated RTH session (2026-09-21). They test subbar ordering on those windows, not tick queue priority or exact top/bottom fills.",
+    "interpretation": "A 1m high/low touch confirms only that price traded through a level within the minute; it does not prove a resting limit order filled at the top/bottom tick. No tick-level accuracy claim is made."
+  },
+  "limitations": [
+    "Only 16 observed RTH sessions are present, including five holdout sessions; results do not establish a stable win rate or 3-4 trades per calendar week.",
+    "The exported 10m/20m/60m bars provide native HTF boundaries, but TradingView's request.security merge and broker emulator have not been run against this Pine candidate.",
+    "The current replay uses the repository simulator's conservative OHLC path assumptions; actual intrabar order can differ."
+  ]
+}

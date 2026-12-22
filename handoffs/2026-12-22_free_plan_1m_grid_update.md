@@ -1,0 +1,83 @@
+# Free-plan 1m candidate and 4,800-setting screen — 2026-12-22
+
+## Decision snapshot
+
+No tested 1m setup currently meets the full target of at least 92% wins, three trades per five sessions, and PF 9 in both train and later data. The compact strategy is suitable for a TradingView Free-plan compile/visual check, but the replay says **do not treat it as a validated money-making setup**.
+
+The latest work tested 4,800 combinations on a short 16-session NQ sample. Zero combinations met the numeric target in the combined sample, train, and holdout simultaneously. The parameter search itself consumed the five-session holdout, so that holdout is now a development set, not a fresh final test.
+
+## Compact Pine candidate
+
+File: `pine/ICARUS_Free_1m_ST_ScreenedCandidate.pine`
+
+- Runs on a standard 1-minute NQ chart. Entry and exit prices use regular OHLC.
+- A confirmed 1-minute Supertrend flip queues a market entry for the next open. A confirmed 60-minute standard-candle Supertrend is the entry gate.
+- Confirmed 10-minute and 20-minute Heikin Ashi Supertrends are plotted as context, not used to trigger entries.
+- Target floor is 13 NQ points. Initial risk is capped at 80 points; a completed 1-minute Supertrend can trail the stop. RTH entries and close flattening are enabled.
+- Default entry spacing is 360 minutes. On this 6.5-hour RTH session, this permits at most two entries, with any pair at least six hours apart.
+- One contract, $2.50 per-side commission and two ticks of adverse market slippage are modeled.
+- Footprint: three `request.security` calls, eight plot/marker outputs, two entry alert conditions, no loops or lower-timeframe requests.
+
+The Pine source has not been compiled in TradingView. A Python replay is not proof of Pine's `request.security` merge or broker-emulator parity.
+
+## Fresh 1-minute replay
+
+Source is the user's standard NQ 1-minute chart export plus its native 60-minute chart export. The 1-minute file contains 22,068 bars, 16 observed RTH sessions, and ends 2026-09-22. The chronological split is 11 train sessions and five later sessions.
+
+| Window | Trades | Wins | Win rate | Trades / 5 sessions | Net | PF | Max trade-close DD |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Train | 12 | 9 | 75.00% | 5.45 | -$145 | 0.941 | $1,890 |
+| Later five sessions | 6 | 6 | 100.00% | 6.00 | +$1,530 | Undefined | $0 |
+| All | 18 | 15 | 83.33% | 5.63 | +$1,385 | 1.568 | $1,890 |
+
+The average win was $255 and the average loss was $813. The train expectancy was -$12.08/trade. On all 16 sessions, fixed-$100,000 annualized daily-return proxies were Sharpe 2.41, Sortino 2.79 and Calmar 12.80; train values were negative. These proxies are unstable on 16 sessions and do not override the poor training result. The later six-win PF is undefined because it contains no losses; it is not evidence of PF 9.
+
+The script meets the spacing rule in the replay. Its default does not meet the accuracy or PF target.
+
+## 4,800-combination screen
+
+Reproducible search file: `research/icarus_1m_st_grid.py`
+
+Grid file: `research/icarus_1m_st_grid_4800.csv.gz` (gzip-compressed full CSV; unpack with `gzip -dc research/icarus_1m_st_grid_4800.csv.gz`). Summary: `research/icarus_1m_st_grid_4800_summary.json`.
+
+Dimensions: 5 Supertrend ATR lengths (5, 7, 10, 14, 20) × 6 factors (1.5–4.0) × 2 gate choices (none / confirmed 60-minute standard) × 5 targets (13, 15, 20, 25, 30 points) × 4 risk caps (40, 60, 80, 100 points) × 4 spacing values (0, 240, 360, 480 minutes). Every run used the same 11/5 session split, $2.50 commission per side, two ticks of adverse market slippage, one NQ contract and stop-first same-bar handling.
+
+| Selected screen leader | Train | Later five sessions |
+|---|---|---|
+| Best train PF among rows with at least 10 train and 5 later trades: ST 10/3.5, no 60m gate, TP20, risk80, 480m gap | 10/11 wins, 90.91%, PF 11.97, +$3,620, DD $330 | 2/5 wins, 40.00%, PF 0.391, -$1,230, DD $1,230 |
+| Best later PF among the same minimum-count rows: ST 5/3.0, 60m gate, TP20, risk60, 240m gap | 7/17 wins, 41.18%, PF 0.407, -$4,030, DD $4,030 | 6/7 wins, 85.71%, PF 31.21, +$2,115, DD $70 |
+
+The apparent PF leaders reverse sharply between the two slices. This is the pattern expected from selection on a tiny sample, not a stable edge. The screen covered these six parameter axes; it is not a search across every input in the large PULSE script.
+
+## Higher-timeframe and recent-data context
+
+Separate research should not be mixed with the 1-minute candidate:
+
+- The 10-minute standard-OHLC PULSE profile tested on the longer MNQ 5-minute archive produced 198 train trades at 90.91% / PF 1.501 and 171 development-holdout trades at 91.23% / PF 2.067. Pace was 3.69 and 3.39 trades per five sessions. It is near the older practical PF range, but misses 92% and PF 9; that holdout was reused during screening.
+- A more recent 10-minute PULSE check from 2026-10-12 through 2026-12-22 has 23 trades at 95.65% / PF 4.675 and 2.27 per week. First half was 10/11 (90.91%, PF 2.125); second half 12/12. It misses the three-per-week and PF 9 targets, and the 23-trade sample has a wide 95% Wilson interval (79.01–99.23%).
+- The distinct TP8 recent replay recorded 34 trades, 94.12%, PF 1.543 and 3.36/week, but the target was 8 points, below the user's 13-point minimum, with average win $155 against average loss $1,607.50. It is not a valid substitute for the 13-point objective.
+- Prior cross-asset OHLC sweep: 1,024 asset/timeframe/bracket cells across NQ, ES, YM, GC, SI, PL, PA and BTC. None had 30 OOS trades; the few large PF values were sparse, and full replay often removed them.
+
+## Execution precision and source discovery
+
+The 30-second, 10-second and 1-second exports cover 8, 3 and 1 fully matched RTH sessions. They changed some target timestamps but not the target PnL. The individual-tick export covers about five minutes outside the scored RTH window; the 100/1,000-tick exports are aggregated bars. The available tape cannot establish top-tick/bottom-tick fills, queue priority, or long-run fill quality.
+
+The public Blackbox repository contains level/anchor geometry and a failed 16-extreme benchmark, not a validated entry/exit edge. The accessible public f4d3 clips are not the private f4de Discord math. No source-backed Kolos formula was found. The private Discord material is not available through the connected tools. No provider budget or live brokerage action was used.
+
+The earlier six-stock breadth filter is excluded from the scorecard because its exact input files, vote/join implementation and candidate lineage were not preserved with the reported output. It is being audited; until reproducible, its apparent result is not evidence.
+
+## TradingView Free fit
+
+TradingView Free has one chart tab, two script slots, 5,000 chart bars, a 0.5-second calculation budget, no Deep Backtesting/CSV trade export/Bar Magnifier and no persistent technical alerts. With overnight 1-minute bars, 5,000 bars cover roughly 3–4 sessions, which cannot validate 160–200 trades/year. This lean Pine file has three unique higher-timeframe requests and eight plot/marker outputs, under the published static limits; actual compilation and runtime still need to be checked in TradingView.
+
+## Files and reproduction
+
+- Pine: `pine/ICARUS_Free_1m_ST_ScreenedCandidate.pine`
+- Baseline replay runner: `research/icarus_free_1m_candidate_replay.py`
+- Baseline result: `research/icarus_free_1m_candidate_results.json`
+- Grid runner: `research/icarus_1m_st_grid.py`
+- Full grid: `research/icarus_1m_st_grid_4800.csv.gz`
+- Grid summary: `research/icarus_1m_st_grid_4800_summary.json`
+- Baseline simulator dependency: `research/nq_1m_supertrend_ride_research.py`
+
+Both Python runners expect the two NQ exports under `/workspace/user_nq_chart_exports/`; the CSV tapes are not copied to this public repository.

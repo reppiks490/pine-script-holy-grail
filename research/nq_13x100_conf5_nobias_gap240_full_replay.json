@@ -1,0 +1,79 @@
+[
+  {
+    "tf_minutes": 10,
+    "label": "PULSE_10m_conf5_nobias_cycleoff_TP13_SL100_gap240",
+    "settings": {
+      "tp1_pts": 13,
+      "tp2_pts": 39,
+      "sl_pts": 100,
+      "tp1_split_pct": 50,
+      "qty_contracts": 1,
+      "tpsl_mode": "Fixed Points",
+      "evo_mode": "Evolved",
+      "use_real_ohlc": true,
+      "use_tide": false,
+      "use_adaptive_threshold": false,
+      "conf_min_votes": 5,
+      "use_cycle": false,
+      "use_session_bias": false,
+      "overnight_context_end": "0830",
+      "arm_max_chase_atr": 0.75,
+      "use_session": true,
+      "use_entry_window": true,
+      "use_eod_flat": true
+    },
+    "tune": {
+      "trades": 198,
+      "closed_pieces": 198,
+      "closed_piece_win_rate": 90.9090909090909,
+      "trades_per_year": 192.42439024390245,
+      "trades_per_week": 3.6878048780487807,
+      "median_trades_per_week": 3,
+      "weeks_below_3": 12,
+      "weeks_observed": 55,
+      "win_rate": 90.9090909090909,
+      "win_rate_wilson95": [
+        86.09,
+        94.17
+      ],
+      "net": 15240.0,
+      "expectancy": 76.96969696969697,
+      "profit_factor": 1.5007392804337112,
+      "average_win": 253.75,
+      "average_loss": -1690.8333333333333,
+      "max_drawdown": 3520.0,
+      "sharpe_daily": 1.8211372505278678,
+      "sortino_daily": 2.025081177199447,
+      "calmar_daily": 4.207626990526104,
+      "mean_hold_minutes": 10.757575757575758,
+      "positive_week_rate": 100.0
+    },
+    "signals": 369,
+    "holdout": {
+      "trades": 171,
+      "closed_pieces": 171,
+      "closed_piece_win_rate": 91.2280701754386,
+      "trades_per_year": 176.99681190223168,
+      "trades_per_week": 3.392136025504782,
+      "median_trades_per_week": 3,
+      "weeks_below_3": 9,
+      "weeks_observed": 51,
+      "win_rate": 91.2280701754386,
+      "win_rate_wilson95": [
+        86.03,
+        94.61
+      ],
+      "net": 20535.0,
+      "expectancy": 120.08771929824562,
+      "profit_factor": 2.0670303975058455,
+      "average_win": 255.0,
+      "average_loss": -1283.0,
+      "max_drawdown": 3645.0,
+      "sharpe_daily": 3.2057022678057656,
+      "sortino_daily": 3.675935007030194,
+      "calmar_daily": 5.831315079396316,
+      "mean_hold_minutes": 6.95906432748538,
+      "positive_week_rate": 98.03921568627452
+    }
+  }
+]

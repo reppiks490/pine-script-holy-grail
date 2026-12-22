@@ -2,7 +2,7 @@
   "data_policy": "Aggregate metrics only. No raw bar or per-trade price data is included.",
   "limits": [
     "2m lower-timeframe bars are unavailable; the 2m context slot is neutral.",
-    "This is a stress replay of the frozen PULSE profile, not an optimized result or exact replication of its stored NQ report."
+    "Superseded: the original runner did not apply its advertised four-hour entry gap and used approximate EMA/PERCENTRANK context. Corrected results are in pulse_stop_cap_current_engine_replay_2026-12-22.json."
   ],
   "method": {
     "context": "Causal HTF context from local 5m tape (1h/4h/1d/1w/1M), 5m LTF; 2m LTF neutral because unavailable. Context is read at the chart bar open.",
@@ -351,5 +351,8 @@
     "path": "/workspace/mnq_5m_standard_raw_2024-09-20_to_2026-09-18.csv",
     "sha256": "2fba11ce4e0a0297602630a8642ac1e67e3d59691beb22d4799d8842d945b486"
   },
-  "title": "Frozen PULSE 10m stop-cap sweep"
+  "title": "Frozen PULSE 10m stop-cap sweep",
+  "status": "superseded_invalid_entry_gap_and_context",
+  "superseded_by": "/workspace/pulse_stop_cap_current_engine_replay_2026-12-22.json",
+  "correction": "Do not use the runs for the advertised 240-minute PULSE entry spacing: the old runner never updated PulseStrategy.paused and used EMA/PERCENTRANK context rather than the PULSE Supertrend/DMI context. See the corrected runner and handoff."
 }

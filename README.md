@@ -20,7 +20,7 @@ The separate compact 1-minute Supertrend candidate uses standard OHLC entries an
 
 No script has been compiled in TradingView in this session. Neither the PULSE candidate nor the compact 1m rider meets the requested accuracy, payoff, drawdown, and risk-ratio goals together; neither is promoted as profitable.
 
-Replay artifacts: [corrected full-tape runner](research/pulse_stop_cap_current_engine_replay.py), [full-tape aggregate](research/pulse_stop_cap_current_engine_replay_2026-12-22_summary.json), [later-feed finalist runner](research/pulse_finalists_yahoo_recent_replay.py), and [later-feed aggregate](research/pulse_finalists_yahoo_recent_2026-12-22_summary.json). The full explanation is in the [PULSE correction handoff](handoffs/2026-12-22_pulse_timestamp_gap_correction.md).
+Replay artifacts: [corrected full-tape runner](research/pulse_stop_cap_current_engine_replay.py), [stop-cap aggregate](research/pulse_stop_cap_current_engine_replay_2026-12-22_summary.json), [HTF alignment runner](research/pulse_htf_alignment_current_engine_replay.py), [HTF aggregate](research/pulse_htf_alignment_current_engine_replay_2026-12-22_summary.json), [later-feed finalist runner](research/pulse_finalists_yahoo_recent_replay.py), and [later-feed aggregate](research/pulse_finalists_yahoo_recent_2026-12-22_summary.json). The full explanation is in the [PULSE correction handoff](handoffs/2026-12-22_pulse_timestamp_gap_correction.md).
 
 ## Research coverage
 

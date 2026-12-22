@@ -27,7 +27,7 @@ The separate 1-minute Supertrend rider screen used standard OHLC entries with co
 
 ## Research coverage
 
-Over 3,000 configuration cells were screened across separate OHLC, cross-asset, and 1-minute Supertrend studies, with additional PULSE input and interaction sweeps. The grids differ in signal and cost assumptions; they do not exhaust every interaction among the 200+ PULSE inputs. Full evidence and the parity boundaries are in the dated handoffs below.
+Over 3,000 configuration cells were screened across separate OHLC, cross-asset, and 1-minute Supertrend studies, with additional PULSE input and interaction sweeps. The grids differ in signal and cost assumptions; they do not exhaust every interaction among the 200+ PULSE inputs. Download the [1,298-cell OHLC grid](research/basic_ohlc_1298_candidate_screen.csv), [1,024-cell cross-asset grid](research/cross_asset_1024_screen_compact.csv), and [768-cell 1m rider grid](research/nq_1m_st_ride_768_grid_compact.csv). Full evidence and parity boundaries are in the dated handoffs below.
 
 ## Research layout
 

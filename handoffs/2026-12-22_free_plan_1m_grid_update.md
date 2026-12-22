@@ -64,7 +64,7 @@ The 30-second, 10-second and 1-second exports cover 8, 3 and 1 fully matched RTH
 
 The public Blackbox repository contains level/anchor geometry and a failed 16-extreme benchmark, not a validated entry/exit edge. The accessible public f4d3 clips are not the private f4de Discord math. No source-backed Kolos formula was found. The private Discord material is not available through the connected tools. No provider budget or live brokerage action was used.
 
-The earlier six-stock breadth filter is excluded from the scorecard because its exact input files, vote/join implementation and candidate lineage were not preserved with the reported output. It is being audited; until reproducible, its apparent result is not evidence.
+The earlier six-stock breadth filter has now been reproduced against the pinned BATS 5-minute CSV members from the user's `multi-level-csv` commit. The prior summary reported 3-of-6 at 15/15 and 4-of-6 at 14/15 with PF 10.66. Those figures are not reproduced by the pinned replay below; the original code/result artifact was not retained, so treat the earlier values as unverified rather than as a point-for-point rerun. With the specified latest-completed-5m vote at each NQ signal close, 3-of-6 produced 17 trades, 14 wins (82.4%, Wilson 95% 59.0–93.8%), PF 1.463, +$1,130 and $1,890 max trade-close DD. Train was 9/12 (75.0%, PF 0.941); the five later-session trades were all wins, but their Wilson lower bound is only 56.6%. The 4-of-6 gate produced 11/15 wins (73.3%), PF 0.998 and -$5 overall. Exact sources, member hashes, per-event votes and weekly counts are in `research/nq_1m_bats_breadth_audit_results.json` and the [six-stock audit](handoffs/2026-12-22_nq_1m_bats_breadth_audit.md). This filter does not qualify as a performance improvement.
 
 ## TradingView Free fit
 
@@ -78,6 +78,7 @@ TradingView Free has one chart tab, two script slots, 5,000 chart bars, a 0.5-se
 - Grid runner: `research/icarus_1m_st_grid.py`
 - Full grid: `research/icarus_1m_st_grid_4800.csv.gz`
 - Grid summary: `research/icarus_1m_st_grid_4800_summary.json`
+- Six-stock replay/audit: `research/nq_1m_bats_breadth_audit.py`, `research/nq_1m_bats_breadth_audit_results.json`, and `handoffs/2026-12-22_nq_1m_bats_breadth_audit.md`
 - Baseline simulator dependency: `research/nq_1m_supertrend_ride_research.py`
 
 Both Python runners expect the two NQ exports under `/workspace/user_nq_chart_exports/`; the CSV tapes are not copied to this public repository.

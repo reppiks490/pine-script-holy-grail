@@ -42,3 +42,8 @@ Start with the [deep research handoff](handoffs/2026-12-22_deep_research_update.
 ## Latest 1-minute grid — 2026-12-22
 
 The compact Free-plan 1-minute Supertrend candidate and its 4,800-setting screen are documented in the [latest handoff](handoffs/2026-12-22_free_plan_1m_grid_update.md). On the 16-session regular-OHLC NQ export, the default candidate returned 18 trades, 83.33% wins and PF 1.568; its 11-session training slice was 75% / PF 0.941. The 4,800-setting grid produced no configuration meeting 92% wins, three trades per five sessions and PF 9 across the full sample, training slice and later slice. The later slice was used during the search and is now development data. The new Pine file has not yet been compiled in TradingView.
+
+
+## Cross-asset breadth audit correction — 2026-12-22
+
+The earlier 3-of-6/4-of-6 stock-breadth result that appeared to show a perfect short holdout and PF 10.66 has now been replayed from the pinned stock CSV members with completed-bar joins. It returns 14/17 wins (82.4%, PF 1.463) for 3-of-6; training is 9/12 (75.0%, PF 0.941), and the later slice is only 5/5. The 4-of-6 version returns 11/15 wins and PF 0.998. The original code/result artifact was not retained, so the earlier high-score figures are unverified. See the [reproducible audit](handoffs/2026-12-22_nq_1m_bats_breadth_audit.md).

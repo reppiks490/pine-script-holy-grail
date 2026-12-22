@@ -11,16 +11,16 @@ The expanded screen tested 14,400 combinations on a short 16-session NQ sample. 
 File: `pine/ICARUS_Free_1m_ST_ScreenedCandidate.pine`
 
 - Runs on a standard 1-minute NQ chart. Entry and exit prices use regular OHLC.
-- A confirmed 1-minute Supertrend flip queues a market entry for the next open. The entry gate is selectable: none, 10m HA, 20m HA, 10m+20m HA, 60m standard, or those HA gates combined with 60m standard. The 60m standard gate remains the default.
+- A confirmed 1-minute Supertrend flip queues a market entry for the next open. The entry gate is selectable: none, 10m HA, 20m HA, 10m+20m HA, 60m standard, or those HA gates combined with 60m standard. The saved default now selects the exact 20m-HA pooled screen leader below.
 - Confirmed 10-minute and 20-minute Heikin Ashi Supertrends are plotted as context and are available to the selectable entry gate.
-- Target floor is 13 NQ points. Initial risk is capped at 80 points; a completed 1-minute Supertrend can trail the stop. RTH entries and close flattening are enabled.
+- The saved lead preset uses a 20-point NQ target (the input minimum is 13). Initial risk is capped at 80 points; a completed 1-minute Supertrend can trail the stop. RTH entries and close flattening are enabled.
 - Default entry spacing is 360 minutes. On this 6.5-hour RTH session, this permits at most two entries, with any pair at least six hours apart.
 - One contract, $2.50 per-side commission and two ticks of adverse market slippage are modeled.
 - Footprint: three `request.security` calls, eight plot/marker outputs, two entry alert conditions, no loops or lower-timeframe requests.
 
 The Pine source has not been compiled in TradingView. A Python replay is not proof of Pine's `request.security` merge or broker-emulator parity.
 
-## Fresh 1-minute replay
+## Prior 60m-standard baseline replay
 
 Source is the user's standard NQ 1-minute chart export plus its native 60-minute chart export. The 1-minute file contains 22,068 bars, 16 observed RTH sessions, and ends 2026-09-22. The chronological split is 11 train sessions and five later sessions.
 
@@ -32,7 +32,7 @@ Source is the user's standard NQ 1-minute chart export plus its native 60-minute
 
 The average win was $255 and the average loss was $813. The train expectancy was -$12.08/trade. On all 16 sessions, fixed-$100,000 annualized daily-return proxies were Sharpe 2.41, Sortino 2.79 and Calmar 12.80; train values were negative. These proxies are unstable on 16 sessions and do not override the poor training result. The later six-win PF is undefined because it contains no losses; it is not evidence of PF 9.
 
-The script meets the spacing rule in the replay. Its default does not meet the accuracy or PF target.
+These metrics are the former 10/3.0/13-point/80-point/60m-standard settings, retained as the control. They do not describe the newly saved 20m-HA preset; that exact preset is the 14,400-grid lead below.
 
 ## 4,800-combination screen
 

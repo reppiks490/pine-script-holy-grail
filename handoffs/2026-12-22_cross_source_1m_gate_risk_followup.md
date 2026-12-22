@@ -1,0 +1,53 @@
+# Cross-source 1m candidate and provenance follow-up — 2026-12-22
+
+## Frozen compact candidate
+
+The current lean Pine lead uses confirmed 1-minute Supertrend flips on regular OHLC, a confirmed 20-minute Heikin Ashi direction gate, a 20-point target, an 80-point initial risk cap, and a 360-minute minimum entry gap. The chart is limited to RTH entries and flattens at the RTH close. Replay costs are one NQ contract, $2.50 per side, and two ticks of adverse market/stop slippage.
+
+This is the selected row from a 14,400-setting development screen, not an independently qualified system. The screen reused its five-session later slice.
+
+## Cross-source replay
+
+| Tape/window | Trades | Wins | Win rate | PF | Net | Max closed-trade DD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| User NQ1!, all 16 RTH sessions | 16 | 15 | 93.75% | 16.93 | +$5,575 | $350 |
+| User NQ1!, first 11 sessions | 11 | 10 | 90.91% | 11.29 | +$3,600 | $350 |
+| User NQ1!, later five sessions | 5 | 5 | 100% | Undefined | +$1,975 | $0 |
+| Separate Yahoo NQ=F, six completed RTH sessions | 6 | 5 | 83.33% | 1.223 | +$360 | $1,615 |
+
+The User NQ1! confidence interval is wide (15/16 Wilson 95%: 71.67–98.89%). Its observed ISO-week counts were 5, 5, 5, and 1; the last week is a single Monday because the tape ends September 21. The six-session Yahoo feed returns 5/6 wins, with a 43.65–96.99% Wilson 95% interval. The new source materially weakens the apparent edge.
+
+## Risk-cap sensitivity
+
+All rows keep ST(14, 3.5), the 20m HA gate, TP20, and 360-minute spacing. The only change is the initial risk cap.
+
+| Risk cap | User tape: wins / trades, PF, net, DD | Yahoo tape: wins / trades, PF, net, DD |
+| ---: | --- | --- |
+| 20 points | 9/16, 1.224, +$650, $910 | 5/6, 4.759, +$1,560, $415 |
+| 40 points | 12/16, 1.696, +$1,945, $1,165 | 5/6, 2.423, +$1,160, $815 |
+| 60 points | 14/16, 3.534, +$3,965, $1,215 | 5/6, 1.626, +$760, $1,215 |
+| 80 points | 15/16, 16.929, +$5,575, $350 | 5/6, 1.223, +$360, $1,615 |
+
+The lowest cap reduces drawdown on the recent feed and badly reduces win rate on the September tape. The 80-point cap ranks best only on the already-screened sample. No universal stop setting is supported.
+
+## Higher-timeframe gate sensitivity
+
+At TP20 / risk cap80, adding a 60-minute standard-candle gate changed the September tape to 11/11 winners and +$4,345, with PF undefined because it had no losing trades. On the separate Yahoo tape it produced 3/4 wins, PF 0.734 and -$430. Combining 10m and 20m HA gates plus 60m standard yielded 9/9 wins on the September tape but only three trades per five sessions; the same combined gate returned 3/4 wins and -$430 on Yahoo. These small samples do not establish a stable filter.
+
+## Higher-resolution check
+
+The local 1-second NQ OHLC export covers one complete RTH session. The frozen candidate made one trade; the 1-second replay confirmed the same 20-point target and +$395 net as the 1-minute replay, with a more precise exit timestamp. The file contains 51,828 bars and only 44–60 one-second bars per minute. It is sparse OHLC, not a continuous transaction feed. The individual-tick export covers about five minutes outside RTH. Neither source proves a top/bottom tick fill or queue priority.
+
+## GitHub research provenance
+
+- Icarus-engine/tools/run_sweep_pulse.py builds both the 2,000-row PULSE sweep's tune and hold inputs from seeded synthetic tapes. Its positive held-out rows are synthetic mechanism checks, not NQ backtest results.
+- Icarus-engine/docs/CL_LAB.md and docs/CL_PREREG_R2.md record real 10-minute PULSE-derived MNQ replays across 2024–2026. Both documents mark HA and standard-candle variants REJECTED by their TUNE/HOLD gates. HA-fill scores are labeled artifacts.
+- icarus-oracle-blackbox/docs/PHASE22.md reports an eight-date retrospective level test with 0/16 exact extrema and 0/16 within four points across tested models. The document does not establish a predictive formula.
+- A scan of the other owned trading/data repositories found no longer NQ 1-minute or tick tape. CME parser and order-book repositories have non-NQ sample material.
+- Private f4de Discord content was not available through the connected tools. The supplied alpha attachments remain research leads; they do not provide enough filled trades for the stated annual frequency.
+
+## Decision
+
+No setting in this follow-up supports a long-run claim of 92% accuracy, at least three trades every week, PF 9, or 9:1 profit-to-loss quality. The compact candidate remains experimental and has not been compiled or run in TradingView. No Pine default is changed from these short, conflicting samples.
+
+Reproducible local outputs: /workspace/nq_1m_20mha_cap_sensitivity.py and its JSON, /workspace/nq_1m_gate_sensitivity.py and its JSON, and /workspace/nq_1m_candidate_1s_overlap_replay.json. Raw user data remains outside this repository.

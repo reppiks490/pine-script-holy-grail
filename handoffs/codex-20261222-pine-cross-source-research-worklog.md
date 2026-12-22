@@ -213,3 +213,10 @@ No research conclusion is final until the relevant agent output is read, local s
 - Reserved the zone-gate runner/JSON/handoff/README/worklog in coordination UPDATE `20261222T115154Z-mobius-zone-gate-screen` before writing those paths.
 - Applied the Mobius default zone math as a causal entry-only filter to the already frozen candidate profile. This maps the original pivot-price anchor to signal-bar low/high because candidate entries arise from Supertrend flips, not pivots. Compared zone state updated on the signal bar with a previous-bar state snapshot; both yielded one trade/one win, +$395, undefined PF, zero observed DD. This is one observation, not a 100% accuracy estimate. Baseline is 16 trades/15 wins; gated weekly counts 0/1/0/0 versus 5/5/5/1.
 - Re-ran from the Pine repo root with `python -B research/nq_1m_mobius_zone_gate_followup.py`. Baseline reconciled exactly; no threshold tuning. Runner SHA `2a81ebc27e231cc3a3258f8dc074af0fecd66d3aafd3efb48cefd5b5da783937`; result JSON SHA `d8f793b89186e29fc96dbb264d853c35a597c4630a2b63a51d50c8bef71625a3`.
+
+
+### 2026-12-22 11:55 UTC — frozen NQ-to-ES transfer
+
+- Reserved the ES transfer artifacts in coordination UPDATE `20261222T115510Z-es-frozen-profile-transfer`. Copied the no-tuning runner/result/handoff into this repo; the raw ZIP stays outside it. Re-ran the transfer runner from the Pine checkout and it reconciled the NQ reference to 16 trades / 15 wins / PF16.929 / +$5,575 / $350 DD.
+- The ES 20mHA candidate scored 11/18 (61.11%, PF2.467, +$3,535, $1,840 trade-close DD) overall, but 2/5 (40%, PF1.328, +$287.50, $877.50 DD) in the later split. The ungated ES baseline was higher there: 4/7 (57.14%, PF2.630, +$1,390, $647.50 DD). The candidate did not transfer. ES is the same 16 dates and was previously exposed as NQ context, so this is not pristine independent validation.
+- Runner SHA-256 `a5b1637105c0e9d768f624f7215358ad9228d42227e38177e40c921da56a688c`; derived JSON SHA-256 `a4f06a2ac3b62688577e576d11be413f5948a3eca2dd728fcb326ee0cddb305a`.

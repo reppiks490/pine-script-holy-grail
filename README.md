@@ -44,6 +44,8 @@ The [causal Mobius zone-gate ablation](handoffs/2026-12-22_nq_1m_mobius_zone_gat
 
 The [accessible NQ/ES data inventory](handoffs/2026-12-22_accessible_nq_es_data_inventory.md) finds no later NQ 1m RTH holdout. The 30s/10s files overlap the current sample; the 1s file contains one sparse RTH session; NQ 1000-tick data adds dates but not a clock-time transaction/quote tape. ES1! 1m is available over the same 16-session window for a frozen cross-asset transfer check. The manifest's claimed Oct 23 Databento cache has no matching local file, so those rows cannot be replayed.
 
+The [frozen NQ profile transferred to ES 1m](handoffs/2026-12-22_es_frozen_nq_candidate_transfer.md) reproduced the NQ reference exactly at 15/16 wins but did not transfer its accuracy to ES: ES returned 11/18 wins (61.11%, PF 2.467) overall and 2/5 (40%, PF 1.328) in the later five-session slice. ES had already been used as NQ HTF context on these dates; this is a no-tuning transfer check, not a clean blind cross-asset holdout.
+
 The [two-year MNQ 5m session-window ablation](handoffs/2026-12-22_mnq_5m_session_window_screen.md) tested three predeclared entry-time windows with the existing Supertrend(14,3.5), completed 20m HA agreement, TP20/risk80 and 360m spacing held fixed. Every variant lost in training; the best later-split rate was 83.54% at PF 1.242 and 1.57 trades/week, while the best later PF was 1.273 at 83.33% and 1.79 trades/week. None meets the accuracy/pace requirement. This is a 5m MNQ proxy with NQ-equivalent P&L illustration, not proof for NQ 1m; the later period was previously seen in development.
 
 ## Latest 1-minute grid — 2026-12-22

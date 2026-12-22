@@ -54,3 +54,12 @@ The earlier 3-of-6/4-of-6 stock-breadth result that appeared to show a perfect s
 The frozen 1m Supertrend(14, 3.5) / 20m-HA gate, TP20, risk-cap80 profile returned 5/6 wins (83.33%), PF 1.223, +$360, and $1,615 max trade-close drawdown on six separate Yahoo NQ=F RTH sessions. The predeclared Globex-direction gate retained 3/3 target winners but had complete 18:00–08:30 context on only three of six sessions; the next partial week had no trade. A 20-point risk cap lowered recent-sample drawdown to $415 and raised PF to 4.759, but the same fixed signals fell to 9/16 wins (56.25%) on the already-screened September NQ1! tape. No default changed. These short, different-source samples do not establish the requested long-run edge.
 
 See the [frozen risk-cap and Globex handoff](handoffs/2026-12-22_frozen_risk_cap_and_globex_update.md), [fixed Yahoo replay](handoffs/2026-12-22_nq_yahoo_1m_fixed_replay.md), [Globex replay](handoffs/2026-12-22_nq_yahoo_1m_globex_filter.md), and the [risk-cap results](research/risk_cap_sensitivity_20261222.json). The Pine candidate remains uncompiled in TradingView.
+
+
+## Cross-source risk and provenance follow-up — 2026-12-22
+
+The frozen 1m 20m-HA candidate returned 5/6 wins, PF 1.223, +$360 and $1,615 max trade-close drawdown on the separate recent Yahoo NQ=F tape. On that short sample, reducing the initial risk cap from 80 to 20 points cut drawdown to $415 and raised PF to 4.759; the same 20-point cap returned 9/16 wins and PF 1.224 on the already-screened September tape. The best cap flips by source. Adding a 60m standard gate scored 11/11 on September but 3/4 and PF 0.734 on Yahoo. No default is promoted.
+
+A two-year MNQ 5m PULSE stop-only sweep also failed to find a qualifying cap: 20/40/60/80/100-point stops returned 60.0/76.0/81.9/84.1/86.5% wins and PF 0.922/1.004/0.978/0.895/0.951. Every run lost or was near break-even, with $9,445–$17,900 drawdowns. The available tape lacks 2m context, so this is a stress replay rather than exact replication.
+
+The owned-repository audit found that the 2,000-variant PULSE sweep uses synthetic tune/hold feeds, so those positive rows are not NQ evidence. The repository’s real PULSE-derived MNQ replays are marked rejected by their TUNE/HOLD gates. A one-session 1-second replay matched the 1m target outcome but cannot prove top-tick execution. See the [cross-source handoff](handoffs/2026-12-22_cross_source_1m_gate_risk_followup.md) for full results and limitations.

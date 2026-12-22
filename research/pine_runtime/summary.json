@@ -1,0 +1,42 @@
+{
+  "sha256": {
+    "pine": "d6671bbad0908c7a7303b41f3850c5c4e66b3558af28159c434bfb94a76fcc29",
+    "python_simulator": "54dc635a18e43f668c91d22dc6859f00b1ce346103fd7f0509f67264a20a89a7",
+    "signal_builder": "2775d04edf7d405f1888c17f6a4c16d804934ec6647ffd990c8e0e6644901bf4",
+    "npm_lock": "e4bf15cdec928c964d37f850b2636438bc8e0a151296ba75348e50b79c1c3031",
+    "runtime_check": "8056e649bb4e6443b5d773d0099b647e7de0a678764452face281e2009c79053",
+    "comparator": "6514bb366d421df4b803451478f2a7bf17be85ac949d3b74a24c715456e31b3d"
+  },
+  "local_only": true,
+  "tradingview_compiled": false,
+  "validator_diagnostics": 0,
+  "pinets_warnings": 0,
+  "synthetic": {
+    "malformed_v6_rejected": true,
+    "typo_detected": true,
+    "ha_controls": 2,
+    "broker_controls": 6,
+    "chart_bars": 5520,
+    "closed_trades": 6
+  },
+  "september": {
+    "sha256": {
+      "1": "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
+      "20": "791b48fbe0c50397537d39c25a91fd509093fb722ba4835cc3abc739c8f6817c",
+      "60": "0d78edafee6ed71b5ecb8b6b72179531deb4447755f15cb3d77ad9631c9326e5"
+    },
+    "chart_bars": 22068,
+    "matched_plot_slots": 88272,
+    "closed_trades": 16,
+    "exact_match_to_both_python_session_modes": true
+  },
+  "december": {
+    "sha256": {
+      "1": "0dfa8911343390c89ea82b1e904981b4f5118519ac6a9b878bfe61a7c30d9ed0"
+    },
+    "chart_bars": 8298,
+    "matched_plot_slots": 33192,
+    "closed_trades": 6,
+    "exact_match_to_both_python_session_modes": true
+  }
+}

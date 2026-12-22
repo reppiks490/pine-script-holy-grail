@@ -2,6 +2,8 @@
 strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
      overlay=true,
      initial_capital=100000,
+     margin_long=10,
+     margin_short=10,
      currency=currency.USD,
      default_qty_type=strategy.fixed,
      default_qty_value=1,
@@ -16,6 +18,9 @@ strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
      fill_orders_on_standard_ohlc=true)
 
 // Lean research candidate for a STANDARD 1-minute NQ chart.
+// The 10% margin on each side is a simulation assumption for one NQ contract.
+// A 20,000 price represents $400,000 of exposure, $40,000 margin in this model.
+// Set the leverage and costs in Strategy Properties for the intended account.
 // Signals use standard 1m OHLC, not Heikin Ashi; entries are limited to the
 // regular-session window. Saved inputs match the strongest pooled row in the
 // 14,400-case screen: 20m HA gate, ATR 14/factor 3.5, TP20, risk cap 80, and

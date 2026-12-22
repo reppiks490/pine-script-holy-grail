@@ -9,6 +9,20 @@ if not SOURCE.exists():
 
 
 class FreePineCandidateStaticTests(unittest.TestCase):
+    def test_simulated_one_nq_contract_is_affordable(self):
+        declaration = SOURCE.read_text().split(")\n", 1)[0]
+        def number(name, default):
+            m = re.search(rf"\b{name}\s*=\s*([\d.]+)", declaration)
+            return float(m[1]) if m else default
+
+        # Pine v6 defaults to 100% margin. A 30,000 point NQ contract
+        # represents $600,000 of exposure, even for a one-contract order.
+        capital = number("initial_capital", 0)
+        for margin in ("margin_long", "margin_short"):
+            required = 30_000 * 20 * number(margin, 100) / 100
+            self.assertGreater(required, 0)
+            self.assertLess(required, capital, margin)
+
     def test_strategy_entries_have_fill_alert_messages(self):
         pine = SOURCE.read_text()
         self.assertNotIn("alertcondition(", pine)

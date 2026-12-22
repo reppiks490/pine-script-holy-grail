@@ -1,0 +1,8 @@
+{
+  "name": "icarus-pine-runtime-check",
+  "private": true,
+  "dependencies": {
+    "pinescript-v6-validator": "0.4.3",
+    "pinets": "0.13.1"
+  }
+}

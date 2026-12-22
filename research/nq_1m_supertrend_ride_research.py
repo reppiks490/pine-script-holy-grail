@@ -505,6 +505,199 @@ def simulate(raw_bars: list[Bar], signals: dict[int, Signal],
     return trades
 
 
+def simulate_pine_order_model(
+        raw_bars: list[Bar], signals: dict[int, Signal],
+        st_context: dict[int, tuple[int | None, float | None]],
+        target_pts: float, max_risk_pts: float, gates: tuple[int, ...],
+        *, slippage_ticks: int = 2, point_value: float = 20.0,
+        commission_per_side: float = 2.5, cooldown_minutes: int = 0,
+        active_session_days: set[date] | None = None,
+        execution_subbars: dict[int, list[Bar]] | None = None,
+        chart_session: str = "rth",
+        session_close_overrides: dict[date, int] | None = None) -> list[Trade]:
+    """Replay the current lean Pine candidate's order timing on standard OHLC.
+
+    Signals are evaluated at bar close and market orders fill at the next
+    available chart open. Pending orders survive missing-minute or missing-
+    close gaps; RTH chart session limits which opens are available.
+    Entry-bar brackets use relative tick distances derived from the signal
+    close, then surviving positions rebase to the actual fill and trail from
+    confirmed 1m Supertrend. Stop-first OHLC collision handling remains an
+    explicit conservative Python assumption; this is not TradingView broker
+    emulator parity.
+    """
+    if chart_session not in ("rth", "extended"):
+        raise ValueError("chart_session must be 'rth' or 'extended'")
+    if target_pts <= 0 or max_risk_pts <= 0:
+        raise ValueError("target and maximum risk must be positive")
+    if cooldown_minutes < 0 or slippage_ticks < 0 or commission_per_side < 0:
+        raise ValueError("cooldown, slippage, and commission must be non-negative")
+
+    tick = 0.25
+    slip = slippage_ticks * tick
+    close_overrides = session_close_overrides or {}
+    close_by_ts = {b.ts: b.c for b in raw_bars}
+    rth_bars = ([b for b in raw_bars if is_rth(b.ts)]
+                if chart_session == "rth" else list(raw_bars))
+    if active_session_days is not None:
+        rth_bars = [b for b in rth_bars if et_datetime(b.ts).date() in active_session_days]
+    trades: list[Trade] = []
+    pos: dict[str, Any] | None = None
+    pending: dict[str, Any] | None = None
+    last_entry_signal_close_ts: int | None = None
+
+    def close_ts_for(day: date) -> int:
+        minute_of_day = int(close_overrides.get(day, 16 * 60))
+        hour, minute = divmod(minute_of_day, 60)
+        return int(datetime.combine(day, time(hour, minute), ET).timestamp())
+
+    def submit_window(signal: Signal) -> tuple[bool, int]:
+        local = et_datetime(signal.ts)
+        close_ts = signal.ts + 60
+        effective_close = close_ts_for(local.date())
+        rth_open = int(datetime.combine(local.date(), time(9, 30), ET).timestamp())
+        allowed = (local.weekday() < 5 and close_ts >= rth_open
+                   and close_ts < effective_close - 60)
+        return allowed, close_ts
+
+    def cooldown_ok(signal_close_ts: int) -> bool:
+        return (last_entry_signal_close_ts is None
+                or signal_close_ts - last_entry_signal_close_ts >= cooldown_minutes * 60)
+
+    def make_order(signal: Signal, signal_close: float,
+                   *, close_existing: bool = False) -> dict[str, Any]:
+        # The current Pine declaration hard-codes two ticks of slippage, and
+        # f_stop_ticks() uses exactly two ticks when projecting entry. Keep
+        # that source rule separate from the Python fill-cost sensitivity.
+        projected_entry = signal_close + signal.direction * 2 * tick
+        from_st = (projected_entry - signal.st_line if signal.direction > 0
+                   else signal.st_line - projected_entry)
+        risk_points = min(max_risk_pts, from_st) if from_st > 0 else max_risk_pts
+        loss_ticks = max(1, math.ceil(risk_points / tick - 1e-10))
+        target_ticks = max(1, math.ceil(target_pts / tick - 1e-10))
+        return {
+            "signal": signal,
+            "signal_close": signal_close,
+            "signal_close_ts": signal.ts + 60,
+            "loss_ticks": loss_ticks,
+            "target_ticks": target_ticks,
+            "close_existing": close_existing,
+        }
+
+    def enter(order: dict[str, Any], bar: Bar) -> dict[str, Any]:
+        signal: Signal = order["signal"]
+        direction = signal.direction
+        entry = bar.o + direction * slip
+        initial_stop = entry - direction * order["loss_ticks"] * tick
+        target = entry + direction * order["target_ticks"] * tick
+        return {
+            "direction": direction,
+            "entry_ts": bar.ts,
+            "entry": entry,
+            "stop": initial_stop,
+            "target": target,
+            "tag_matches": signal.matched_htfs,
+            "fees": 2 * commission_per_side,
+            "first_bar": True,
+            "pending_st": signal.st_line,
+        }
+
+    def rebase_and_trail(position: dict[str, Any], bar: Bar) -> None:
+        direction = position["direction"]
+        if position["first_bar"]:
+            from_st = (position["entry"] - position["pending_st"] if direction > 0
+                       else position["pending_st"] - position["entry"])
+            risk_points = min(max_risk_pts, from_st) if from_st > 0 else max_risk_pts
+            raw_stop = position["entry"] - direction * risk_points
+            position["stop"] = floor_tick(raw_stop) if direction > 0 else ceil_tick(raw_stop)
+            position["target"] = position["entry"] + direction * target_pts
+            position["first_bar"] = False
+
+        current_direction, current_line = st_context.get(bar.ts, (None, None))
+        if current_direction == direction and current_line is not None:
+            if direction > 0 and current_line < bar.c:
+                position["stop"] = max(position["stop"], floor_tick(float(current_line)))
+            elif direction < 0 and current_line > bar.c:
+                position["stop"] = min(position["stop"], ceil_tick(float(current_line)))
+
+    for i, bar in enumerate(rth_bars):
+        day = et_datetime(bar.ts).date()
+        closed_this_bar = False
+        flip_exit_queued = False
+
+        # Previously submitted market orders fill at the first available open,
+        # including after an internal missing-minute gap.
+        if pending is not None:
+            if pending.get("close_existing"):
+                if pos is not None:
+                    trades.append(close_trade(
+                        pos, bar.ts, bar.o, "supertrend_flip",
+                        slippage_ticks=slippage_ticks, point_value=point_value))
+                    pos = None
+                    closed_this_bar = True
+            if pos is None and pending.get("signal") is not None:
+                pos = enter(pending, bar)
+            pending = None
+
+        # Active brackets are tested before this bar's close signal is handled.
+        # An ordinary 1m OHLC bar touching both levels resolves stop-first.
+        if pos is not None:
+            exbars = (execution_subbars or {}).get(bar.ts, ())
+            for exbar in exbars if exbars else (bar,):
+                closed = touch_exit(pos, exbar, slippage_ticks=slippage_ticks,
+                                    point_value=point_value)
+                if closed is not None:
+                    trades.append(closed)
+                    pos = None
+                    closed_this_bar = True
+                    break
+
+        time_close = bar.ts + 60
+        effective_close = close_ts_for(day)
+        eod_bar = is_rth(bar.ts) and time_close >= effective_close
+
+        # Pine's confirmed signal branch runs before its eodBar cancellation.
+        current_signal = signals.get(bar.ts)
+        if current_signal is not None:
+            eligible, signal_close_ts = submit_window(current_signal)
+            if eligible and pending is None:
+                if pos is not None and current_signal.direction != pos["direction"]:
+                    reverse_allowed = (gate_pass(current_signal, gates)
+                                       and cooldown_ok(signal_close_ts))
+                    signal_close = close_by_ts.get(bar.ts, bar.c)
+                    pending = make_order(current_signal, signal_close,
+                                         close_existing=True)
+                    # A blocked reversal still closes the old position at the
+                    # next open, but submits no replacement entry.
+                    if reverse_allowed:
+                        last_entry_signal_close_ts = signal_close_ts
+                    else:
+                        pending["signal"] = None
+                    flip_exit_queued = True
+                elif (pos is None and not closed_this_bar
+                      and gate_pass(current_signal, gates)
+                      and cooldown_ok(signal_close_ts)):
+                    signal_close = close_by_ts.get(bar.ts, bar.c)
+                    pending = make_order(current_signal, signal_close)
+                    last_entry_signal_close_ts = signal_close_ts
+
+        # The Pine source cancels outstanding orders and flattens at the
+        # configured close. Market-close slippage is charged here.
+        if eod_bar:
+            pending = None
+            if pos is not None:
+                trades.append(close_trade(
+                    pos, time_close, bar.c, "session_close",
+                    slippage_ticks=slippage_ticks, point_value=point_value))
+                pos = None
+                closed_this_bar = True
+        elif pos is not None and not flip_exit_queued:
+            # A close-confirmed Supertrend trail is live only from the next bar.
+            rebase_and_trail(pos, bar)
+
+    return trades
+
+
 def run_frequency_screen(path: Path, *, slippage_ticks: int = 2,
                          point_value: float = 20.0,
                          commission_per_side: float = 2.5) -> dict[str, Any]:

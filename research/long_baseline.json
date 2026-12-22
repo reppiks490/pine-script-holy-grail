@@ -1,0 +1,1590 @@
+{
+  "status": "Fixed candidate, development data only. No optimization or forward evaluation.",
+  "window_et_inclusive": [
+    "2024-09-23",
+    "2025-11-07"
+  ],
+  "chronological_split_utc": "2025-10-01",
+  "original_pine_before_margin_change_sha256": "b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b",
+  "python_sha256": {
+    "long_baseline.py": "8c0dbfc212e5d3638c5c1129a1ce798e0e7d6d8274161d043f544a423ffe09dd",
+    "icarus_1m_st_mtf_grid.py": "2775d04edf7d405f1888c17f6a4c16d804934ec6647ffd990c8e0e6644901bf4",
+    "nq_1m_supertrend_ride_research.py": "54dc635a18e43f668c91d22dc6859f00b1ce346103fd7f0509f67264a20a89a7",
+    "icarus_pine_order_model_replay.py": "845fa807468ef705263d0541d662c13d6cbb78bb9ba0d30dfa49f651e55fe2ec"
+  },
+  "sources": "NQ is labelled continuous adjusted. Back-adjustment is inferred and the roll formula is unverified. MNQ uses Branden Morris outright contracts selected by highest previous-session volume. Roll discontinuities and differing adjustment policies may affect indicators. No additional adjustment or synthetic bars were applied. Neither feed establishes TradingView parity.",
+  "execution": "The Python model uses extended-session standard 1m Supertrend(14, 3.5) flips and the last completed 20m Heikin Ashi direction. UTC-aligned 20m HA and 60m standard bars are rebuilt from available minutes. Only the 20m direction gates entries. Market orders fill at the next available RTH bar open. Opposite flips can close positions even when reversal is blocked. The model cancels orders and flattens at the dated session close. One contract targets 20 points with an 80-point initial risk cap and 360-minute submission spacing. The first bracket uses a two-tick projection in both cases. Later stops rebase to the fill and trail. Same-minute ties use stop first. Touched targets assume limit fills. Market and stop fills incur two or four ticks of 0.25 points, plus $2.50 commission per side on every trade. NQ uses $20 per point and MNQ uses $2. TradingView compilation, queue position and broker fills remain unverified.",
+  "margin": "P&L assumes sufficient capital and margin for every one-contract fill. The pre-fix Pine v6 declaration inherited 100% margin, which would block NQ entries at $100,000 on these dates. Python does not simulate margin rejection, liquidation or broker requirements.",
+  "risk_basis": "Equity starts at $100,000. Minute marks include open P&L less entry commission and realized fills. They omit intraminute extremes. Daily returns include zero-trade sessions. Sharpe uses population volatility and Sortino uses downside RMS against zero, both annualized over 252 sessions. Calmar divides compounded annual growth by maximum session-close percentage drawdown.",
+  "schedule": {
+    "basis": "Observed local RTH schedule, weekdays 09:30\u201316:00 America/New_York. Exchange calendar unverified.",
+    "exceptions": {
+      "2024-11-28": {
+        "close_et": "13:00",
+        "occasion": "Thanksgiving"
+      },
+      "2024-11-29": {
+        "close_et": "13:15",
+        "occasion": "Friday after Thanksgiving"
+      },
+      "2024-12-24": {
+        "close_et": "13:15",
+        "occasion": "Christmas Eve"
+      },
+      "2024-12-25": {
+        "close_et": null,
+        "occasion": "Christmas"
+      },
+      "2025-01-01": {
+        "close_et": null,
+        "occasion": "New Year\u2019s Day"
+      },
+      "2025-01-09": {
+        "close_et": null,
+        "occasion": "National Day of Mourning"
+      },
+      "2025-01-20": {
+        "close_et": "13:00",
+        "occasion": "Martin Luther King Jr. Day"
+      },
+      "2025-02-17": {
+        "close_et": "13:00",
+        "occasion": "Presidents Day"
+      },
+      "2025-04-18": {
+        "close_et": null,
+        "occasion": "Good Friday"
+      },
+      "2025-05-26": {
+        "close_et": "13:00",
+        "occasion": "Memorial Day"
+      },
+      "2025-06-19": {
+        "close_et": "13:00",
+        "occasion": "Juneteenth"
+      },
+      "2025-07-03": {
+        "close_et": "13:15",
+        "occasion": "Day before Independence Day"
+      },
+      "2025-07-04": {
+        "close_et": "13:00",
+        "occasion": "Independence Day"
+      },
+      "2025-09-01": {
+        "close_et": "13:00",
+        "occasion": "Labor Day"
+      }
+    },
+    "denominator": "Require all scheduled RTH minutes for weekly floor. Retain incomplete weeks in trade metrics."
+  },
+  "instruments": {
+    "NQ": {
+      "source": {
+        "sha256": "5e8198dc553ee962ed8a9f1e9f29bcf2df1d5b94e647d4323e6e7fa89c1995aa",
+        "rows": 439166,
+        "first_utc": "2024-09-15T22:00:00+00:00",
+        "last_utc": "2025-12-12T01:51:00+00:00",
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 262860,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "file": "nq_1m.csv",
+        "off_tick_values": 0,
+        "prior_context_bars": 7248,
+        "bars_used_with_warmup": 406926
+      },
+      "point_value_usd": 20,
+      "rth_minutes": 111733,
+      "missing_rth_minutes_et": {
+        "2025-08-29": [
+          "13:37",
+          "13:38"
+        ]
+      },
+      "weeks": {
+        "2024-W39": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W40": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W41": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W42": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W43": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W44": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W45": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W46": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W47": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W48": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2024-11-28",
+            "2024-11-29"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W49": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W50": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W51": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W52": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2024-12-24",
+            "2024-12-25"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W01": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2025-01-01"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W02": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2025-01-09"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W03": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W04": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-01-20"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W05": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W06": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W07": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W08": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-02-17"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W09": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W10": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W11": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W12": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W13": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W14": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W15": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W16": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2025-04-18"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W17": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 7,
+          "completed_trades_4_ticks": 7
+        },
+        "2025-W18": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W19": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 7,
+          "completed_trades_4_ticks": 7
+        },
+        "2025-W20": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W21": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W22": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-05-26"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W23": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W24": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W25": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-06-19"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W26": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W27": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-07-03",
+            "2025-07-04"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W28": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W29": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W30": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W31": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W32": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W33": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W34": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 8,
+          "completed_trades_4_ticks": 8
+        },
+        "2025-W35": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 4,
+          "exception_dates": [],
+          "coverage": "undercovered",
+          "completed_trades_2_ticks": 8,
+          "completed_trades_4_ticks": 8
+        },
+        "2025-W36": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-09-01"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W37": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W38": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W39": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W40": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W41": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W42": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W43": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W44": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W45": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        }
+      },
+      "slippage_ticks": {
+        "2": {
+          "sessions": 291,
+          "trades": 323,
+          "trades_per_session": 1.1099656357388317,
+          "trades_per_5_sessions": 5.549828178694158,
+          "wins": 221,
+          "losses": 102,
+          "win_rate_pct": 68.42105263157895,
+          "net_usd": -2900.0,
+          "expectancy_usd_per_trade": -8.978328173374614,
+          "profit_factor": 0.9674212211425041,
+          "average_win_usd": 389.6606334841629,
+          "average_loss_usd": -872.6960784313726,
+          "max_trade_close_drawdown_usd": 16475.0,
+          "exit_reasons": {
+            "stop": 91,
+            "target": 217,
+            "session_close": 15
+          },
+          "scratches": 0,
+          "wilson_95_pct": [
+            63.16,
+            73.25
+          ],
+          "payoff_ratio": 0.44650210206577107,
+          "max_entries_per_rth_day": 2,
+          "minimum_same_day_gap_minutes": 360.0,
+          "trade_close_dd": {
+            "usd": 16475.0,
+            "points": 823.75,
+            "pct": 14.872489280072218
+          },
+          "one_minute_close_and_realized_dd": {
+            "usd": 16592.5,
+            "points": 829.625,
+            "pct": 14.962689090786121
+          },
+          "session_close_dd": {
+            "usd": 16475.0,
+            "points": 823.75,
+            "pct": 14.872489280072218
+          },
+          "sharpe_252": -0.18872839682543158,
+          "sortino_252": -0.2203089102095056,
+          "calmar_252": -0.16918989049876565,
+          "worst_session_usd": -1615.0,
+          "worst_trade_usd": -1615.0,
+          "longest_loss_streak": 4,
+          "splits": {
+            "before_2025_10_01": {
+              "sessions": 263,
+              "trades": 291,
+              "trades_per_session": 1.1064638783269962,
+              "trades_per_5_sessions": 5.532319391634981,
+              "wins": 201,
+              "losses": 90,
+              "win_rate_pct": 69.0721649484536,
+              "net_usd": -1680.0,
+              "expectancy_usd_per_trade": -5.77319587628866,
+              "profit_factor": 0.9789724012766756,
+              "average_win_usd": 389.12935323383084,
+              "average_loss_usd": -887.7222222222222,
+              "max_trade_close_drawdown_usd": 16475.0,
+              "exit_reasons": {
+                "stop": 81,
+                "target": 197,
+                "session_close": 13
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                63.54,
+                74.11
+              ],
+              "payoff_ratio": 0.4383458513179145
+            },
+            "from_2025_10_01": {
+              "sessions": 28,
+              "trades": 32,
+              "trades_per_session": 1.1428571428571428,
+              "trades_per_5_sessions": 5.714285714285714,
+              "wins": 20,
+              "losses": 12,
+              "win_rate_pct": 62.5,
+              "net_usd": -1220.0,
+              "expectancy_usd_per_trade": -38.125,
+              "profit_factor": 0.8662280701754386,
+              "average_win_usd": 395.0,
+              "average_loss_usd": -760.0,
+              "max_trade_close_drawdown_usd": 2705.0,
+              "exit_reasons": {
+                "target": 20,
+                "stop": 10,
+                "session_close": 2
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                45.25,
+                77.07
+              ],
+              "payoff_ratio": 0.5197368421052632
+            }
+          },
+          "trade_ledger_sha256": "8619b4173984b6ffeb85ed6831c38ea62de393ed54ce4032c6074b9cf3d33223",
+          "frequency": {
+            "calendar_weeks": 59,
+            "zero_trade_weeks": 0,
+            "covered_weeks": 58,
+            "covered_weeks_at_least_3": 58,
+            "minimum_covered_week_trades": 4,
+            "covered_regular_five_day_weeks": 47,
+            "covered_regular_five_day_weeks_at_least_3": 47,
+            "weekly_floor_met": true,
+            "trades_per_52_calendar_weeks": 284.6779661016949
+          }
+        },
+        "4": {
+          "sessions": 291,
+          "trades": 323,
+          "trades_per_session": 1.1099656357388317,
+          "trades_per_5_sessions": 5.549828178694158,
+          "wins": 219,
+          "losses": 104,
+          "win_rate_pct": 67.80185758513932,
+          "net_usd": -6910.0,
+          "expectancy_usd_per_trade": -21.393188854489164,
+          "profit_factor": 0.9253416887256226,
+          "average_win_usd": 391.0730593607306,
+          "average_loss_usd": -889.9519230769231,
+          "max_trade_close_drawdown_usd": 18915.0,
+          "exit_reasons": {
+            "stop": 92,
+            "target": 216,
+            "session_close": 15
+          },
+          "scratches": 0,
+          "wilson_95_pct": [
+            62.52,
+            72.66
+          ],
+          "payoff_ratio": 0.4394316695318025,
+          "max_entries_per_rth_day": 2,
+          "minimum_same_day_gap_minutes": 360.0,
+          "trade_close_dd": {
+            "usd": 18915.0,
+            "points": 945.75,
+            "pct": 17.15257311267286
+          },
+          "one_minute_close_and_realized_dd": {
+            "usd": 19022.5,
+            "points": 951.125,
+            "pct": 17.233257083323895
+          },
+          "session_close_dd": {
+            "usd": 18915.0,
+            "points": 945.75,
+            "pct": 17.15257311267286
+          },
+          "sharpe_252": -0.5090946185065094,
+          "sortino_252": -0.5888640167704279,
+          "calmar_252": -0.3505233370623112,
+          "worst_session_usd": -1625.0,
+          "worst_trade_usd": -1625.0,
+          "longest_loss_streak": 4,
+          "splits": {
+            "before_2025_10_01": {
+              "sessions": 263,
+              "trades": 291,
+              "trades_per_session": 1.1064638783269962,
+              "trades_per_5_sessions": 5.532319391634981,
+              "wins": 199,
+              "losses": 92,
+              "win_rate_pct": 68.38487972508591,
+              "net_usd": -5460.0,
+              "expectancy_usd_per_trade": -18.762886597938145,
+              "profit_factor": 0.9343789435731026,
+              "average_win_usd": 390.678391959799,
+              "average_loss_usd": -904.4021739130435,
+              "max_trade_close_drawdown_usd": 18915.0,
+              "exit_reasons": {
+                "stop": 82,
+                "target": 196,
+                "session_close": 13
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                62.83,
+                73.46
+              ],
+              "payoff_ratio": 0.4319741849684695
+            },
+            "from_2025_10_01": {
+              "sessions": 28,
+              "trades": 32,
+              "trades_per_session": 1.1428571428571428,
+              "trades_per_5_sessions": 5.714285714285714,
+              "wins": 20,
+              "losses": 12,
+              "win_rate_pct": 62.5,
+              "net_usd": -1450.0,
+              "expectancy_usd_per_trade": -45.3125,
+              "profit_factor": 0.8449197860962567,
+              "average_win_usd": 395.0,
+              "average_loss_usd": -779.1666666666666,
+              "max_trade_close_drawdown_usd": 2755.0,
+              "exit_reasons": {
+                "target": 20,
+                "stop": 10,
+                "session_close": 2
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                45.25,
+                77.07
+              ],
+              "payoff_ratio": 0.506951871657754
+            }
+          },
+          "trade_ledger_sha256": "fcc7bf401d1935262f96e56d420f792dbd203ab651ea1b0b761e576cf0027a58",
+          "frequency": {
+            "calendar_weeks": 59,
+            "zero_trade_weeks": 0,
+            "covered_weeks": 58,
+            "covered_weeks_at_least_3": 58,
+            "minimum_covered_week_trades": 4,
+            "covered_regular_five_day_weeks": 47,
+            "covered_regular_five_day_weeks_at_least_3": 47,
+            "weekly_floor_met": true,
+            "trades_per_52_calendar_weeks": 284.6779661016949
+          }
+        }
+      }
+    },
+    "MNQ": {
+      "source": {
+        "sha256": "cad4660172dc2fd99eaa1baf9f9aff21adf60e433494f5ad9f7a6338d2314292",
+        "rows": 411252,
+        "first_utc": "2024-09-15T22:00:00+00:00",
+        "last_utc": "2025-11-12T23:59:00+00:00",
+        "median_gap_seconds": 60,
+        "max_gap_seconds": 262860,
+        "duplicate_timestamps": 0,
+        "non_monotone_timestamps": 0,
+        "ohlc_violations": 0,
+        "file": "mnq_1m.csv",
+        "off_tick_values": 0,
+        "prior_context_bars": 7260,
+        "bars_used_with_warmup": 406992
+      },
+      "point_value_usd": 2,
+      "rth_minutes": 111735,
+      "missing_rth_minutes_et": {},
+      "weeks": {
+        "2024-W39": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W40": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W41": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W42": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W43": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W44": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W45": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W46": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W47": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W48": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2024-11-28",
+            "2024-11-29"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W49": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2024-W50": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W51": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2024-W52": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2024-12-24",
+            "2024-12-25"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W01": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2025-01-01"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W02": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2025-01-09"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W03": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W04": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-01-20"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W05": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W06": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W07": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W08": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-02-17"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W09": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W10": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W11": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W12": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W13": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W14": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W15": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W16": {
+          "scheduled_sessions": 4,
+          "covered_sessions": 4,
+          "exception_dates": [
+            "2025-04-18"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 4,
+          "completed_trades_4_ticks": 4
+        },
+        "2025-W17": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 7,
+          "completed_trades_4_ticks": 7
+        },
+        "2025-W18": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W19": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 7,
+          "completed_trades_4_ticks": 7
+        },
+        "2025-W20": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W21": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W22": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-05-26"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W23": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W24": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W25": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-06-19"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W26": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W27": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-07-03",
+            "2025-07-04"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W28": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W29": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W30": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W31": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W32": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W33": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W34": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 8,
+          "completed_trades_4_ticks": 8
+        },
+        "2025-W35": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 8,
+          "completed_trades_4_ticks": 8
+        },
+        "2025-W36": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [
+            "2025-09-01"
+          ],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W37": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W38": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W39": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W40": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W41": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W42": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 5,
+          "completed_trades_4_ticks": 5
+        },
+        "2025-W43": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W44": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        },
+        "2025-W45": {
+          "scheduled_sessions": 5,
+          "covered_sessions": 5,
+          "exception_dates": [],
+          "coverage": "complete",
+          "completed_trades_2_ticks": 6,
+          "completed_trades_4_ticks": 6
+        }
+      },
+      "slippage_ticks": {
+        "2": {
+          "sessions": 291,
+          "trades": 323,
+          "trades_per_session": 1.1099656357388317,
+          "trades_per_5_sessions": 5.549828178694158,
+          "wins": 215,
+          "losses": 108,
+          "win_rate_pct": 66.56346749226006,
+          "net_usd": -2146.0,
+          "expectancy_usd_per_trade": -6.643962848297214,
+          "profit_factor": 0.777835291681764,
+          "average_win_usd": 34.94651162790698,
+          "average_loss_usd": -89.43981481481481,
+          "max_trade_close_drawdown_usd": 2790.0,
+          "exit_reasons": {
+            "stop": 96,
+            "target": 214,
+            "session_close": 13
+          },
+          "scratches": 0,
+          "wilson_95_pct": [
+            61.25,
+            71.49
+          ],
+          "payoff_ratio": 0.39072656512386295,
+          "max_entries_per_rth_day": 2,
+          "minimum_same_day_gap_minutes": 360.0,
+          "trade_close_dd": {
+            "usd": 2790.0,
+            "points": 1395.0,
+            "pct": 2.772147370931203
+          },
+          "one_minute_close_and_realized_dd": {
+            "usd": 2800.0,
+            "points": 1400.0,
+            "pct": 2.781806982335526
+          },
+          "session_close_dd": {
+            "usd": 2790.0,
+            "points": 1395.0,
+            "pct": 2.772147370931203
+          },
+          "sharpe_252": -1.740453358086222,
+          "sortino_252": -1.9277603021597494,
+          "calmar_252": -0.6713517999071851,
+          "worst_session_usd": -166.0,
+          "worst_trade_usd": -166.0,
+          "longest_loss_streak": 3,
+          "splits": {
+            "before_2025_10_01": {
+              "sessions": 263,
+              "trades": 290,
+              "trades_per_session": 1.102661596958175,
+              "trades_per_5_sessions": 5.513307984790875,
+              "wins": 194,
+              "losses": 96,
+              "win_rate_pct": 66.89655172413794,
+              "net_usd": -1938.0,
+              "expectancy_usd_per_trade": -6.682758620689655,
+              "profit_factor": 0.777663052830838,
+              "average_win_usd": 34.94072164948454,
+              "average_loss_usd": -90.796875,
+              "max_trade_close_drawdown_usd": 2638.5,
+              "exit_reasons": {
+                "stop": 86,
+                "target": 193,
+                "session_close": 11
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                61.29,
+                72.06
+              ],
+              "payoff_ratio": 0.3848229539781467
+            },
+            "from_2025_10_01": {
+              "sessions": 28,
+              "trades": 33,
+              "trades_per_session": 1.1785714285714286,
+              "trades_per_5_sessions": 5.892857142857143,
+              "wins": 21,
+              "losses": 12,
+              "win_rate_pct": 63.63636363636363,
+              "net_usd": -208.0,
+              "expectancy_usd_per_trade": -6.303030303030303,
+              "profit_factor": 0.7794273594909862,
+              "average_win_usd": 35.0,
+              "average_loss_usd": -78.58333333333333,
+              "max_trade_close_drawdown_usd": 301.0,
+              "exit_reasons": {
+                "target": 21,
+                "stop": 10,
+                "session_close": 2
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                46.62,
+                77.81
+              ],
+              "payoff_ratio": 0.44538706256627786
+            }
+          },
+          "trade_ledger_sha256": "12d3eb01a6d0789594d0ffef040ae1fccd1b563478f7c40eec7d664b938f902d",
+          "frequency": {
+            "calendar_weeks": 59,
+            "zero_trade_weeks": 0,
+            "covered_weeks": 59,
+            "covered_weeks_at_least_3": 59,
+            "minimum_covered_week_trades": 4,
+            "covered_regular_five_day_weeks": 48,
+            "covered_regular_five_day_weeks_at_least_3": 48,
+            "weekly_floor_met": true,
+            "trades_per_52_calendar_weeks": 284.6779661016949
+          }
+        },
+        "4": {
+          "sessions": 291,
+          "trades": 323,
+          "trades_per_session": 1.1099656357388317,
+          "trades_per_5_sessions": 5.549828178694158,
+          "wins": 211,
+          "losses": 112,
+          "win_rate_pct": 65.3250773993808,
+          "net_usd": -2909.0,
+          "expectancy_usd_per_trade": -9.006191950464396,
+          "profit_factor": 0.7170371090900248,
+          "average_win_usd": 34.93601895734597,
+          "average_loss_usd": -91.79017857142857,
+          "max_trade_close_drawdown_usd": 3400.0,
+          "exit_reasons": {
+            "stop": 100,
+            "target": 210,
+            "session_close": 13
+          },
+          "scratches": 0,
+          "wilson_95_pct": [
+            59.98,
+            70.31
+          ],
+          "payoff_ratio": 0.38060737544115064,
+          "max_entries_per_rth_day": 2,
+          "minimum_same_day_gap_minutes": 360.0,
+          "trade_close_dd": {
+            "usd": 3400.0,
+            "points": 1700.0,
+            "pct": 3.383387567045805
+          },
+          "one_minute_close_and_realized_dd": {
+            "usd": 3409.0,
+            "points": 1704.5,
+            "pct": 3.392039800995025
+          },
+          "session_close_dd": {
+            "usd": 3400.0,
+            "points": 1700.0,
+            "pct": 3.383387567045805
+          },
+          "sharpe_252": -2.3059673826743974,
+          "sortino_252": -2.519673487100776,
+          "calmar_252": -0.7460273012723263,
+          "worst_session_usd": -169.0,
+          "worst_trade_usd": -167.0,
+          "longest_loss_streak": 4,
+          "splits": {
+            "before_2025_10_01": {
+              "sessions": 263,
+              "trades": 290,
+              "trades_per_session": 1.102661596958175,
+              "trades_per_5_sessions": 5.513307984790875,
+              "wins": 191,
+              "losses": 99,
+              "win_rate_pct": 65.86206896551724,
+              "net_usd": -2561.0,
+              "expectancy_usd_per_trade": -8.831034482758621,
+              "profit_factor": 0.7226103438938533,
+              "average_win_usd": 34.92931937172775,
+              "average_loss_usd": -93.25757575757575,
+              "max_trade_close_drawdown_usd": 3104.5,
+              "exit_reasons": {
+                "stop": 89,
+                "target": 190,
+                "session_close": 11
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                60.23,
+                71.08
+              ],
+              "payoff_ratio": 0.37454672275126427
+            },
+            "from_2025_10_01": {
+              "sessions": 28,
+              "trades": 33,
+              "trades_per_session": 1.1785714285714286,
+              "trades_per_5_sessions": 5.892857142857143,
+              "wins": 20,
+              "losses": 13,
+              "win_rate_pct": 60.60606060606061,
+              "net_usd": -348.0,
+              "expectancy_usd_per_trade": -10.545454545454545,
+              "profit_factor": 0.6679389312977099,
+              "average_win_usd": 35.0,
+              "average_loss_usd": -80.61538461538461,
+              "max_trade_close_drawdown_usd": 410.5,
+              "exit_reasons": {
+                "target": 20,
+                "stop": 11,
+                "session_close": 2
+              },
+              "scratches": 0,
+              "wilson_95_pct": [
+                43.68,
+                75.32
+              ],
+              "payoff_ratio": 0.43416030534351147
+            }
+          },
+          "trade_ledger_sha256": "efb218a2eb8d644b7144184e84b1b27dd1999fdea2d0cbf04ce508767620fb49",
+          "frequency": {
+            "calendar_weeks": 59,
+            "zero_trade_weeks": 0,
+            "covered_weeks": 59,
+            "covered_weeks_at_least_3": 59,
+            "minimum_covered_week_trades": 4,
+            "covered_regular_five_day_weeks": 48,
+            "covered_regular_five_day_weeks_at_least_3": 48,
+            "weekly_floor_met": true,
+            "trades_per_52_calendar_weeks": 284.6779661016949
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,200 @@
+//@version=6
+strategy("ICARUS | Free 1m Confirmed Supertrend Candidate",
+     overlay=true,
+     initial_capital=100000,
+     currency=currency.USD,
+     default_qty_type=strategy.fixed,
+     default_qty_value=1,
+     pyramiding=0,
+     commission_type=strategy.commission.cash_per_contract,
+     commission_value=2.50,
+     slippage=2,
+     process_orders_on_close=false,
+     calc_on_every_tick=false,
+     calc_on_order_fills=false,
+     backtest_fill_limits_assumption=0,
+     fill_orders_on_standard_ohlc=true)
+
+// Lean research candidate for a STANDARD 1-minute NQ chart.
+// Signals and fills use regular 1m OHLC. The saved inputs match the best pooled
+// row in the 14,400-case screen: 20m HA gate, ATR 14/factor 3.5, TP20, max risk
+// 80, and 360-minute spacing. It is a research lead, not a qualified edge.
+// The 10m HA and 60m standard Supertrends remain selectable context/gates.
+
+const string TZ = "America/New_York"
+string G1 = "01 | Strategy"
+int stLength = input.int(14, "Supertrend ATR length", minval=1, maxval=100, group=G1)
+float stFactor = input.float(3.5, "Supertrend factor", minval=0.1, step=0.1, group=G1)
+float targetPts = input.float(20.0, "Fixed target (points; minimum 13)", minval=13.0, step=0.25, group=G1)
+float maxInitialRiskPts = input.float(80.0, "Maximum initial risk (points)", minval=1.0, step=0.25, group=G1)
+int cooldownMinutes = input.int(360, "Minimum spacing between entries (minutes)", minval=240, maxval=1440, group=G1,
+     tooltip="Blocks entries and reversals until this many minutes have elapsed since the last entry. The four-hour minimum limits RTH entries to at most two per day.")
+string gateMode = input.string("20m HA", "Entry direction gate", options=["None", "10m HA", "20m HA", "10m+20m HA", "60m Standard", "10m HA+60m Standard", "20m HA+60m Standard", "10m+20m HA+60m Standard"], group=G1,
+     tooltip="Research selector. 10m/20m values use confirmed Heikin Ashi Supertrend; the 60m value uses confirmed standard candles.")
+bool showContext = input.bool(true, "Show 1m, 10m, 20m, and 60m context", group=G1)
+
+// This expression is stable across historical and realtime bars: the 60m
+// state is one completed HTF candle old, merged from the next HTF interval.
+f_previous_supertrend() =>
+    [lineNow, directionNow] = ta.supertrend(stFactor, stLength)
+    [lineNow[1], directionNow[1]]
+
+[st60Line, dir60] = request.security(syminfo.tickerid, "60", f_previous_supertrend(),
+     gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+string haTicker = ticker.heikinashi(syminfo.tickerid)
+[st10HaLine, dir10Ha] = request.security(haTicker, "10", f_previous_supertrend(),
+     gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+[st20HaLine, dir20Ha] = request.security(haTicker, "20", f_previous_supertrend(),
+     gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+
+[st1mLine, dir1m] = ta.supertrend(stFactor, stLength)
+bool chartOK = timeframe.isminutes and timeframe.multiplier == 1 and chart.is_standard
+
+int localMinute = hour(time, TZ) * 60 + minute(time, TZ)
+int localDow = dayofweek(time, TZ)
+bool weekday = localDow >= dayofweek.monday and localDow <= dayofweek.friday
+bool inRTH = weekday and localMinute >= 570 and localMinute < 960
+int rthOpenTs = timestamp(TZ, year(time, TZ), month(time, TZ), dayofmonth(time, TZ), 9, 30)
+int rthCloseTs = timestamp(TZ, year(time, TZ), month(time, TZ), dayofmonth(time, TZ), 16, 0)
+bool nextOpenInRTH = weekday and time_close >= rthOpenTs and time_close < rthCloseTs
+bool eodBar = inRTH and time_close >= rthCloseTs
+
+bool stReady = not na(dir1m) and not na(dir1m[1]) and not na(st1mLine)
+bool flip = barstate.isconfirmed and chartOK and stReady and dir1m != dir1m[1]
+// Pine ta.supertrend direction < 0 is bullish; direction > 0 is bearish.
+int signalSide = dir1m < 0 ? 1 : -1
+bool pass10 = not na(dir10Ha) and dir10Ha == dir1m
+bool pass20 = not na(dir20Ha) and dir20Ha == dir1m
+bool pass60 = not na(dir60) and dir60 == dir1m
+bool gateDirectionPass = switch gateMode
+    "None" => true
+    "10m HA" => pass10
+    "20m HA" => pass20
+    "10m+20m HA" => pass10 and pass20
+    "60m Standard" => pass60
+    "10m HA+60m Standard" => pass10 and pass60
+    "20m HA+60m Standard" => pass20 and pass60
+    "10m+20m HA+60m Standard" => pass10 and pass20 and pass60
+    => false
+bool gatePass = flip and gateDirectionPass
+
+var int lastEntryTs = na
+bool cooldownOK = na(lastEntryTs) or time_close - lastEntryTs >= cooldownMinutes * 60000
+
+f_floor_tick(float price) => math.floor(price / syminfo.mintick + 1e-10) * syminfo.mintick
+f_ceil_tick(float price) => math.ceil(price / syminfo.mintick - 1e-10) * syminfo.mintick
+f_stop_ticks(int side, float signalClose, float stLine, float maxRisk) =>
+    float projectedEntry = signalClose + side * 2.0 * syminfo.mintick
+    float fromST = side > 0 ? projectedEntry - stLine : stLine - projectedEntry
+    float risk = fromST > 0 ? math.min(maxRisk, fromST) : maxRisk
+    int(math.max(1, math.ceil(risk / syminfo.mintick)))
+
+var int pendingSide = 0
+var int pendingBar = na
+var float pendingST = na
+var float liveStop = na
+var float liveTarget = na
+var int lastClosedSeen = 0
+bool buyOrderSubmitted = false
+bool sellOrderSubmitted = false
+bool flipExitQueued = false
+bool closedThisBar = strategy.closedtrades > lastClosedSeen
+
+// Recalculate the working bracket from the actual emulator fill when it is
+// observed. The relative bracket submitted with the entry protects its first
+// bar; subsequent bars use these absolute fill-based levels.
+if pendingSide != 0 and bar_index > pendingBar
+    if strategy.position_size * pendingSide > 0
+        float fillPrice = strategy.position_avg_price
+        float fromST = pendingSide > 0 ? fillPrice - pendingST : pendingST - fillPrice
+        float riskPts = fromST > 0 ? math.min(maxInitialRiskPts, fromST) : maxInitialRiskPts
+        float rawStop = fillPrice - pendingSide * riskPts
+        liveStop := pendingSide > 0 ? f_floor_tick(rawStop) : f_ceil_tick(rawStop)
+        liveTarget := fillPrice + pendingSide * targetPts
+        pendingSide := 0
+        pendingBar := na
+        pendingST := na
+    else if strategy.position_size == 0
+        pendingSide := 0
+        pendingBar := na
+        pendingST := na
+
+// Confirmed 1m flips are entered at the next available open. Opposite signals
+// exit an existing position even when the HTF gate/cooldown blocks reversal.
+if flip and nextOpenInRTH
+    bool oppositeOpen = strategy.position_size * signalSide < 0
+    bool flatAndReady = strategy.position_size == 0 and pendingSide == 0 and not closedThisBar
+    if (oppositeOpen or flatAndReady) and cooldownOK and gatePass
+        strategy.cancel_all()
+        int lossTicks = f_stop_ticks(signalSide, close, st1mLine, maxInitialRiskPts)
+        int targetTicks = int(math.max(1, math.ceil(targetPts / syminfo.mintick)))
+        pendingSide := signalSide
+        pendingBar := bar_index
+        pendingST := st1mLine
+        lastEntryTs := time_close
+        liveStop := na
+        liveTarget := na
+        if signalSide > 0
+            buyOrderSubmitted := true
+            strategy.entry("L", strategy.long, qty=1, comment="Confirmed 1m ST flip")
+            strategy.exit("L-Bracket", "L", loss=lossTicks, profit=targetTicks)
+        else
+            sellOrderSubmitted := true
+            strategy.entry("S", strategy.short, qty=1, comment="Confirmed 1m ST flip")
+            strategy.exit("S-Bracket", "S", loss=lossTicks, profit=targetTicks)
+    else if oppositeOpen
+        flipExitQueued := true
+        strategy.cancel_all()
+        if strategy.position_size > 0
+            strategy.close("L", comment="Opposite flip; reversal blocked")
+        else
+            strategy.close("S", comment="Opposite flip; reversal blocked")
+        liveStop := na
+        liveTarget := na
+
+// Flatten before the 16:00 ET session ends; a 15:59 bar cannot open a new RTH
+// position because its next open would be outside the entry window.
+if barstate.isconfirmed and eodBar and strategy.position_size != 0
+    strategy.cancel_all()
+    strategy.close_all(comment="RTH close", immediately=true)
+    liveStop := na
+    liveTarget := na
+    pendingSide := 0
+    pendingBar := na
+    pendingST := na
+
+// Trail from a completed 1m bar only for the next bar.
+if barstate.isconfirmed and strategy.position_size > 0 and not eodBar and not flipExitQueued
+    if na(liveStop) or na(liveTarget)
+        float fillPrice = strategy.position_avg_price
+        liveStop := f_floor_tick(fillPrice - maxInitialRiskPts)
+        liveTarget := fillPrice + targetPts
+    if dir1m < 0 and st1mLine < close
+        liveStop := math.max(liveStop, f_floor_tick(st1mLine))
+    strategy.exit("L-Bracket", "L", stop=liveStop, limit=liveTarget)
+else if barstate.isconfirmed and strategy.position_size < 0 and not eodBar and not flipExitQueued
+    if na(liveStop) or na(liveTarget)
+        float fillPrice = strategy.position_avg_price
+        liveStop := f_ceil_tick(fillPrice + maxInitialRiskPts)
+        liveTarget := fillPrice - targetPts
+    if dir1m > 0 and st1mLine > close
+        liveStop := math.min(liveStop, f_ceil_tick(st1mLine))
+    strategy.exit("S-Bracket", "S", stop=liveStop, limit=liveTarget)
+
+if strategy.closedtrades > lastClosedSeen
+    lastClosedSeen := strategy.closedtrades
+    if strategy.position_size == 0
+        liveStop := na
+        liveTarget := na
+
+plot(chartOK and showContext ? st1mLine : na, "1m Supertrend", color=dir1m < 0 ? color.lime : color.red, linewidth=2, style=plot.style_linebr)
+plot(chartOK and showContext ? st10HaLine : na, "Confirmed 10m Heikin Ashi context", color=dir10Ha < 0 ? color.new(color.aqua, 10) : color.new(color.orange, 10), linewidth=1, style=plot.style_linebr)
+plot(chartOK and showContext ? st20HaLine : na, "Confirmed 20m Heikin Ashi context", color=dir20Ha < 0 ? color.new(color.blue, 5) : color.new(color.fuchsia, 5), linewidth=1, style=plot.style_linebr)
+plot(chartOK and showContext ? st60Line : na, "Confirmed 60m Supertrend", color=dir60 < 0 ? color.aqua : color.orange, linewidth=2, style=plot.style_linebr)
+plot(strategy.position_size != 0 ? liveStop : na, "Active stop", color=color.red, style=plot.style_linebr)
+plot(strategy.position_size != 0 ? liveTarget : na, "Fixed target", color=color.green, style=plot.style_linebr)
+plotshape(buyOrderSubmitted, title="BUY order submitted", style=shape.labelup, location=location.belowbar, color=color.lime, text="BUY", textcolor=color.black, size=size.tiny)
+plotshape(sellOrderSubmitted, title="SELL order submitted", style=shape.labeldown, location=location.abovebar, color=color.red, text="SELL", textcolor=color.white, size=size.tiny)
+
+alertcondition(buyOrderSubmitted, "Long Entry", "Confirmed 1m Supertrend LONG on {{ticker}} {{interval}}")
+alertcondition(sellOrderSubmitted, "Short Entry", "Confirmed 1m Supertrend SHORT on {{ticker}} {{interval}}")

@@ -6,18 +6,21 @@
 2. Confirmed higher-timeframe context includes 10-minute and 20-minute Heikin Ashi Supertrends, plus higher-timeframe Supertrend direction. HA values may inform direction; executable prices remain standard OHLC.
 3. Compare RTH-only indicators, overnight-informed RTH rules, and overnight execution separately. Include overnight action through 08:30 ET as a researchable context.
 4. Use causal signal timing: no pivot backdating, intrabar lookahead, or fills at unavailable prices. Confirmed signals enter at the next executable price.
-5. Use 1-minute or finer data to resolve exits when available. Label 5-minute fills as coarser proxies; tick-chart OHLC is not full market depth or queue-position data.
+5. Use 1-minute or finer data to resolve exits when available. Measure entry/exit precision against the local price extremes; OHLC touch alone does not establish a top- or bottom-tick fill. Label 5-minute fills as coarser proxies; tick-chart OHLC is not full market depth or queue-position data.
 6. Compare futures and other assets with instrument-normalized risk/targets. Do not apply 13 NQ points unchanged to unrelated contracts.
+7. Consider timestamped macro/fundamental, volume, session, volatility, and cross-asset relative-value inputs only in causal, predeclared tests. A factor must improve later-period net results and risk metrics before it becomes a gate.
+8. Keep the deliverable within TradingView Free's Pine limits and compile it in TradingView before calling it deployable.
 
 ## Performance targets
 
-- Long-run accuracy goal: 95%; an earlier relaxed screen accepted 87% or 85% if trade count remained in band.
-- Screening volume: 160–200 completed trades/year, about 3–4 per week.
-- Minimum target leg: 13 NQ points; pursue larger targets when higher accuracy is not supported.
-- Practical profit-factor goal: 2.1–3.7. Latest stretch request is approximately 9:1 gross profit-to-loss ratio (PF 9).
-- Keep peak-to-trough drawdown low and report dollars, points, and percentage of equity.
-- Report net expectancy, average win/loss, reward/risk, weekly trade distribution, uncertainty, and loss streak/tail exposure with every headline win rate.
-- Treat a high win rate with losses many times larger than wins as insufficient evidence of a strong payoff profile.
+- Long-run accuracy goal: 95%; minimum acceptance threshold: 92% on enough trades to support the estimate. Report Wilson intervals and chronological split counts with every headline rate.
+- Frequency: at least three completed trades in every full ET calendar week, with a working annual target of 160–200 trades. A high pooled average does not pass if individual full weeks fall below three.
+- Target leg: at least 13 NQ points per trade; pursue larger targets when the accuracy requirement cannot be supported at 13 points.
+- Profit factor: at least 2.1, with 2.1–3.7 as the practical target band and PF 9 as the stretch goal. Calculate after the stated commissions and slippage.
+- Same-day spacing: do not enter a second trade on the same ET date within four hours of the previous entry. The current frozen candidate uses a six-hour gap.
+- Drawdown: keep peak-to-trough drawdown low and report dollars, points, and percentage of equity, including trade-based and session/equity-based marks.
+- Risk quality: report net expectancy, average win/loss, payoff ratio, weekly trade distribution, loss streaks/tails, Sharpe, Sortino, and Calmar. Treat ratios from short samples as unstable.
+- A high win rate with losses many times larger than wins is not a pass; every threshold must clear together in chronological and cross-asset checks.
 
 ## Validation rules
 

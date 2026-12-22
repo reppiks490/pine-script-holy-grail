@@ -4,10 +4,11 @@ This repository is the shared handoff for a standard-OHLC NQ scalp strategy with
 
 ## Trading objective
 
-- Execute on standard OHLC, with the main design goal of 1-minute entries guided by confirmed 10-minute and 20-minute Heikin Ashi Supertrends and higher-timeframe direction.
-- Include overnight movement into the 08:30 ET premarket as context, while testing overnight context separately from overnight execution.
-- Reach 160–200 completed trades/year, at least 13 NQ points on the target leg, high long-run accuracy, low drawdown, and a strong payoff distribution.
-- The practical PF range previously stated was 2.1–3.7; the latest 9:1 profit-to-loss request is recorded as a more demanding PF≈9 stretch goal.
+- Execute on standard OHLC, with 1-minute NQ entries guided by confirmed 10-minute and 20-minute Heikin Ashi Supertrends and higher-timeframe direction.
+- Use overnight action through 08:30 ET as researchable context; compare it separately from overnight execution. Test timestamped macro/fundamental, volume, and cross-asset relative-value inputs only with causal availability and chronological splits.
+- Meet at least 92% accuracy, with 95% as the long-run goal, and at least three completed trades in every full ET week. The working annual volume is 160–200 trades.
+- Target at least 13 NQ points; practical PF is 2.1–3.7, with PF 9 as the stretch target. Keep drawdown low and report Sharpe, Sortino, Calmar, expectancy, payoff, weekly counts, and uncertainty.
+- Keep same-day entries at least four hours apart; the frozen candidate currently uses six hours. Pursue precise entries/exits and measure distance from local price extremes without claiming OHLC touches prove top/bottom-tick fills.
 - Treat every target as unmet until it survives realistic costs and a locked, untouched forward holdout.
 
 ## Current evidence (2026-12-22)

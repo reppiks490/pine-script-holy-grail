@@ -52,9 +52,9 @@ The local 1-second NQ OHLC export covers one complete RTH session. The frozen ca
 
 ## GitHub research provenance
 
-- Icarus-engine/tools/run_sweep_pulse.py builds both the 2,000-row PULSE sweep's tune and hold inputs from seeded synthetic tapes. Its positive held-out rows are synthetic mechanism checks, not NQ backtest results.
-- Icarus-engine/docs/CL_LAB.md and docs/CL_PREREG_R2.md record real 10-minute PULSE-derived MNQ replays across 2024–2026. Both documents mark HA and standard-candle variants REJECTED by their TUNE/HOLD gates. HA-fill scores are labeled artifacts.
-- icarus-oracle-blackbox/docs/PHASE22.md reports an eight-date retrospective level test with 0/16 exact extrema and 0/16 within four points across tested models. The document does not establish a predictive formula.
+- [Icarus-engine/tools/run_sweep_pulse.py](https://github.com/reppiks490/Icarus-engine/blob/main/tools/run_sweep_pulse.py) builds both the 2,000-row PULSE sweep's tune and hold inputs from seeded synthetic tapes. Its positive held-out rows are synthetic mechanism checks, not NQ backtest results.
+- [Icarus-engine/docs/CL_LAB.md](https://github.com/reppiks490/Icarus-engine/blob/main/docs/CL_LAB.md) and [docs/CL_PREREG_R2.md](https://github.com/reppiks490/Icarus-engine/blob/main/docs/CL_PREREG_R2.md) record real 10-minute PULSE-derived MNQ replays across 2024–2026. Both documents mark HA and standard-candle variants REJECTED by their TUNE/HOLD gates. HA-fill scores are labeled artifacts.
+- [icarus-oracle-blackbox/docs/PHASE22.md](https://github.com/reppiks490/icarus-oracle-blackbox/blob/main/docs/PHASE22.md) reports an eight-date retrospective level test with 0/16 exact extrema and 0/16 within four points across tested models. The document does not establish a predictive formula.
 - A scan of the other owned trading/data repositories found no longer NQ 1-minute or tick tape. CME parser and order-book repositories have non-NQ sample material.
 - Private f4de Discord content was not available through the connected tools. The supplied alpha attachments remain research leads; they do not provide enough filled trades for the stated annual frequency.
 

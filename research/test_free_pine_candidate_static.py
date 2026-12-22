@@ -16,6 +16,20 @@ class FreePineCandidateStaticTests(unittest.TestCase):
         self.assertEqual(len(entries), 2)
         self.assertTrue(all("alert_message=" in entry for entry in entries))
 
+    def test_every_strategy_order_has_a_fill_alert_message(self):
+        pine = SOURCE.read_text()
+        calls = re.findall(r"strategy\.(?:entry|exit|close_all|close)\(([^)]*)\)", pine, re.S)
+        self.assertEqual(len(calls), 9)
+        missing = [call for call in calls if "alert_message=" not in call]
+        self.assertEqual(missing, [])
+        exits = re.findall(r"strategy\.exit\(([^)]*)\)", pine, re.S)
+        self.assertEqual(len(exits), 4)
+        missing_level_messages = [
+            call for call in exits
+            if "alert_profit=" not in call or "alert_loss=" not in call
+        ]
+        self.assertEqual(missing_level_messages, [])
+
     def test_allowed_reversal_does_not_reissue_old_bracket(self):
         pine = SOURCE.read_text()
         start = pine.index("if (oppositeOpen or flatAndReady) and cooldownOK and gatePass")

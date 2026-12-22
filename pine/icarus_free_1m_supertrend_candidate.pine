@@ -205,18 +205,24 @@ if flip and nextOpenInRTH
         if signalSide > 0
             buyOrderSubmitted := true
             strategy.entry("L", strategy.long, qty=1, comment="Confirmed 1m ST flip", alert_message="ICARUS LONG FILL")
-            strategy.exit("L-Bracket", "L", loss=lossTicks, profit=targetTicks)
+            strategy.exit("L-Bracket", "L", loss=lossTicks, profit=targetTicks,
+                 alert_message="ICARUS LONG BRACKET EXIT", alert_profit="ICARUS LONG TARGET",
+                 alert_loss="ICARUS LONG STOP")
         else
             sellOrderSubmitted := true
             strategy.entry("S", strategy.short, qty=1, comment="Confirmed 1m ST flip", alert_message="ICARUS SHORT FILL")
-            strategy.exit("S-Bracket", "S", loss=lossTicks, profit=targetTicks)
+            strategy.exit("S-Bracket", "S", loss=lossTicks, profit=targetTicks,
+                 alert_message="ICARUS SHORT BRACKET EXIT", alert_profit="ICARUS SHORT TARGET",
+                 alert_loss="ICARUS SHORT STOP")
     else if oppositeOpen
         flipExitQueued := true
         strategy.cancel_all()
         if strategy.position_size > 0
-            strategy.close("L", comment="Opposite flip; reversal blocked")
+            strategy.close("L", comment="Opposite flip; reversal blocked",
+                 alert_message="ICARUS LONG EXIT: opposite flip")
         else
-            strategy.close("S", comment="Opposite flip; reversal blocked")
+            strategy.close("S", comment="Opposite flip; reversal blocked",
+                 alert_message="ICARUS SHORT EXIT: opposite flip")
         liveStop := na
         liveTarget := na
 
@@ -226,7 +232,8 @@ if flip and nextOpenInRTH
 if barstate.isconfirmed and eodBar
     strategy.cancel_all()
     if strategy.position_size != 0
-        strategy.close_all(comment="RTH close", immediately=true)
+        strategy.close_all(comment="RTH close", immediately=true,
+             alert_message="ICARUS EXIT: RTH close")
     liveStop := na
     liveTarget := na
     pendingSide := 0
@@ -241,7 +248,9 @@ if barstate.isconfirmed and strategy.position_size > 0 and not eodBar and not fl
         liveTarget := fillPrice + targetPts
     if dir1m < 0 and st1mLine < close
         liveStop := math.max(liveStop, f_floor_tick(st1mLine))
-    strategy.exit("L-Bracket", "L", stop=liveStop, limit=liveTarget)
+    strategy.exit("L-Bracket", "L", stop=liveStop, limit=liveTarget,
+         alert_message="ICARUS LONG BRACKET EXIT", alert_profit="ICARUS LONG TARGET",
+         alert_loss="ICARUS LONG STOP")
 else if barstate.isconfirmed and strategy.position_size < 0 and not eodBar and not flipExitQueued
     if na(liveStop) or na(liveTarget)
         float fillPrice = strategy.position_avg_price
@@ -249,7 +258,9 @@ else if barstate.isconfirmed and strategy.position_size < 0 and not eodBar and n
         liveTarget := fillPrice - targetPts
     if dir1m > 0 and st1mLine > close
         liveStop := math.min(liveStop, f_ceil_tick(st1mLine))
-    strategy.exit("S-Bracket", "S", stop=liveStop, limit=liveTarget)
+    strategy.exit("S-Bracket", "S", stop=liveStop, limit=liveTarget,
+         alert_message="ICARUS SHORT BRACKET EXIT", alert_profit="ICARUS SHORT TARGET",
+         alert_loss="ICARUS SHORT STOP")
 
 if strategy.closedtrades > lastClosedSeen
     lastClosedSeen := strategy.closedtrades

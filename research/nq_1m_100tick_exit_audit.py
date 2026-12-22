@@ -17,9 +17,10 @@ from pathlib import Path
 import icarus_1m_st_mtf_grid as grid
 import nq_1m_supertrend_ride_research as rr
 
-ROOT = Path(__file__).resolve().parent
-TICKS = ROOT / "user_nq_tick_exports/NQ_100tick.csv"
-PINE = ROOT / "icarus_free_1m_supertrend_candidate.pine"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+WORKSPACE_ROOT = Path("/workspace")
+TICKS = WORKSPACE_ROOT / "user_nq_tick_exports/NQ_100tick.csv"
+PINE = REPO_ROOT / "pine/icarus_free_1m_supertrend_candidate.pine"
 FROZEN = {
     grid.RAW_PATH: "ee98902bbcc6e9c633320f54327d780bd22b1b35564275e0fda6bb02701d389d",
     grid.HA20_PATH: "791b48fbe0c50397537d39c25a91fd509093fb722ba4835cc3abc739c8f6817c",
@@ -34,7 +35,12 @@ FEE = 2.50
 
 
 def source(path):
-    return {"file": str(path.relative_to(ROOT)),
+    resolved = path.resolve()
+    try:
+        display_path = resolved.relative_to(REPO_ROOT.resolve())
+    except ValueError:
+        display_path = resolved.relative_to(WORKSPACE_ROOT.resolve())
+    return {"file": str(display_path),
             "sha256": hashlib.sha256(path.read_bytes()).hexdigest()}
 
 

@@ -235,3 +235,12 @@ No research conclusion is final until the relevant agent output is read, local s
 - The sample fails the new 92% training floor and the every-week three-trade minimum. The later slice was already used in screening and its five winners do not establish the requested long-run rate. This source/tape is still same-development data.
 - Freshly ran `python -B research/test_free_pine_candidate_static.py`: 7/7 static checks passed. This verifies source patterns only; TradingView compilation and broker-emulator parity remain unverified.
 - The older `research/icarus_free_1m_candidate_replay.py` and its saved JSON describe a separate ATR(10)/factor(3)/60m-standard-gated profile, not this latest Pine candidate. Do not cite that older replay as Pine parity evidence.
+
+
+### 2026-12-22 12:30 UTC — alert payloads, 100-tick paths, and rejected continuation rule
+
+- Fixed the archived 100-tick audit runner's paths after reproducing its failure from `research/`; it now resolves Pine under the repo and data under `/workspace`. Added a path regression and an order-alert regression. The Pine now assigns messages to all 9 order calls; each of the 4 `strategy.exit` calls also distinguishes target and stop messages. No entry, stop, target, filter, or timing logic changed.
+- Test-first checks were observed red before both fixes. Final local suite: `python -B -m unittest discover -s research -p 'test_*.py' -v` (9/9 passed); `git diff --check` clean. TradingView compiler and native broker emulator remain unverified.
+- Replayed the contained 100-tick OHLC audit: 12 trades / 11 wins, 91.67%, PF 12.414, +$3,995, $350 closed-trade DD. 100-tick contained-bar handling changed 0 trades and corroborated 11 targets. This is the same development sample, not independent tick-trade data; it cannot establish queue fills or exact intrabar sequencing.
+- Added the independent cross-asset data inventory and fixed 5m MNQ continuation handoff/runner/results/ledger. The EMA20 reclaim rule increased frequency to 4.28 trades/week but returned 70.40% wins, PF 0.804, -$30,145, and $32,580 daily DD; it is rejected. Inventory finds no later untouched NQ/MNQ 1m-or-finer holdout.
+- Current candidate Pine SHA-256: `b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b`. No raw market bars are added to the repo.

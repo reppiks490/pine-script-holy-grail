@@ -15,8 +15,8 @@
   },
   "sources": [
     {
-      "file": "icarus_free_1m_supertrend_candidate.pine",
-      "sha256": "af2565c40ef9c6ecd76059ab2c93dc8751619b6e1d15269b0a0cfe650c36f18f"
+      "file": "pine/icarus_free_1m_supertrend_candidate.pine",
+      "sha256": "b48be3d0ffc38d442d859f7f50165a393247b36e0437cab965a76cc5dd316b1b"
     },
     {
       "file": "user_nq_chart_exports/NQ1!_1_3.csv",
@@ -35,12 +35,12 @@
       "sha256": "ec0cc7561c5d64522927565e631cb84e3b2e1f6aac08e72d619a8c0291597b12"
     },
     {
-      "file": "icarus_1m_st_mtf_grid.py",
+      "file": "research/icarus_1m_st_mtf_grid.py",
       "sha256": "2775d04edf7d405f1888c17f6a4c16d804934ec6647ffd990c8e0e6644901bf4"
     },
     {
-      "file": "nq_1m_supertrend_ride_research.py",
-      "sha256": "eaf484b9d726409f4230e863ad866676ab2a4021b9dc6ad87d0dcb99e658bf4f"
+      "file": "research/nq_1m_supertrend_ride_research.py",
+      "sha256": "e6b7bf5b0c0cffc7986cf94a58f7bf320bff42e31774f78c9c43c562189c3249"
     }
   ],
   "tick_export": {

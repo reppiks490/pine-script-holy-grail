@@ -18,7 +18,7 @@
     "pending_user_input": {
       "status": "awaiting",
       "question": "What validation input can be provided: a complete untouched 1-minute NQ export or TradingView compile/replay results?",
-      "context": "Linked data sources do not contain a suitable untouched period. A separate 14/3.0, 10m+20m+60m, TP13/risk100/480m lead with a strict 09:30 boundary guard matched local PineTS and Python in both chart-session modes on NQZ6, but transferred to NQH6 Q1 at 42/49 wins and PF1.502. The only NQH6 full pass failed its training split and transferred to NQZ6 at PF0.864. Other Supertrend/ORB screens remain split-dependent or fail PF. Post-roll NQH7 stress is only six sessions. The user chart archive adds no new standard 1m data. TradingView compilation and native fill parity remain unverified."
+      "context": "Linked data sources do not contain a suitable untouched period. The screened lead matched local PineTS on NQZ6 but failed cross-contract transfer: pooled NQH6 Q1, NQM6 Q2, NQU6 July, and NQZ6 Q4 results were 141/159 wins (88.68%) and PF1.739, with one of 34 full ET weeks below three trades. The NQH6-only full pass failed train and transferred to NQZ6 at PF0.864. Other Supertrend/ORB screens remain split-dependent or fail PF. The user chart archive adds no new standard 1m holdout. TradingView compilation and native fill parity remain unverified."
     },
     "topology": {
       "status": "pending",

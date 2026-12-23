@@ -166,13 +166,24 @@ def simulate_pine_orders(raw: list[rr.Bar], signals: dict[int, rr.Signal],
                          *, target_points: float = TARGET_POINTS,
                          max_initial_risk_points: float = MAX_INITIAL_RISK_POINTS,
                          cooldown_minutes: int = COOLDOWN_MINUTES,
-                         gates: tuple[int, ...] = (20,)
+                         gates: tuple[int, ...] = (20,),
+                         break_even_trigger_points: float | None = None,
+                         break_even_lock_points: float = 0.0,
+                         max_hold_minutes: int | None = None,
                          ) -> tuple[list[rr.Trade], dict[str, Any]]:
     """Frozen extended-chart variant of f82d3d6's simulate_pine_order_model.
 
     This branch's Pine tracks actual fill times and carries the submitted
     session deadline through chart gaps. Prices come from standard bars.
     """
+    if break_even_trigger_points is not None and break_even_trigger_points <= 0:
+        raise ValueError("break_even_trigger_points must be positive or None")
+    if break_even_lock_points < 0:
+        raise ValueError("break_even_lock_points must be nonnegative")
+    if break_even_trigger_points is None and break_even_lock_points:
+        raise ValueError("break_even_lock_points requires a break-even trigger")
+    if max_hold_minutes is not None and max_hold_minutes <= 0:
+        raise ValueError("max_hold_minutes must be positive or None")
     trades: list[rr.Trade] = []
     pos = pending = last_entry = deadline = None
     different_stops = 0
@@ -193,6 +204,8 @@ def simulate_pine_orders(raw: list[rr.Bar], signals: dict[int, rr.Signal],
             if enter:
                 pos = rr.open_trade(signal, bar, target_points, max_initial_risk_points,
                                     commission_per_side=COMMISSION, **FILL_COSTS)
+                if break_even_trigger_points is not None:
+                    pos["break_even_active"] = False
                 last_entry = bar.ts
                 margin = pos["entry"] * FILL_COSTS["point_value"] * MARGIN_PERCENT / 100
                 max_margin = max(max_margin, margin)
@@ -210,9 +223,25 @@ def simulate_pine_orders(raw: list[rr.Bar], signals: dict[int, rr.Signal],
                 pos["stop"] = pos["entry"] - side * loss_ticks * TICK
                 different_stops += pos["stop"] != rebase_stop
 
+        if (pos is not None and max_hold_minutes is not None
+                and rr.is_rth(bar.ts)
+                and bar.ts - pos["entry_ts"] >= max_hold_minutes * 60):
+            trade = rr.time_exit_at_open(
+                pos, bar, slippage_ticks=FILL_COSTS["slippage_ticks"],
+                point_value=FILL_COSTS["point_value"]
+            )
+            if pos.get("break_even_active") and trade.exit_reason == "stop":
+                trade.exit_reason = "break_even_stop"
+            trades.append(trade)
+            equity += trade.pnl
+            pos = None
+            closed = True
+
         if pos is not None:
             trade = rr.touch_exit(pos, bar, **FILL_COSTS)
             if trade is not None:
+                if pos.get("break_even_active") and trade.exit_reason == "stop":
+                    trade.exit_reason = "break_even_stop"
                 trades.append(trade)
                 equity += trade.pnl
                 pos = None
@@ -251,6 +280,21 @@ def simulate_pine_orders(raw: list[rr.Bar], signals: dict[int, rr.Signal],
                     pos["stop"] = max(pos["stop"], rr.floor_tick(line))
                 elif direction < 0 and line > bar.c:
                     pos["stop"] = min(pos["stop"], rr.ceil_tick(line))
+            if break_even_trigger_points is not None:
+                favorable_excursion = (
+                    bar.h - pos["entry"] if pos["direction"] > 0
+                    else pos["entry"] - bar.l
+                )
+                if favorable_excursion >= break_even_trigger_points:
+                    pos["break_even_active"] = True
+                if pos.get("break_even_active"):
+                    break_even_stop = (
+                        pos["entry"] + pos["direction"] * break_even_lock_points
+                    )
+                    if pos["direction"] > 0:
+                        pos["stop"] = max(pos["stop"], rr.floor_tick(break_even_stop))
+                    else:
+                        pos["stop"] = min(pos["stop"], rr.ceil_tick(break_even_stop))
     return trades, {
         "first_bar_stops_differing_from_fill_based": different_stops,
         "max_estimated_entry_margin_usd": max_margin,

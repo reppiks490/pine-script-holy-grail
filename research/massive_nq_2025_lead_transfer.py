@@ -39,6 +39,9 @@ ACTIVE_CONTRACTS = (
 )
 BRACKET_TARGETS = (13.0, 15.0, 20.0, 25.0, 30.0, 40.0)
 BRACKET_RISK_CAPS = (15.0, 20.0, 25.0, 30.0, 40.0, 60.0, 80.0, 100.0)
+BREAK_EVEN_TRIGGERS = (4.0, 6.0, 8.0, 10.0, 13.0)
+BREAK_EVEN_LOCKS = (0.0, 1.0, 2.0, 4.0)
+TIME_EXIT_HOLDS = (None, 5, 10, 15, 20, 30, 45, 60, 90, 120)
 START_EQUITY = 100_000.0
 SESSIONS_PER_YEAR = 252
 
@@ -189,6 +192,164 @@ def side_sensitivity(
             ),
         })
     return results
+
+
+def break_even_sensitivity(
+    prepared: list[tuple[list[rr.Bar], dict[int, rr.Signal], dict[int, tuple[int | None, float | None]]]],
+    session_days: list[date],
+    split_day: date,
+) -> dict[str, Any]:
+    train_days = [day for day in session_days if day < split_day]
+    later_days = [day for day in session_days if day >= split_day]
+    rows = []
+    for trigger in BREAK_EVEN_TRIGGERS:
+        for lock in BREAK_EVEN_LOCKS:
+            trades: list[rr.Trade] = []
+            for raw, signals, context in prepared:
+                window_trades, _ = stress.simulate_pine_orders(
+                    raw, signals, context,
+                    target_points=PROFILE["target_points"],
+                    max_initial_risk_points=PROFILE["risk_cap_points"],
+                    cooldown_minutes=PROFILE["cooldown_minutes"],
+                    gates=PROFILE["gates_minutes"],
+                    break_even_trigger_points=trigger,
+                    break_even_lock_points=lock,
+                )
+                trades.extend(window_trades)
+            trades.sort(key=lambda trade: trade.entry_ts)
+            full = stress.metric(trades, None, None, session_days)
+            train = stress.metric(trades, session_days[0], split_day, session_days)
+            later = stress.metric(trades, split_day, None, session_days)
+            full_weeks = stress.complete_week_counts(trades, session_days)
+            train_trades = [
+                trade for trade in trades if rr.et_datetime(trade.entry_ts).date() < split_day
+            ]
+            later_trades = [
+                trade for trade in trades if rr.et_datetime(trade.entry_ts).date() >= split_day
+            ]
+            train_weeks = stress.complete_week_counts(train_trades, train_days)
+            later_weeks = stress.complete_week_counts(later_trades, later_days)
+            full_below = sum(week["completed_trades"] < 3 for week in full_weeks)
+            train_below = sum(week["completed_trades"] < 3 for week in train_weeks)
+            later_below = sum(week["completed_trades"] < 3 for week in later_weeks)
+            rows.append({
+                "trigger_points": trigger,
+                "lock_points": lock,
+                "full": compact(full),
+                "train": compact(train),
+                "later": compact(later),
+                "weeks_below_three": {
+                    "full": full_below,
+                    "train": train_below,
+                    "later": later_below,
+                },
+                "passes": {
+                    "full": passes_goal(full, full_below),
+                    "train": passes_goal(train, train_below),
+                    "later": passes_goal(later, later_below),
+                },
+            })
+    ranked = sorted(
+        rows,
+        key=lambda row: (
+            row["train"]["profit_factor"] or 0.0,
+            row["train"]["win_rate_pct"] or 0.0,
+            row["train"]["net_usd"] or 0.0,
+        ),
+        reverse=True,
+    )
+    return {
+        "combinations": len(rows),
+        "trigger_points": list(BREAK_EVEN_TRIGGERS),
+        "lock_points": list(BREAK_EVEN_LOCKS),
+        "activation_timing": "arm after a confirmed 1m bar reaches the trigger; new stop is effective on the next bar",
+        "ranking": "train PF, then win rate, then net; later split does not rank",
+        "pass_counts": {
+            key: sum(row["passes"][key] for row in rows)
+            for key in ("full", "train", "later")
+        },
+        "top_training_ranked": ranked[:10],
+        "rows": rows,
+    }
+
+
+def time_exit_sensitivity(
+    prepared: list[tuple[list[rr.Bar], dict[int, rr.Signal], dict[int, tuple[int | None, float | None]]]],
+    session_days: list[date],
+    split_day: date,
+) -> dict[str, Any]:
+    train_days = [day for day in session_days if day < split_day]
+    later_days = [day for day in session_days if day >= split_day]
+    rows = []
+    for hold in TIME_EXIT_HOLDS:
+        trades: list[rr.Trade] = []
+        for raw, signals, context in prepared:
+            window_trades, _ = stress.simulate_pine_orders(
+                raw, signals, context,
+                target_points=PROFILE["target_points"],
+                max_initial_risk_points=PROFILE["risk_cap_points"],
+                cooldown_minutes=PROFILE["cooldown_minutes"],
+                gates=PROFILE["gates_minutes"],
+                max_hold_minutes=hold,
+            )
+            trades.extend(window_trades)
+        trades.sort(key=lambda trade: trade.entry_ts)
+        full = stress.metric(trades, None, None, session_days)
+        train = stress.metric(trades, session_days[0], split_day, session_days)
+        later = stress.metric(trades, split_day, None, session_days)
+        full_weeks = stress.complete_week_counts(trades, session_days)
+        train_trades = [
+            trade for trade in trades if rr.et_datetime(trade.entry_ts).date() < split_day
+        ]
+        later_trades = [
+            trade for trade in trades if rr.et_datetime(trade.entry_ts).date() >= split_day
+        ]
+        train_weeks = stress.complete_week_counts(train_trades, train_days)
+        later_weeks = stress.complete_week_counts(later_trades, later_days)
+        full_below = sum(week["completed_trades"] < 3 for week in full_weeks)
+        train_below = sum(week["completed_trades"] < 3 for week in train_weeks)
+        later_below = sum(week["completed_trades"] < 3 for week in later_weeks)
+        holds = [
+            (trade.exit_ts - trade.entry_ts) / 60.0 for trade in trades
+        ]
+        rows.append({
+            "max_hold_minutes": hold,
+            "full": compact(full),
+            "train": compact(train),
+            "later": compact(later),
+            "median_actual_hold_minutes": sorted(holds)[len(holds) // 2] if holds else None,
+            "max_actual_hold_minutes": max(holds) if holds else None,
+            "weeks_below_three": {
+                "full": full_below,
+                "train": train_below,
+                "later": later_below,
+            },
+            "passes": {
+                "full": passes_goal(full, full_below),
+                "train": passes_goal(train, train_below),
+                "later": passes_goal(later, later_below),
+            },
+        })
+    ranked = sorted(
+        rows,
+        key=lambda row: (
+            row["train"]["profit_factor"] or 0.0,
+            row["train"]["win_rate_pct"] or 0.0,
+            row["train"]["net_usd"] or 0.0,
+        ),
+        reverse=True,
+    )
+    return {
+        "holds_minutes": list(TIME_EXIT_HOLDS),
+        "definition": "At the first available RTH 1m open at or after the holding limit, preserve stop/target open gaps first, otherwise close at market with two adverse ticks.",
+        "ranking": "train PF, then win rate, then net; later split does not rank",
+        "pass_counts": {
+            key: sum(row["passes"][key] for row in rows)
+            for key in ("full", "train", "later")
+        },
+        "top_training_ranked": ranked[:5],
+        "rows": rows,
+    }
 
 
 def bracket_sensitivity(
@@ -372,6 +533,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
         overnight_prepared, all_days, split_day
     )
     side_results = side_sensitivity(prepared, all_days, split_day)
+    break_even_results = break_even_sensitivity(prepared, all_days, split_day)
+    time_exit_results = time_exit_sensitivity(prepared, all_days, split_day)
     result = {
         "status": "post_selection_cross_year_transfer_not_untouched_final_holdout",
         "profile": {
@@ -411,6 +574,8 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
         "fixed_signal_bracket_sensitivity": bracket_results,
         "overnight_direction_sensitivity": overnight_results,
         "directional_sensitivity": side_results,
+        "break_even_stop_sensitivity": break_even_results,
+        "time_exit_sensitivity": time_exit_results,
         "limitations": [
             "The profile was selected on 2026 NQZ6 and is not a pristine 2025 holdout.",
             "The 2025 calendar overlaps prior 5-minute MNQ proxy research; this is a 1-minute contract-transfer replay, not untouched validation.",
@@ -467,6 +632,38 @@ def main() -> None:
                 },
             }
             for row in result["directional_sensitivity"]
+        ],
+        "break_even_pass_counts": result["break_even_stop_sensitivity"]["pass_counts"],
+        "time_exit_pass_counts": result["time_exit_sensitivity"]["pass_counts"],
+        "top_time_exit_training_profiles": [
+            {
+                "max_hold_minutes": row["max_hold_minutes"],
+                "full": row["full"],
+                "later": row["later"],
+            }
+            for row in result["time_exit_sensitivity"]["top_training_ranked"][:3]
+        ],
+        "top_break_even_training_profiles": [
+            {
+                "trigger_points": row["trigger_points"],
+                "lock_points": row["lock_points"],
+                "full": {
+                    "trades": row["full"]["trades"],
+                    "win_rate_pct": row["full"]["win_rate_pct"],
+                    "profit_factor": row["full"]["profit_factor"],
+                    "net_usd": row["full"]["net_usd"],
+                    "trades_per_5_sessions": row["full"]["trades_per_5_sessions"],
+                    "weeks_below_three": row["weeks_below_three"]["full"],
+                },
+                "later": {
+                    "trades": row["later"]["trades"],
+                    "win_rate_pct": row["later"]["win_rate_pct"],
+                    "profit_factor": row["later"]["profit_factor"],
+                    "net_usd": row["later"]["net_usd"],
+                    "trades_per_5_sessions": row["later"]["trades_per_5_sessions"],
+                },
+            }
+            for row in result["break_even_stop_sensitivity"]["top_training_ranked"][:5]
         ],
         "top_bracket_training_profiles": [
             {

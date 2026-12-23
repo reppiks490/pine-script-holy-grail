@@ -36,6 +36,14 @@ Forty-eight fully replayed TP/risk combinations used the fixed lead signal profi
 
 The top training-ranked bracket was TP25/risk25. It returned 119/221 wins (53.85%), PF1.196, +$9,505, and $4,510 trade-close DD full-year; its later slice was 36/70 wins (51.43%), PF1.024, and +$400. The higher net does not approach the win-rate or PF goals.
 
+## Time-exit sensitivity
+
+Ten full-replay variants tested no timer and maximum holds of 5, 10, 15, 20, 30, 45, 60, 90, and 120 minutes. A timed exit fires at the first available RTH 1m open after the hold limit, honoring stop/target gaps first and applying two adverse ticks to a market exit. Zero passed in full, train, or later data. The top training-ranked hold (30m) returned 168/221 wins (76.02%), PF0.979, -$920 full-year and 52/70 wins (74.29%), PF0.810, -$3,060 later. This manager is not added to Pine.
+
+## Break-even stop sensitivity
+
+Twenty fully replayed variants armed a break-even stop only after a confirmed 1m bar reached a 4/6/8/10/13-point favorable excursion; stop locks were 0/1/2/4 points and became active on the next bar. Zero variants passed the combined thresholds in full, train, or later data. The top training-ranked setting (trigger6/lock2) returned 160/221 wins (72.40%), PF0.978, -$585 full-year and 46/70 wins (65.71%), PF0.726, -$2,585 later. The break-even manager is not added to Pine.
+
 ## Profile transfer screen
 
 A 3,456-setting Supertrend/gate/bracket/cooldown grid ranked only on NQH5's first 70% of sessions. The top 20 training profiles were fully replayed across the 2025 active-contract chain. None passed the combined thresholds in the full-year period, its chronological train split, or its later split. The strongest training-ranked row (14/2.0, 10m+60m gate, TP13/risk80/480m) fell to 71.72% / PF0.999 over 244 trades full-year and 72.22% / PF1.078 over the later 72 trades.
@@ -84,4 +92,4 @@ python -B research/massive_nq_2025_top_profile_transfer.py
 python -B research/massive_nq_2025_orb_transfer.py
 ```
 
-Both scripts write derived JSON only; the raw/standardized bar files remain outside the repository. The lead runner includes the 48-case bracket grid, overnight-direction ablation, and long/short-only check.
+All three scripts write derived JSON only; the raw/standardized bar files remain outside the repository. The lead runner includes bracket, overnight-direction, one-sided, break-even, and time-exit ablations.

@@ -20,6 +20,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `massive_nq_1m_stress_NQZ6_2026-10-01_to_2026-12-11.json` | Derived cross-source stress summary; no raw bars |
 | `nq_1m_daily_risk_ratio_diagnostic.py` | Daily risk-ratio summary calculations |
 | `test_free_pine_candidate_static.py` | Static Pine source assertions |
+| `test_nq_1m_break_even_exit.py` | Break-even stop activation and next-bar fill regression |
+| `test_nq_1m_time_exit.py` | First available RTH open time-exit regression |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -44,4 +46,4 @@ This directory contains Python research runners, frozen specifications, derived 
 
 <!-- MANUAL: Add new runner contracts below this line. -->
 
-The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_nq_2025_top_profile_transfer.py`, and `massive_nq_2025_orb_transfer.py`; they require standardized Massive 1m files outside the repo under `/workspace/nq_validation_data` and write aggregate JSON only. The lead runner includes fixed-signal bracket, overnight direction, and side ablations.
+The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_nq_2025_top_profile_transfer.py`, and `massive_nq_2025_orb_transfer.py`; they require standardized Massive 1m files outside the repo under `/workspace/nq_validation_data` and write aggregate JSON only. The lead runner includes fixed-signal bracket, overnight direction, side, break-even, and time-exit ablations.

@@ -34,6 +34,7 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 - The 72-case ORB time-exit screen had zero full passes; four training-only and nine later-only passes were split-dependent. Focused tests cover time-exit and target ordering, while native TradingView close-fill parity remains open. See `handoffs/2026-12-23_massive_nqz6_orb_time_exit.md`.
 - The frozen Supertrend candidate's ten maximum-hold settings had zero full, training, or later passes on NQZ6. Best full PF was 1.345 at 15 minutes; the later split was PF0.772. See `handoffs/2026-12-23_nqz6_supertrend_time_exit.md`.
 - A separate screened lead (14/3.0, 10m+20m+60m gate, TP13, risk100, 480m) has a strict 09:30 boundary guard and matches local PineTS/Python in both chart-session modes on NQZ6. The 52-session result is 42/43 wins, PF11.769, but the later split was seen and the Wilson lower bound is 87.94%. See `handoffs/2026-12-23_screened_lead_rth_session_parity.md`.
+- Q1 NQH6 transfer testing found the screened lead at 42/49 wins and PF1.502; the sole NQH6 full pass failed train and transferred to NQZ6 at PF0.864. No candidate passed across both contracts. See `handoffs/2026-12-23_nqh6_q1_lead_transfer.md`.
 
 ## Next Probe
 

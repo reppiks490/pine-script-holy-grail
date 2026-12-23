@@ -10,7 +10,7 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 |----|------|---------------------|--------|
 | G001 | Make the current Pine candidate's simulation and session handling explicit and safe | Explicit 10% illustrative margin, filled-entry cooldown, ready HTF values, close-deadline catch-up, preserved alert payloads | Complete in working tree; TradingView compile still pending |
 | G002 | Make local QA repeatable and reports accurate | Research suite runs with external-data checks explicitly skipped; drawdown percentage uses contemporaneous peaks; weekly reporting excludes partial weeks from the minimum | Complete in working tree |
-| G003 | Verify the candidate in TradingView | Pine v6 compilation and one-contract order-fill parity on the intended standard 1-minute NQ symbol | Blocked in this chat: Cloud browser call failed with `the gaas-browser node_repl sandbox cannot be disabled` |
+| G003 | Verify the candidate in TradingView | Pine v6 compilation and one-contract order-fill parity on the intended standard 1-minute NQ symbol | Local PineTS and line-based checks pass on the screened September export; native TradingView compile and broker-emulator parity remain blocked by Cloud browser startup failure |
 | G004 | Qualify the performance goal | Untouched 1-minute NQ holdout clears accuracy, full-week frequency, target, PF, drawdown, and risk criteria after costs | Blocked: NQZ6 stress, the 60-case bracket/spacing sensitivity, and the other session's 59-week NQ/MNQ baseline fail accuracy/PF; untouched future data and TradingView compile remain pending |
 
 ## Current Evidence
@@ -23,6 +23,8 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 - Massive NQZ6 1m stress result (2026-10-01 through 2026-12-11): 58 trades, 81.03% wins, PF 1.151; the later 16-session split was 73.68% wins, PF 0.703 and -$2,335.
 - Massive bracket/spacing sensitivity: zero of 60 settings passed the combined 92% / PF2.1 / three-trades-per-five-sessions screen in the full, train, or later slice.
 - Other Codex session's 59-week development baseline: NQ at 2 ticks 221/323 wins (68.42%), PF0.9674, -$2,900; MNQ at 2 ticks 215/323 (66.56%), PF0.7778, -$2,146. Its report is on remote branch `codex/pine-order-tick-parity-20261222`; the data files are outside this workspace and the period is development data.
+- Audit of the full user-owned chart archive found no additional standard-OHLC NQ 1-minute period: the other 1m exports overlap the existing September tape, follow Heikin Ashi, or have undocumented nonmatching OHLC. See `handoffs/2026-12-22_user_archive_1m_coverage_audit.md`.
+- The current Pine source matched the other session's PineTS runtime against all 22,068 archived September bars: 88,272 plotted context values and 16 closed trades matched its Python references. The local validator reported zero diagnostics and zero PineTS warnings; TradingView compilation and native collision/fill parity remain open. See `handoffs/2026-12-23_local_pine_runtime_crosscheck.md`.
 
 ## Next Probe
 

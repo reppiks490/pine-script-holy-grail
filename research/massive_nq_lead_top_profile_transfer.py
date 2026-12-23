@@ -14,14 +14,14 @@ import nq_1m_supertrend_ride_research as rr
 
 DEFAULT_NQH6 = Path("/workspace/nq_validation_data/nqh6_q1_2026_1m_v2.csv")
 DEFAULT_NQM6 = Path("/workspace/nq_validation_data/nqm6_q2_2026_1m.csv")
-DEFAULT_NQU6 = Path("/workspace/nq_validation_data/nqu6_july_2026_1m.csv")
+DEFAULT_NQU6 = Path("/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv")
 DEFAULT_NQZ6 = stress.DEFAULT_SOURCE
 DEFAULT_GRID = Path("research/massive_nqh6_transfer_screen_2026q1_to_nqz6_2026q4.json")
 DEFAULT_OUTPUT = Path("research/massive_nq_lead_top_profile_transfer_2026.json")
 PERIODS = (
     ("NQH6_Q1_2026", "NQH6", date(2026, 1, 2), date(2026, 3, 19)),
     ("NQM6_Q2_2026", "NQM6", date(2026, 4, 1), date(2026, 6, 19)),
-    ("NQU6_JUL_2026", "NQU6", date(2026, 7, 1), date(2026, 7, 31)),
+    ("NQU6_Q3_2026", "NQU6", date(2026, 6, 20), date(2026, 9, 18)),
     ("NQZ6_Q4_2026", "NQZ6", date(2026, 10, 1), date(2026, 12, 11)),
 )
 MIN_WIN_RATE = 92.0
@@ -198,7 +198,7 @@ def run(grid_path: Path = DEFAULT_GRID,
 
     paths = {"NQH6_Q1_2026": (nqh6_source, "NQH6", date(2026, 1, 2), date(2026, 3, 19)),
              "NQM6_Q2_2026": (nqm6_source, "NQM6", date(2026, 4, 1), date(2026, 6, 19)),
-             "NQU6_JUL_2026": (nqu6_source, "NQU6", date(2026, 7, 1), date(2026, 7, 31)),
+             "NQU6_Q3_2026": (nqu6_source, "NQU6", date(2026, 6, 20), date(2026, 9, 18)),
              "NQZ6_Q4_2026": (nqz6_source, "NQZ6", date(2026, 10, 1), date(2026, 12, 11))}
     candidate_results = []
     for origin, profile in candidates:

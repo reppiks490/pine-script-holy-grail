@@ -25,8 +25,8 @@ PERIODS = (
      "NQH6", date(2026, 1, 2), date(2026, 3, 19)),
     ("NQM6_Q2_2026", Path("/workspace/nq_validation_data/nqm6_q2_2026_1m.csv"),
      "NQM6", date(2026, 4, 1), date(2026, 6, 19)),
-    ("NQU6_JUL_2026", Path("/workspace/nq_validation_data/nqu6_july_2026_1m.csv"),
-     "NQU6", date(2026, 7, 1), date(2026, 7, 31)),
+    ("NQU6_Q3_2026", Path("/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv"),
+     "NQU6", date(2026, 6, 20), date(2026, 9, 18)),
     ("NQZ6_Q4_2026", Path("/workspace/nq_validation_data/nq_front_month_1m_2026-10-01_to_2026-12-22.csv"),
      "NQZ6", date(2026, 10, 1), date(2026, 12, 11)),
 )

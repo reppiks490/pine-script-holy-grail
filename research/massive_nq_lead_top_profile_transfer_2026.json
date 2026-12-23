@@ -346,84 +346,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 21,
-            "wins": 16,
-            "losses": 5,
-            "win_rate_pct": 76.19047619047619,
+            "sessions": 63,
+            "trades": 54,
+            "wins": 39,
+            "losses": 15,
+            "win_rate_pct": 72.22222222222223,
             "win_rate_wilson95_interval_pct": [
-              54.90882631704924,
-              89.37198697736353
+              59.109557071204755,
+              82.38317234697763
             ],
-            "profit_factor": 0.6548956661316212,
-            "net_usd": -2150.0,
-            "expectancy_usd_per_trade": -102.38095238095238,
-            "trades_per_5_sessions": 4.565217391304348,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.620980330939744,
+            "net_usd": -6070.0,
+            "expectancy_usd_per_trade": -112.4074074074074,
+            "trades_per_5_sessions": 4.285714285714286,
+            "max_trade_close_drawdown_usd": 6790.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1246.0
+            "average_loss_usd": -1067.6666666666667
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 12,
-            "losses": 3,
-            "win_rate_pct": 80.0,
+            "sessions": 44,
+            "trades": 38,
+            "wins": 28,
+            "losses": 10,
+            "win_rate_pct": 73.6842105263158,
             "win_rate_wilson95_interval_pct": [
-              54.81455128483065,
-              92.95245065301843
+              57.99115381253364,
+              85.02837874520186
             ],
-            "profit_factor": 0.8406593406593407,
-            "net_usd": -580.0,
-            "expectancy_usd_per_trade": -38.666666666666664,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.6279683377308707,
+            "net_usd": -4230.0,
+            "expectancy_usd_per_trade": -111.3157894736842,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 4265.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1213.3333333333333
+            "average_loss_usd": -1137.0
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 6,
-            "wins": 4,
-            "losses": 2,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 19,
+            "trades": 16,
+            "wins": 11,
+            "losses": 5,
+            "win_rate_pct": 68.75,
             "win_rate_wilson95_interval_pct": [
-              29.999331513839202,
-              90.32285888942195
+              44.40435583474066,
+              85.83535614521796
             ],
-            "profit_factor": 0.3938223938223938,
-            "net_usd": -1570.0,
-            "expectancy_usd_per_trade": -261.6666666666667,
-            "trades_per_5_sessions": 4.285714285714286,
-            "max_trade_close_drawdown_usd": 2080.0,
+            "profit_factor": 0.6038751345532831,
+            "net_usd": -1840.0,
+            "expectancy_usd_per_trade": -115.0,
+            "trades_per_5_sessions": 4.2105263157894735,
+            "max_trade_close_drawdown_usd": 3545.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1295.0
+            "average_loss_usd": -929.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -451,18 +465,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 5,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37240.0,
+            "first_bar_stops_differing_from_fill_based": 25,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 34040.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -632,15 +688,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 174,
-        "wins": 143,
-        "win_rate_pct": 82.183908045977,
-        "profit_factor": 1.0368211543929486,
-        "net_usd": 1295.0,
-        "trades_per_5_sessions": 4.702702702702703,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 207,
+        "wins": 166,
+        "win_rate_pct": 80.19323671497584,
+        "profit_factor": 0.9416082749416083,
+        "net_usd": -2625.0,
+        "trades_per_5_sessions": 4.6,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -985,84 +1041,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 21,
-            "wins": 16,
-            "losses": 5,
-            "win_rate_pct": 76.19047619047619,
+            "sessions": 63,
+            "trades": 54,
+            "wins": 40,
+            "losses": 14,
+            "win_rate_pct": 74.07407407407408,
             "win_rate_wilson95_interval_pct": [
-              54.90882631704924,
-              89.37198697736353
+              61.06910949571832,
+              83.88134737397927
             ],
-            "profit_factor": 0.6153846153846154,
-            "net_usd": -2550.0,
-            "expectancy_usd_per_trade": -121.42857142857143,
-            "trades_per_5_sessions": 4.565217391304348,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.6521739130434783,
+            "net_usd": -5440.0,
+            "expectancy_usd_per_trade": -100.74074074074075,
+            "trades_per_5_sessions": 4.285714285714286,
+            "max_trade_close_drawdown_usd": 6125.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1326.0
+            "average_loss_usd": -1117.142857142857
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 12,
-            "losses": 3,
-            "win_rate_pct": 80.0,
+            "sessions": 44,
+            "trades": 38,
+            "wins": 29,
+            "losses": 9,
+            "win_rate_pct": 76.3157894736842,
             "win_rate_wilson95_interval_pct": [
-              54.81455128483065,
-              92.95245065301843
+              60.7931876367602,
+              87.00629298294591
             ],
-            "profit_factor": 0.8406593406593407,
-            "net_usd": -580.0,
-            "expectancy_usd_per_trade": -38.666666666666664,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.6812528788576693,
+            "net_usd": -3460.0,
+            "expectancy_usd_per_trade": -91.05263157894737,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 4380.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1213.3333333333333
+            "average_loss_usd": -1206.111111111111
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 6,
-            "wins": 4,
-            "losses": 2,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 19,
+            "trades": 16,
+            "wins": 11,
+            "losses": 5,
+            "win_rate_pct": 68.75,
             "win_rate_wilson95_interval_pct": [
-              29.999331513839202,
-              90.32285888942195
+              44.40435583474066,
+              85.83535614521796
             ],
-            "profit_factor": 0.3411371237458194,
-            "net_usd": -1970.0,
-            "expectancy_usd_per_trade": -328.3333333333333,
-            "trades_per_5_sessions": 4.285714285714286,
-            "max_trade_close_drawdown_usd": 2480.0,
+            "profit_factor": 0.5862068965517241,
+            "net_usd": -1980.0,
+            "expectancy_usd_per_trade": -123.75,
+            "trades_per_5_sessions": 4.2105263157894735,
+            "max_trade_close_drawdown_usd": 3685.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1495.0
+            "average_loss_usd": -957.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -1090,18 +1160,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 8,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37240.0,
+            "first_bar_stops_differing_from_fill_based": 33,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 34670.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -1271,15 +1383,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 174,
-        "wins": 146,
-        "win_rate_pct": 83.9080459770115,
-        "profit_factor": 1.1374885426214483,
-        "net_usd": 4500.0,
-        "trades_per_5_sessions": 4.702702702702703,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 207,
+        "wins": 170,
+        "win_rate_pct": 82.1256038647343,
+        "profit_factor": 1.0385721130809775,
+        "net_usd": 1610.0,
+        "trades_per_5_sessions": 4.6,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -1623,84 +1735,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 26,
-            "wins": 18,
-            "losses": 8,
-            "win_rate_pct": 69.23076923076923,
+            "sessions": 63,
+            "trades": 73,
+            "wins": 49,
+            "losses": 24,
+            "win_rate_pct": 67.12328767123287,
             "win_rate_wilson95_interval_pct": [
-              50.01174167780164,
-              83.49868440453623
+              55.72900614018867,
+              76.80551413529999
             ],
-            "profit_factor": 0.664175618869687,
-            "net_usd": -3595.0,
-            "expectancy_usd_per_trade": -138.26923076923077,
-            "trades_per_5_sessions": 5.6521739130434785,
-            "max_trade_close_drawdown_usd": 4050.0,
+            "profit_factor": 0.6861042183622829,
+            "net_usd": -8855.0,
+            "expectancy_usd_per_trade": -121.3013698630137,
+            "trades_per_5_sessions": 5.7936507936507935,
+            "max_trade_close_drawdown_usd": 9915.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1338.125
+            "average_loss_usd": -1175.4166666666667
           },
           "train": {
-            "sessions": 16,
-            "trades": 17,
-            "wins": 13,
-            "losses": 4,
-            "win_rate_pct": 76.47058823529412,
+            "sessions": 44,
+            "trades": 51,
+            "wins": 34,
+            "losses": 17,
+            "win_rate_pct": 66.66666666666667,
             "win_rate_wilson95_interval_pct": [
-              52.73820188043501,
-              90.44495567791988
+              52.968377856970804,
+              78.03006814641148
             ],
-            "profit_factor": 1.011822660098522,
-            "net_usd": 60.0,
-            "expectancy_usd_per_trade": 3.5294117647058822,
-            "trades_per_5_sessions": 5.3125,
-            "max_trade_close_drawdown_usd": 3890.0,
+            "profit_factor": 0.6234911792014856,
+            "net_usd": -8110.0,
+            "expectancy_usd_per_trade": -159.01960784313727,
+            "trades_per_5_sessions": 5.795454545454546,
+            "max_trade_close_drawdown_usd": 8110.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1268.75
+            "average_loss_usd": -1267.0588235294117
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 9,
-            "wins": 5,
-            "losses": 4,
-            "win_rate_pct": 55.55555555555556,
+            "sessions": 19,
+            "trades": 22,
+            "wins": 15,
+            "losses": 7,
+            "win_rate_pct": 68.18181818181819,
             "win_rate_wilson95_interval_pct": [
-              26.665129349549304,
-              81.12214789023355
+              47.318597741042744,
+              83.63940681864375
             ],
-            "profit_factor": 0.35079928952042627,
-            "net_usd": -3655.0,
-            "expectancy_usd_per_trade": -406.1111111111111,
-            "trades_per_5_sessions": 6.428571428571429,
-            "max_trade_close_drawdown_usd": 4050.0,
+            "profit_factor": 0.8883058470764618,
+            "net_usd": -745.0,
+            "expectancy_usd_per_trade": -33.86363636363637,
+            "trades_per_5_sessions": 5.7894736842105265,
+            "max_trade_close_drawdown_usd": 3385.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1407.5
+            "average_loss_usd": -952.8571428571429
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -1728,6 +1854,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -1737,9 +1905,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 8,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 36620.0,
+            "first_bar_stops_differing_from_fill_based": 43,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 31470.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -1909,14 +2077,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 210,
-        "wins": 165,
-        "win_rate_pct": 78.57142857142857,
-        "profit_factor": 1.197340474651399,
-        "net_usd": 10685.0,
-        "trades_per_5_sessions": 5.675675675675675,
-        "full_et_weeks": 34,
+        "sessions": 225,
+        "trades": 257,
+        "wins": 196,
+        "win_rate_pct": 76.26459143968872,
+        "profit_factor": 1.075715282623866,
+        "net_usd": 5425.0,
+        "trades_per_5_sessions": 5.711111111111111,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -2261,84 +2429,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 26,
-            "wins": 19,
-            "losses": 7,
-            "win_rate_pct": 73.07692307692308,
+            "sessions": 63,
+            "trades": 73,
+            "wins": 54,
+            "losses": 19,
+            "win_rate_pct": 73.97260273972603,
             "win_rate_wilson95_interval_pct": [
-              53.91695962082381,
-              86.29555167798162
+              62.890511849322415,
+              82.65781653636171
             ],
-            "profit_factor": 0.5468397291196389,
-            "net_usd": -4015.0,
-            "expectancy_usd_per_trade": -154.42307692307693,
-            "trades_per_5_sessions": 5.6521739130434785,
-            "max_trade_close_drawdown_usd": 4310.0,
+            "profit_factor": 0.662178408271219,
+            "net_usd": -7025.0,
+            "expectancy_usd_per_trade": -96.23287671232876,
+            "trades_per_5_sessions": 5.7936507936507935,
+            "max_trade_close_drawdown_usd": 8135.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1265.7142857142858
+            "average_loss_usd": -1094.4736842105262
           },
           "train": {
-            "sessions": 16,
-            "trades": 17,
-            "wins": 13,
-            "losses": 4,
-            "win_rate_pct": 76.47058823529412,
+            "sessions": 44,
+            "trades": 51,
+            "wins": 38,
+            "losses": 13,
+            "win_rate_pct": 74.50980392156863,
             "win_rate_wilson95_interval_pct": [
-              52.73820188043501,
-              90.44495567791988
+              61.13171816155626,
+              84.4542318434177
             ],
-            "profit_factor": 0.6532019704433497,
-            "net_usd": -1760.0,
-            "expectancy_usd_per_trade": -103.52941176470588,
-            "trades_per_5_sessions": 5.3125,
-            "max_trade_close_drawdown_usd": 4310.0,
+            "profit_factor": 0.6383399209486166,
+            "net_usd": -5490.0,
+            "expectancy_usd_per_trade": -107.6470588235294,
+            "trades_per_5_sessions": 5.795454545454546,
+            "max_trade_close_drawdown_usd": 6665.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1268.75
+            "average_loss_usd": -1167.6923076923076
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 9,
-            "wins": 6,
-            "losses": 3,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 19,
+            "trades": 22,
+            "wins": 16,
+            "losses": 6,
+            "win_rate_pct": 72.72727272727273,
             "win_rate_wilson95_interval_pct": [
-              35.420213558039634,
-              87.9416181613089
+              51.84826598759762,
+              86.84923971201053
             ],
-            "profit_factor": 0.404227212681638,
-            "net_usd": -2255.0,
-            "expectancy_usd_per_trade": -250.55555555555554,
-            "trades_per_5_sessions": 6.428571428571429,
-            "max_trade_close_drawdown_usd": 2765.0,
+            "profit_factor": 0.7266251113089938,
+            "net_usd": -1535.0,
+            "expectancy_usd_per_trade": -69.77272727272727,
+            "trades_per_5_sessions": 5.7894736842105265,
+            "max_trade_close_drawdown_usd": 3665.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1261.6666666666667
+            "average_loss_usd": -935.8333333333334
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -2366,6 +2548,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -2375,9 +2599,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 8,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 36060.0,
+            "first_bar_stops_differing_from_fill_based": 43,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 32830.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -2547,14 +2771,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 210,
-        "wins": 176,
-        "win_rate_pct": 83.80952380952381,
-        "profit_factor": 1.0297120569003098,
-        "net_usd": 1295.0,
-        "trades_per_5_sessions": 5.675675675675675,
-        "full_et_weeks": 34,
+        "sessions": 225,
+        "trades": 257,
+        "wins": 211,
+        "win_rate_pct": 82.1011673151751,
+        "profit_factor": 0.9691102305475504,
+        "net_usd": -1715.0,
+        "trades_per_5_sessions": 5.711111111111111,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -2900,84 +3124,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 19,
-            "wins": 16,
-            "losses": 3,
-            "win_rate_pct": 84.21052631578948,
+            "sessions": 63,
+            "trades": 48,
+            "wins": 38,
+            "losses": 10,
+            "win_rate_pct": 79.16666666666667,
             "win_rate_wilson95_interval_pct": [
-              62.434524729670926,
-              94.47952836146585
+              65.74109872738207,
+              88.2697270420944
             ],
-            "profit_factor": 0.8986784140969163,
-            "net_usd": -460.0,
-            "expectancy_usd_per_trade": -24.210526315789473,
-            "trades_per_5_sessions": 4.130434782608695,
-            "max_trade_close_drawdown_usd": 2670.0,
+            "profit_factor": 0.7702702702702703,
+            "net_usd": -2890.0,
+            "expectancy_usd_per_trade": -60.208333333333336,
+            "trades_per_5_sessions": 3.8095238095238093,
+            "max_trade_close_drawdown_usd": 4835.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1513.3333333333333
+            "average_loss_usd": -1258.0
           },
           "train": {
-            "sessions": 16,
-            "trades": 14,
-            "wins": 12,
-            "losses": 2,
-            "win_rate_pct": 85.71428571428571,
+            "sessions": 44,
+            "trades": 34,
+            "wins": 28,
+            "losses": 6,
+            "win_rate_pct": 82.3529411764706,
             "win_rate_wilson95_interval_pct": [
-              60.058620503029644,
-              95.9906078728535
+              66.48626260015725,
+              91.65103095462767
             ],
-            "profit_factor": 1.0461538461538462,
-            "net_usd": 135.0,
-            "expectancy_usd_per_trade": 9.642857142857142,
-            "trades_per_5_sessions": 4.375,
-            "max_trade_close_drawdown_usd": 2670.0,
+            "profit_factor": 0.8221070811744386,
+            "net_usd": -1545.0,
+            "expectancy_usd_per_trade": -45.44117647058823,
+            "trades_per_5_sessions": 3.8636363636363638,
+            "max_trade_close_drawdown_usd": 2805.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1462.5
+            "average_loss_usd": -1447.5
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 4,
-            "losses": 1,
-            "win_rate_pct": 80.0,
+            "sessions": 19,
+            "trades": 14,
+            "wins": 10,
+            "losses": 4,
+            "win_rate_pct": 71.42857142857143,
             "win_rate_wilson95_interval_pct": [
-              37.55346297625253,
-              96.37758913675698
+              45.350915670106815,
+              88.27862135542308
             ],
-            "profit_factor": 0.631578947368421,
-            "net_usd": -595.0,
-            "expectancy_usd_per_trade": -119.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 1615.0,
+            "profit_factor": 0.6546854942233633,
+            "net_usd": -1345.0,
+            "expectancy_usd_per_trade": -96.07142857142857,
+            "trades_per_5_sessions": 3.6842105263157894,
+            "max_trade_close_drawdown_usd": 2795.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1615.0
+            "average_loss_usd": -973.75
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -3005,18 +3243,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 3,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37955.0,
+            "first_bar_stops_differing_from_fill_based": 19,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 37220.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -3186,15 +3466,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 163,
-        "wins": 138,
-        "win_rate_pct": 84.66257668711657,
-        "profit_factor": 1.1190968357449516,
-        "net_usd": 3745.0,
-        "trades_per_5_sessions": 4.405405405405405,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 192,
+        "wins": 160,
+        "win_rate_pct": 83.33333333333333,
+        "profit_factor": 1.0333037862479422,
+        "net_usd": 1315.0,
+        "trades_per_5_sessions": 4.266666666666667,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -3539,84 +3819,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 19,
-            "wins": 16,
-            "losses": 3,
-            "win_rate_pct": 84.21052631578948,
+            "sessions": 63,
+            "trades": 48,
+            "wins": 39,
+            "losses": 9,
+            "win_rate_pct": 81.25,
             "win_rate_wilson95_interval_pct": [
-              62.434524729670926,
-              94.47952836146585
+              68.0601328507153,
+              89.80860904515235
             ],
-            "profit_factor": 0.8259109311740891,
-            "net_usd": -860.0,
-            "expectancy_usd_per_trade": -45.26315789473684,
-            "trades_per_5_sessions": 4.130434782608695,
-            "max_trade_close_drawdown_usd": 2670.0,
+            "profit_factor": 0.814829987709955,
+            "net_usd": -2260.0,
+            "expectancy_usd_per_trade": -47.083333333333336,
+            "trades_per_5_sessions": 3.8095238095238093,
+            "max_trade_close_drawdown_usd": 3805.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1646.6666666666667
+            "average_loss_usd": -1356.111111111111
           },
           "train": {
-            "sessions": 16,
-            "trades": 14,
-            "wins": 12,
-            "losses": 2,
-            "win_rate_pct": 85.71428571428571,
+            "sessions": 44,
+            "trades": 34,
+            "wins": 29,
+            "losses": 5,
+            "win_rate_pct": 85.29411764705883,
             "win_rate_wilson95_interval_pct": [
-              60.058620503029644,
-              95.9906078728535
+              69.87194350454783,
+              93.55055855521753
             ],
-            "profit_factor": 1.0461538461538462,
-            "net_usd": 135.0,
-            "expectancy_usd_per_trade": 9.642857142857142,
-            "trades_per_5_sessions": 4.375,
-            "max_trade_close_drawdown_usd": 2670.0,
+            "profit_factor": 0.905140758873929,
+            "net_usd": -775.0,
+            "expectancy_usd_per_trade": -22.794117647058822,
+            "trades_per_5_sessions": 3.8636363636363638,
+            "max_trade_close_drawdown_usd": 2910.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1462.5
+            "average_loss_usd": -1634.0
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 4,
-            "losses": 1,
-            "win_rate_pct": 80.0,
+            "sessions": 19,
+            "trades": 14,
+            "wins": 10,
+            "losses": 4,
+            "win_rate_pct": 71.42857142857143,
             "win_rate_wilson95_interval_pct": [
-              37.55346297625253,
-              96.37758913675698
+              45.350915670106815,
+              88.27862135542308
             ],
-            "profit_factor": 0.5062034739454094,
-            "net_usd": -995.0,
-            "expectancy_usd_per_trade": -199.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 2015.0,
+            "profit_factor": 0.6319702602230484,
+            "net_usd": -1485.0,
+            "expectancy_usd_per_trade": -106.07142857142857,
+            "trades_per_5_sessions": 3.6842105263157894,
+            "max_trade_close_drawdown_usd": 2935.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -2015.0
+            "average_loss_usd": -1008.75
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -3644,18 +3938,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 6,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37955.0,
+            "first_bar_stops_differing_from_fill_based": 27,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 37633.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -3825,15 +4161,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 163,
-        "wins": 141,
-        "win_rate_pct": 86.50306748466258,
-        "profit_factor": 1.2396138596793655,
-        "net_usd": 6950.0,
-        "trades_per_5_sessions": 4.405405405405405,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 192,
+        "wins": 164,
+        "win_rate_pct": 85.41666666666667,
+        "profit_factor": 1.153019023986766,
+        "net_usd": 5550.0,
+        "trades_per_5_sessions": 4.266666666666667,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -4178,84 +4514,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 21,
-            "wins": 16,
-            "losses": 5,
-            "win_rate_pct": 76.19047619047619,
-            "win_rate_wilson95_interval_pct": [
-              54.90882631704924,
-              89.37198697736353
-            ],
-            "profit_factor": 1.014446227929374,
-            "net_usd": 90.0,
-            "expectancy_usd_per_trade": 4.285714285714286,
-            "trades_per_5_sessions": 4.565217391304348,
-            "max_trade_close_drawdown_usd": 2850.0,
-            "average_win_usd": 395.0,
-            "average_loss_usd": -1246.0
-          },
-          "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 12,
-            "losses": 3,
-            "win_rate_pct": 80.0,
-            "win_rate_wilson95_interval_pct": [
-              54.81455128483065,
-              92.95245065301843
-            ],
-            "profit_factor": 1.3021978021978022,
-            "net_usd": 1100.0,
-            "expectancy_usd_per_trade": 73.33333333333333,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 2850.0,
-            "average_win_usd": 395.0,
-            "average_loss_usd": -1213.3333333333333
-          },
-          "later_split": {
-            "sessions": 7,
-            "trades": 6,
-            "wins": 4,
-            "losses": 2,
+            "sessions": 63,
+            "trades": 54,
+            "wins": 36,
+            "losses": 18,
             "win_rate_pct": 66.66666666666667,
             "win_rate_wilson95_interval_pct": [
-              29.999331513839202,
-              90.32285888942195
+              53.36096360112935,
+              77.75858346250743
             ],
-            "profit_factor": 0.61003861003861,
-            "net_usd": -1010.0,
-            "expectancy_usd_per_trade": -168.33333333333334,
+            "profit_factor": 0.7402394586153045,
+            "net_usd": -4990.0,
+            "expectancy_usd_per_trade": -92.4074074074074,
             "trades_per_5_sessions": 4.285714285714286,
-            "max_trade_close_drawdown_usd": 1800.0,
+            "max_trade_close_drawdown_usd": 5930.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1295.0
+            "average_loss_usd": -1067.2222222222222
+          },
+          "train": {
+            "sessions": 44,
+            "trades": 38,
+            "wins": 26,
+            "losses": 12,
+            "win_rate_pct": 68.42105263157895,
+            "win_rate_wilson95_interval_pct": [
+              52.54424010939046,
+              80.91539632440382
+            ],
+            "profit_factor": 0.7601776461880089,
+            "net_usd": -3240.0,
+            "expectancy_usd_per_trade": -85.26315789473684,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 3800.0,
+            "average_win_usd": 395.0,
+            "average_loss_usd": -1125.8333333333333
+          },
+          "later_split": {
+            "sessions": 19,
+            "trades": 16,
+            "wins": 10,
+            "losses": 6,
+            "win_rate_pct": 62.5,
+            "win_rate_wilson95_interval_pct": [
+              38.64104054550271,
+              81.51876744113636
+            ],
+            "profit_factor": 0.6929824561403509,
+            "net_usd": -1750.0,
+            "expectancy_usd_per_trade": -109.375,
+            "trades_per_5_sessions": 4.2105263157894735,
+            "max_trade_close_drawdown_usd": 3725.0,
+            "average_win_usd": 395.0,
+            "average_loss_usd": -950.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -4283,18 +4633,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 5,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37660.0,
+            "first_bar_stops_differing_from_fill_based": 25,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 35730.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -4464,15 +4856,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 174,
-        "wins": 134,
-        "win_rate_pct": 77.01149425287356,
-        "profit_factor": 1.3061351217088921,
-        "net_usd": 12325.0,
-        "trades_per_5_sessions": 4.702702702702703,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 207,
+        "wins": 154,
+        "win_rate_pct": 74.39613526570048,
+        "profit_factor": 1.1360818933132983,
+        "net_usd": 7245.0,
+        "trades_per_5_sessions": 4.6,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -4817,84 +5209,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 21,
-            "wins": 16,
-            "losses": 5,
-            "win_rate_pct": 76.19047619047619,
-            "win_rate_wilson95_interval_pct": [
-              54.90882631704924,
-              89.37198697736353
-            ],
-            "profit_factor": 0.9532428355957768,
-            "net_usd": -310.0,
-            "expectancy_usd_per_trade": -14.761904761904763,
-            "trades_per_5_sessions": 4.565217391304348,
-            "max_trade_close_drawdown_usd": 2850.0,
-            "average_win_usd": 395.0,
-            "average_loss_usd": -1326.0
-          },
-          "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 12,
-            "losses": 3,
-            "win_rate_pct": 80.0,
-            "win_rate_wilson95_interval_pct": [
-              54.81455128483065,
-              92.95245065301843
-            ],
-            "profit_factor": 1.3021978021978022,
-            "net_usd": 1100.0,
-            "expectancy_usd_per_trade": 73.33333333333333,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 2850.0,
-            "average_win_usd": 395.0,
-            "average_loss_usd": -1213.3333333333333
-          },
-          "later_split": {
-            "sessions": 7,
-            "trades": 6,
-            "wins": 4,
-            "losses": 2,
+            "sessions": 63,
+            "trades": 54,
+            "wins": 36,
+            "losses": 18,
             "win_rate_pct": 66.66666666666667,
             "win_rate_wilson95_interval_pct": [
-              29.999331513839202,
-              90.32285888942195
+              53.36096360112935,
+              77.75858346250743
             ],
-            "profit_factor": 0.5284280936454849,
-            "net_usd": -1410.0,
-            "expectancy_usd_per_trade": -235.0,
+            "profit_factor": 0.6704384724186704,
+            "net_usd": -6990.0,
+            "expectancy_usd_per_trade": -129.44444444444446,
             "trades_per_5_sessions": 4.285714285714286,
-            "max_trade_close_drawdown_usd": 2200.0,
+            "max_trade_close_drawdown_usd": 7385.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1495.0
+            "average_loss_usd": -1178.3333333333333
+          },
+          "train": {
+            "sessions": 44,
+            "trades": 38,
+            "wins": 26,
+            "losses": 12,
+            "win_rate_pct": 68.42105263157895,
+            "win_rate_wilson95_interval_pct": [
+              52.54424010939046,
+              80.91539632440382
+            ],
+            "profit_factor": 0.6681847755367599,
+            "net_usd": -5100.0,
+            "expectancy_usd_per_trade": -134.21052631578948,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 5100.0,
+            "average_win_usd": 395.0,
+            "average_loss_usd": -1280.8333333333333
+          },
+          "later_split": {
+            "sessions": 19,
+            "trades": 16,
+            "wins": 10,
+            "losses": 6,
+            "win_rate_pct": 62.5,
+            "win_rate_wilson95_interval_pct": [
+              38.64104054550271,
+              81.51876744113636
+            ],
+            "profit_factor": 0.6763698630136986,
+            "net_usd": -1890.0,
+            "expectancy_usd_per_trade": -118.125,
+            "trades_per_5_sessions": 4.2105263157894735,
+            "max_trade_close_drawdown_usd": 3865.0,
+            "average_win_usd": 395.0,
+            "average_loss_usd": -973.3333333333334
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -4922,18 +5328,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 8,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37660.0,
+            "first_bar_stops_differing_from_fill_based": 33,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 33730.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -5103,15 +5551,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 174,
-        "wins": 137,
-        "win_rate_pct": 78.73563218390805,
-        "profit_factor": 1.421734531993654,
-        "net_usd": 15950.0,
-        "trades_per_5_sessions": 4.702702702702703,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 207,
+        "wins": 157,
+        "win_rate_pct": 75.84541062801932,
+        "profit_factor": 1.1769083969465648,
+        "net_usd": 9270.0,
+        "trades_per_5_sessions": 4.6,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -5455,84 +5903,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 23,
-            "wins": 18,
-            "losses": 5,
-            "win_rate_pct": 78.26086956521739,
+            "sessions": 63,
+            "trades": 63,
+            "wins": 46,
+            "losses": 17,
+            "win_rate_pct": 73.01587301587301,
             "win_rate_wilson95_interval_pct": [
-              58.09651698373599,
-              90.33602197341379
+              60.97009078044822,
+              82.416155587684
             ],
-            "profit_factor": 0.864963503649635,
-            "net_usd": -1110.0,
-            "expectancy_usd_per_trade": -48.26086956521739,
+            "profit_factor": 0.7748400852878465,
+            "net_usd": -5280.0,
+            "expectancy_usd_per_trade": -83.80952380952381,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 3570.0,
+            "max_trade_close_drawdown_usd": 6340.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1644.0
+            "average_loss_usd": -1379.4117647058824
           },
           "train": {
-            "sessions": 16,
-            "trades": 16,
-            "wins": 13,
-            "losses": 3,
-            "win_rate_pct": 81.25,
+            "sessions": 44,
+            "trades": 44,
+            "wins": 32,
+            "losses": 12,
+            "win_rate_pct": 72.72727272727273,
             "win_rate_wilson95_interval_pct": [
-              56.991119038025865,
-              93.40840092857187
+              58.151126907548814,
+              83.65361837615663
             ],
-            "profit_factor": 1.1777522935779816,
-            "net_usd": 775.0,
-            "expectancy_usd_per_trade": 48.4375,
+            "profit_factor": 0.6998892580287929,
+            "net_usd": -5420.0,
+            "expectancy_usd_per_trade": -123.18181818181819,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 3570.0,
+            "max_trade_close_drawdown_usd": 6075.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1453.3333333333333
+            "average_loss_usd": -1505.0
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 7,
-            "wins": 5,
-            "losses": 2,
-            "win_rate_pct": 71.42857142857143,
+            "sessions": 19,
+            "trades": 19,
+            "wins": 14,
+            "losses": 5,
+            "win_rate_pct": 73.6842105263158,
             "win_rate_wilson95_interval_pct": [
-              35.89344518326193,
-              91.77810759959432
+              51.20844910218489,
+              88.19358765321748
             ],
-            "profit_factor": 0.5116580310880829,
-            "net_usd": -1885.0,
-            "expectancy_usd_per_trade": -269.2857142857143,
+            "profit_factor": 1.025974025974026,
+            "net_usd": 140.0,
+            "expectancy_usd_per_trade": 7.368421052631579,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 2675.0,
+            "max_trade_close_drawdown_usd": 2500.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1930.0
+            "average_loss_usd": -1078.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -5560,6 +6022,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -5569,9 +6073,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 5,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37265.0,
+            "first_bar_stops_differing_from_fill_based": 33,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 34365.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -5741,14 +6245,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 185,
-        "wins": 149,
-        "win_rate_pct": 80.54054054054055,
-        "profit_factor": 1.2100123355263157,
-        "net_usd": 10215.0,
+        "sessions": 225,
+        "trades": 225,
+        "wins": 177,
+        "win_rate_pct": 78.66666666666667,
+        "profit_factor": 1.0946453734147488,
+        "net_usd": 6045.0,
         "trades_per_5_sessions": 5.0,
-        "full_et_weeks": 34,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -6093,84 +6597,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 23,
-            "wins": 19,
-            "losses": 4,
-            "win_rate_pct": 82.6086956521739,
+            "sessions": 63,
+            "trades": 63,
+            "wins": 51,
+            "losses": 12,
+            "win_rate_pct": 80.95238095238095,
             "win_rate_wilson95_interval_pct": [
-              62.862352359773865,
-              93.02134643693742
+              69.59321285012545,
+              88.75380812770754
             ],
-            "profit_factor": 0.76,
-            "net_usd": -1530.0,
-            "expectancy_usd_per_trade": -66.52173913043478,
+            "profit_factor": 0.8110383536014967,
+            "net_usd": -3030.0,
+            "expectancy_usd_per_trade": -48.095238095238095,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 3850.0,
+            "max_trade_close_drawdown_usd": 4785.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1593.75
+            "average_loss_usd": -1336.25
           },
           "train": {
-            "sessions": 16,
-            "trades": 16,
-            "wins": 13,
-            "losses": 3,
-            "win_rate_pct": 81.25,
+            "sessions": 44,
+            "trades": 44,
+            "wins": 36,
+            "losses": 8,
+            "win_rate_pct": 81.81818181818181,
             "win_rate_wilson95_interval_pct": [
-              56.991119038025865,
-              93.40840092857187
+              68.03944911281533,
+              90.48719428437228
             ],
-            "profit_factor": 0.7603211009174312,
-            "net_usd": -1045.0,
-            "expectancy_usd_per_trade": -65.3125,
+            "profit_factor": 0.7846153846153846,
+            "net_usd": -2520.0,
+            "expectancy_usd_per_trade": -57.27272727272727,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 3850.0,
+            "max_trade_close_drawdown_usd": 4785.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1453.3333333333333
+            "average_loss_usd": -1462.5
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 7,
-            "wins": 6,
-            "losses": 1,
-            "win_rate_pct": 85.71428571428571,
+            "sessions": 19,
+            "trades": 19,
+            "wins": 15,
+            "losses": 4,
+            "win_rate_pct": 78.94736842105263,
             "win_rate_wilson95_interval_pct": [
-              48.68721707256811,
-              97.43203756552565
+              56.66572155618583,
+              91.49232336708376
             ],
-            "profit_factor": 0.7593052109181141,
-            "net_usd": -485.0,
-            "expectancy_usd_per_trade": -69.28571428571429,
+            "profit_factor": 0.8823529411764706,
+            "net_usd": -510.0,
+            "expectancy_usd_per_trade": -26.842105263157894,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 2015.0,
+            "max_trade_close_drawdown_usd": 2640.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -2015.0
+            "average_loss_usd": -1083.75
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -6198,6 +6716,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -6207,9 +6767,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 5,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 36775.0,
+            "first_bar_stops_differing_from_fill_based": 33,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 35585.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -6379,14 +6939,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 185,
-        "wins": 159,
-        "win_rate_pct": 85.94594594594595,
-        "profit_factor": 1.0548978795368804,
-        "net_usd": 2110.0,
+        "sessions": 225,
+        "trades": 225,
+        "wins": 191,
+        "win_rate_pct": 84.88888888888889,
+        "profit_factor": 1.0126832311051044,
+        "net_usd": 610.0,
         "trades_per_5_sessions": 5.0,
-        "full_et_weeks": 34,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -6732,84 +7292,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 19,
-            "wins": 16,
-            "losses": 3,
-            "win_rate_pct": 84.21052631578948,
+            "sessions": 63,
+            "trades": 48,
+            "wins": 35,
+            "losses": 13,
+            "win_rate_pct": 72.91666666666667,
             "win_rate_wilson95_interval_pct": [
-              62.434524729670926,
-              94.47952836146585
+              59.00303501775939,
+              83.43404237254354
             ],
-            "profit_factor": 1.3920704845814977,
-            "net_usd": 1780.0,
-            "expectancy_usd_per_trade": 93.6842105263158,
-            "trades_per_5_sessions": 4.130434782608695,
-            "max_trade_close_drawdown_usd": 2530.0,
+            "profit_factor": 0.8763866877971473,
+            "net_usd": -1950.0,
+            "expectancy_usd_per_trade": -40.625,
+            "trades_per_5_sessions": 3.8095238095238093,
+            "max_trade_close_drawdown_usd": 4395.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1513.3333333333333
+            "average_loss_usd": -1213.4615384615386
           },
           "train": {
-            "sessions": 16,
-            "trades": 14,
-            "wins": 12,
-            "losses": 2,
-            "win_rate_pct": 85.71428571428571,
+            "sessions": 44,
+            "trades": 34,
+            "wins": 26,
+            "losses": 8,
+            "win_rate_pct": 76.47058823529412,
             "win_rate_wilson95_interval_pct": [
-              60.058620503029644,
-              95.9906078728535
+              60.00386207746361,
+              87.56301446736042
             ],
-            "profit_factor": 1.6205128205128205,
-            "net_usd": 1815.0,
-            "expectancy_usd_per_trade": 129.64285714285714,
-            "trades_per_5_sessions": 4.375,
-            "max_trade_close_drawdown_usd": 2530.0,
+            "profit_factor": 0.948729792147806,
+            "net_usd": -555.0,
+            "expectancy_usd_per_trade": -16.323529411764707,
+            "trades_per_5_sessions": 3.8636363636363638,
+            "max_trade_close_drawdown_usd": 3480.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1462.5
+            "average_loss_usd": -1353.125
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 4,
-            "losses": 1,
-            "win_rate_pct": 80.0,
+            "sessions": 19,
+            "trades": 14,
+            "wins": 9,
+            "losses": 5,
+            "win_rate_pct": 64.28571428571429,
             "win_rate_wilson95_interval_pct": [
-              37.55346297625253,
-              96.37758913675698
+              38.7644231039074,
+              83.65526824644587
             ],
-            "profit_factor": 0.978328173374613,
-            "net_usd": -35.0,
-            "expectancy_usd_per_trade": -7.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 1615.0,
+            "profit_factor": 0.7181818181818181,
+            "net_usd": -1395.0,
+            "expectancy_usd_per_trade": -99.64285714285714,
+            "trades_per_5_sessions": 3.6842105263157894,
+            "max_trade_close_drawdown_usd": 2975.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1615.0
+            "average_loss_usd": -990.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -6837,18 +7411,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 3,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 38305.0,
+            "first_bar_stops_differing_from_fill_based": 19,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 36960.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -7018,15 +7634,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 163,
-        "wins": 129,
-        "win_rate_pct": 79.14110429447852,
-        "profit_factor": 1.394690023265362,
-        "net_usd": 14420.0,
-        "trades_per_5_sessions": 4.405405405405405,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 192,
+        "wins": 148,
+        "win_rate_pct": 77.08333333333333,
+        "profit_factor": 1.2237806154490265,
+        "net_usd": 10690.0,
+        "trades_per_5_sessions": 4.266666666666667,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -7371,84 +7987,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 19,
-            "wins": 16,
-            "losses": 3,
-            "win_rate_pct": 84.21052631578948,
+            "sessions": 63,
+            "trades": 48,
+            "wins": 35,
+            "losses": 13,
+            "win_rate_pct": 72.91666666666667,
             "win_rate_wilson95_interval_pct": [
-              62.434524729670926,
-              94.47952836146585
+              59.00303501775939,
+              83.43404237254354
             ],
-            "profit_factor": 1.2793522267206479,
-            "net_usd": 1380.0,
-            "expectancy_usd_per_trade": 72.63157894736842,
-            "trades_per_5_sessions": 4.130434782608695,
-            "max_trade_close_drawdown_usd": 2530.0,
+            "profit_factor": 0.7777777777777778,
+            "net_usd": -3950.0,
+            "expectancy_usd_per_trade": -82.29166666666667,
+            "trades_per_5_sessions": 3.8095238095238093,
+            "max_trade_close_drawdown_usd": 5595.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1646.6666666666667
+            "average_loss_usd": -1367.3076923076924
           },
           "train": {
-            "sessions": 16,
-            "trades": 14,
-            "wins": 12,
-            "losses": 2,
-            "win_rate_pct": 85.71428571428571,
+            "sessions": 44,
+            "trades": 34,
+            "wins": 26,
+            "losses": 8,
+            "win_rate_pct": 76.47058823529412,
             "win_rate_wilson95_interval_pct": [
-              60.058620503029644,
-              95.9906078728535
+              60.00386207746361,
+              87.56301446736042
             ],
-            "profit_factor": 1.6205128205128205,
-            "net_usd": 1815.0,
-            "expectancy_usd_per_trade": 129.64285714285714,
-            "trades_per_5_sessions": 4.375,
-            "max_trade_close_drawdown_usd": 2530.0,
+            "profit_factor": 0.8096176586519511,
+            "net_usd": -2415.0,
+            "expectancy_usd_per_trade": -71.02941176470588,
+            "trades_per_5_sessions": 3.8636363636363638,
+            "max_trade_close_drawdown_usd": 4280.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -1462.5
+            "average_loss_usd": -1585.625
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 4,
-            "losses": 1,
-            "win_rate_pct": 80.0,
+            "sessions": 19,
+            "trades": 14,
+            "wins": 9,
+            "losses": 5,
+            "win_rate_pct": 64.28571428571429,
             "win_rate_wilson95_interval_pct": [
-              37.55346297625253,
-              96.37758913675698
+              38.7644231039074,
+              83.65526824644587
             ],
-            "profit_factor": 0.7841191066997518,
-            "net_usd": -435.0,
-            "expectancy_usd_per_trade": -87.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 2015.0,
+            "profit_factor": 0.6984282907662083,
+            "net_usd": -1535.0,
+            "expectancy_usd_per_trade": -109.64285714285714,
+            "trades_per_5_sessions": 3.6842105263157894,
+            "max_trade_close_drawdown_usd": 3115.0,
             "average_win_usd": 395.0,
-            "average_loss_usd": -2015.0
+            "average_loss_usd": -1018.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -7476,18 +8106,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 6,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 38305.0,
+            "first_bar_stops_differing_from_fill_based": 27,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 36160.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -7657,15 +8329,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 163,
-        "wins": 132,
-        "win_rate_pct": 80.98159509202453,
-        "profit_factor": 1.5292564892212934,
-        "net_usd": 18045.0,
-        "trades_per_5_sessions": 4.405405405405405,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 192,
+        "wins": 151,
+        "win_rate_pct": 78.64583333333333,
+        "profit_factor": 1.2709354357553804,
+        "net_usd": 12715.0,
+        "trades_per_5_sessions": 4.266666666666667,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -8010,84 +8682,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 25,
-            "wins": 17,
-            "losses": 8,
-            "win_rate_pct": 68.0,
+            "sessions": 63,
+            "trades": 70,
+            "wins": 51,
+            "losses": 19,
+            "win_rate_pct": 72.85714285714286,
             "win_rate_wilson95_interval_pct": [
-              48.410269273102244,
-              82.79480969309202
+              61.45568826371893,
+              81.88040031181171
             ],
-            "profit_factor": 0.4328507239141288,
-            "net_usd": -5680.0,
-            "expectancy_usd_per_trade": -227.2,
-            "trades_per_5_sessions": 5.434782608695652,
-            "max_trade_close_drawdown_usd": 6405.0,
+            "profit_factor": 0.5977936106642151,
+            "net_usd": -8750.0,
+            "expectancy_usd_per_trade": -125.0,
+            "trades_per_5_sessions": 5.555555555555555,
+            "max_trade_close_drawdown_usd": 9005.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1251.875
+            "average_loss_usd": -1145.0
           },
           "train": {
-            "sessions": 16,
-            "trades": 18,
-            "wins": 12,
-            "losses": 6,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 44,
+            "trades": 51,
+            "wins": 38,
+            "losses": 13,
+            "win_rate_pct": 74.50980392156863,
             "win_rate_wilson95_interval_pct": [
-              43.7494672959451,
-              83.7212252491663
+              61.13171816155626,
+              84.4542318434177
             ],
-            "profit_factor": 0.4121212121212121,
-            "net_usd": -4365.0,
-            "expectancy_usd_per_trade": -242.5,
-            "trades_per_5_sessions": 5.625,
-            "max_trade_close_drawdown_usd": 6405.0,
+            "profit_factor": 0.6302439024390244,
+            "net_usd": -5685.0,
+            "expectancy_usd_per_trade": -111.47058823529412,
+            "trades_per_5_sessions": 5.795454545454546,
+            "max_trade_close_drawdown_usd": 6955.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1237.5
+            "average_loss_usd": -1182.6923076923076
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 7,
-            "wins": 5,
-            "losses": 2,
-            "win_rate_pct": 71.42857142857143,
+            "sessions": 19,
+            "trades": 19,
+            "wins": 13,
+            "losses": 6,
+            "win_rate_pct": 68.42105263157895,
             "win_rate_wilson95_interval_pct": [
-              35.89344518326193,
-              91.77810759959432
+              46.01040767532748,
+              84.63562091220773
             ],
-            "profit_factor": 0.4922779922779923,
-            "net_usd": -1315.0,
-            "expectancy_usd_per_trade": -187.85714285714286,
+            "profit_factor": 0.5195924764890282,
+            "net_usd": -3065.0,
+            "expectancy_usd_per_trade": -161.31578947368422,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 1825.0,
+            "max_trade_close_drawdown_usd": 4085.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1295.0
+            "average_loss_usd": -1063.3333333333333
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -8115,6 +8801,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -8124,9 +8852,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 7,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 34203.5,
+            "first_bar_stops_differing_from_fill_based": 34,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 32239.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -8296,14 +9024,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 189,
-        "wins": 157,
-        "win_rate_pct": 83.06878306878306,
-        "profit_factor": 1.1178277258132068,
-        "net_usd": 4220.0,
-        "trades_per_5_sessions": 5.108108108108108,
-        "full_et_weeks": 34,
+        "sessions": 225,
+        "trades": 234,
+        "wins": 191,
+        "win_rate_pct": 81.62393162393163,
+        "profit_factor": 1.0241825254967931,
+        "net_usd": 1150.0,
+        "trades_per_5_sessions": 5.2,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -8649,84 +9377,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 25,
-            "wins": 17,
-            "losses": 8,
-            "win_rate_pct": 68.0,
+            "sessions": 63,
+            "trades": 70,
+            "wins": 51,
+            "losses": 19,
+            "win_rate_pct": 72.85714285714286,
             "win_rate_wilson95_interval_pct": [
-              48.410269273102244,
-              82.79480969309202
+              61.45568826371893,
+              81.88040031181171
             ],
-            "profit_factor": 0.3732242789496341,
-            "net_usd": -7280.0,
-            "expectancy_usd_per_trade": -291.2,
-            "trades_per_5_sessions": 5.434782608695652,
-            "max_trade_close_drawdown_usd": 7790.0,
+            "profit_factor": 0.5397385349657605,
+            "net_usd": -11090.0,
+            "expectancy_usd_per_trade": -158.42857142857142,
+            "trades_per_5_sessions": 5.555555555555555,
+            "max_trade_close_drawdown_usd": 11345.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1451.875
+            "average_loss_usd": -1268.157894736842
           },
           "train": {
-            "sessions": 16,
-            "trades": 18,
-            "wins": 12,
-            "losses": 6,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 44,
+            "trades": 51,
+            "wins": 38,
+            "losses": 13,
+            "win_rate_pct": 74.50980392156863,
             "win_rate_wilson95_interval_pct": [
-              43.7494672959451,
-              83.7212252491663
+              61.13171816155626,
+              84.4542318434177
             ],
-            "profit_factor": 0.35478260869565215,
-            "net_usd": -5565.0,
-            "expectancy_usd_per_trade": -309.1666666666667,
-            "trades_per_5_sessions": 5.625,
-            "max_trade_close_drawdown_usd": 7605.0,
+            "profit_factor": 0.5518223234624146,
+            "net_usd": -7870.0,
+            "expectancy_usd_per_trade": -154.31372549019608,
+            "trades_per_5_sessions": 5.795454545454546,
+            "max_trade_close_drawdown_usd": 8730.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1437.5
+            "average_loss_usd": -1350.7692307692307
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 7,
-            "wins": 5,
-            "losses": 2,
-            "win_rate_pct": 71.42857142857143,
+            "sessions": 19,
+            "trades": 19,
+            "wins": 13,
+            "losses": 6,
+            "win_rate_pct": 68.42105263157895,
             "win_rate_wilson95_interval_pct": [
-              35.89344518326193,
-              91.77810759959432
+              46.01040767532748,
+              84.63562091220773
             ],
-            "profit_factor": 0.42642140468227424,
-            "net_usd": -1715.0,
-            "expectancy_usd_per_trade": -245.0,
+            "profit_factor": 0.5072685539403213,
+            "net_usd": -3220.0,
+            "expectancy_usd_per_trade": -169.47368421052633,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 2225.0,
+            "max_trade_close_drawdown_usd": 4240.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1495.0
+            "average_loss_usd": -1089.1666666666667
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -8754,6 +9496,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 7
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -8763,9 +9547,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 9,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 33003.5,
+            "first_bar_stops_differing_from_fill_based": 42,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 29899.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -8935,14 +9719,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 189,
-        "wins": 159,
-        "win_rate_pct": 84.12698412698413,
-        "profit_factor": 1.108695652173913,
-        "net_usd": 3975.0,
-        "trades_per_5_sessions": 5.108108108108108,
-        "full_et_weeks": 34,
+        "sessions": 225,
+        "trades": 234,
+        "wins": 193,
+        "win_rate_pct": 82.47863247863248,
+        "profit_factor": 1.0033639143730886,
+        "net_usd": 165.0,
+        "trades_per_5_sessions": 5.2,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -9289,84 +10073,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 22,
-            "wins": 15,
-            "losses": 7,
-            "win_rate_pct": 68.18181818181819,
+            "sessions": 63,
+            "trades": 55,
+            "wins": 38,
+            "losses": 17,
+            "win_rate_pct": 69.0909090909091,
             "win_rate_wilson95_interval_pct": [
-              47.318597741042744,
-              83.63940681864375
+              55.971409842464084,
+              79.71771211488353
             ],
-            "profit_factor": 0.744888023369036,
-            "net_usd": -1310.0,
-            "expectancy_usd_per_trade": -59.54545454545455,
-            "trades_per_5_sessions": 4.782608695652174,
-            "max_trade_close_drawdown_usd": 2485.0,
+            "profit_factor": 0.7485515643105446,
+            "net_usd": -3255.0,
+            "expectancy_usd_per_trade": -59.18181818181818,
+            "trades_per_5_sessions": 4.365079365079365,
+            "max_trade_close_drawdown_usd": 4150.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -733.5714285714286
+            "average_loss_usd": -761.4705882352941
           },
           "train": {
-            "sessions": 16,
-            "trades": 17,
-            "wins": 12,
-            "losses": 5,
-            "win_rate_pct": 70.58823529411765,
+            "sessions": 44,
+            "trades": 40,
+            "wins": 30,
+            "losses": 10,
+            "win_rate_pct": 75.0,
             "win_rate_wilson95_interval_pct": [
-              46.86688993346016,
-              86.72001038970478
+              59.806038579231966,
+              85.8128813609037
             ],
-            "profit_factor": 0.8730385164051355,
-            "net_usd": -445.0,
-            "expectancy_usd_per_trade": -26.176470588235293,
-            "trades_per_5_sessions": 5.3125,
-            "max_trade_close_drawdown_usd": 2485.0,
+            "profit_factor": 0.9839228295819936,
+            "net_usd": -125.0,
+            "expectancy_usd_per_trade": -3.125,
+            "trades_per_5_sessions": 4.545454545454546,
+            "max_trade_close_drawdown_usd": 2670.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -701.0
+            "average_loss_usd": -777.5
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 3,
-            "losses": 2,
-            "win_rate_pct": 60.0,
+            "sessions": 19,
+            "trades": 15,
+            "wins": 8,
+            "losses": 7,
+            "win_rate_pct": 53.333333333333336,
             "win_rate_wilson95_interval_pct": [
-              23.07242812760128,
-              88.2379225767352
+              30.116980025498396,
+              75.19046463426261
             ],
-            "profit_factor": 0.46932515337423314,
-            "net_usd": -865.0,
-            "expectancy_usd_per_trade": -173.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 1120.0,
+            "profit_factor": 0.3945841392649903,
+            "net_usd": -3130.0,
+            "expectancy_usd_per_trade": -208.66666666666666,
+            "trades_per_5_sessions": 3.9473684210526314,
+            "max_trade_close_drawdown_usd": 4150.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -815.0
+            "average_loss_usd": -738.5714285714286
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -9394,18 +10192,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 3,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 38123.5,
+            "first_bar_stops_differing_from_fill_based": 7,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 37683.5,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -9575,15 +10415,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 170,
-        "wins": 129,
-        "win_rate_pct": 75.88235294117646,
-        "profit_factor": 1.0716729108975402,
-        "net_usd": 2200.0,
-        "trades_per_5_sessions": 4.594594594594595,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 203,
+        "wins": 152,
+        "win_rate_pct": 74.8768472906404,
+        "profit_factor": 1.0066225165562914,
+        "net_usd": 255.0,
+        "trades_per_5_sessions": 4.511111111111111,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -9928,84 +10768,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 22,
-            "wins": 15,
-            "losses": 7,
-            "win_rate_pct": 68.18181818181819,
+            "sessions": 63,
+            "trades": 55,
+            "wins": 40,
+            "losses": 15,
+            "win_rate_pct": 72.72727272727273,
             "win_rate_wilson95_interval_pct": [
-              47.318597741042744,
-              83.63940681864375
+              59.76780188832919,
+              82.71924806089416
             ],
-            "profit_factor": 0.4240576496674058,
-            "net_usd": -5195.0,
-            "expectancy_usd_per_trade": -236.13636363636363,
-            "trades_per_5_sessions": 4.782608695652174,
-            "max_trade_close_drawdown_usd": 5450.0,
+            "profit_factor": 0.5451630144307856,
+            "net_usd": -8510.0,
+            "expectancy_usd_per_trade": -154.72727272727272,
+            "trades_per_5_sessions": 4.365079365079365,
+            "max_trade_close_drawdown_usd": 8765.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1288.5714285714287
+            "average_loss_usd": -1247.3333333333333
           },
           "train": {
-            "sessions": 16,
-            "trades": 17,
-            "wins": 12,
-            "losses": 5,
-            "win_rate_pct": 70.58823529411765,
+            "sessions": 44,
+            "trades": 40,
+            "wins": 31,
+            "losses": 9,
+            "win_rate_pct": 77.5,
             "win_rate_wilson95_interval_pct": [
-              46.86688993346016,
-              86.72001038970478
+              62.496903257689986,
+              87.68390867645927
             ],
-            "profit_factor": 0.5074626865671642,
-            "net_usd": -2970.0,
-            "expectancy_usd_per_trade": -174.7058823529412,
-            "trades_per_5_sessions": 5.3125,
-            "max_trade_close_drawdown_usd": 5010.0,
+            "profit_factor": 0.636986301369863,
+            "net_usd": -4505.0,
+            "expectancy_usd_per_trade": -112.625,
+            "trades_per_5_sessions": 4.545454545454546,
+            "max_trade_close_drawdown_usd": 6035.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1206.0
+            "average_loss_usd": -1378.888888888889
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 3,
-            "losses": 2,
+            "sessions": 19,
+            "trades": 15,
+            "wins": 9,
+            "losses": 6,
             "win_rate_pct": 60.0,
             "win_rate_wilson95_interval_pct": [
-              23.07242812760128,
-              88.2379225767352
+              35.7468301206246,
+              80.17550385865842
             ],
-            "profit_factor": 0.25585284280936454,
-            "net_usd": -2225.0,
-            "expectancy_usd_per_trade": -445.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 2480.0,
+            "profit_factor": 0.36428571428571427,
+            "net_usd": -4005.0,
+            "expectancy_usd_per_trade": -267.0,
+            "trades_per_5_sessions": 3.9473684210526314,
+            "max_trade_close_drawdown_usd": 5025.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1495.0
+            "average_loss_usd": -1050.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -10033,18 +10887,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 10,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 35598.5,
+            "first_bar_stops_differing_from_fill_based": 34,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 32479.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -10214,15 +11110,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 175,
-        "wins": 151,
-        "win_rate_pct": 86.28571428571429,
-        "profit_factor": 1.6168381272307368,
-        "net_usd": 14690.0,
-        "trades_per_5_sessions": 4.72972972972973,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 208,
+        "wins": 176,
+        "win_rate_pct": 84.61538461538461,
+        "profit_factor": 1.339501566930309,
+        "net_usd": 11375.0,
+        "trades_per_5_sessions": 4.622222222222222,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 1
@@ -10568,84 +11464,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 21,
-            "wins": 16,
-            "losses": 5,
-            "win_rate_pct": 76.19047619047619,
+            "sessions": 63,
+            "trades": 54,
+            "wins": 39,
+            "losses": 15,
+            "win_rate_pct": 72.22222222222223,
             "win_rate_wilson95_interval_pct": [
-              54.90882631704924,
-              89.37198697736353
+              59.109557071204755,
+              82.38317234697763
             ],
-            "profit_factor": 0.6548956661316212,
-            "net_usd": -2150.0,
-            "expectancy_usd_per_trade": -102.38095238095238,
-            "trades_per_5_sessions": 4.565217391304348,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.620980330939744,
+            "net_usd": -6070.0,
+            "expectancy_usd_per_trade": -112.4074074074074,
+            "trades_per_5_sessions": 4.285714285714286,
+            "max_trade_close_drawdown_usd": 6790.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1246.0
+            "average_loss_usd": -1067.6666666666667
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 12,
-            "losses": 3,
-            "win_rate_pct": 80.0,
+            "sessions": 44,
+            "trades": 38,
+            "wins": 28,
+            "losses": 10,
+            "win_rate_pct": 73.6842105263158,
             "win_rate_wilson95_interval_pct": [
-              54.81455128483065,
-              92.95245065301843
+              57.99115381253364,
+              85.02837874520186
             ],
-            "profit_factor": 0.8406593406593407,
-            "net_usd": -580.0,
-            "expectancy_usd_per_trade": -38.666666666666664,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.6279683377308707,
+            "net_usd": -4230.0,
+            "expectancy_usd_per_trade": -111.3157894736842,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 4265.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1213.3333333333333
+            "average_loss_usd": -1137.0
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 6,
-            "wins": 4,
-            "losses": 2,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 19,
+            "trades": 16,
+            "wins": 11,
+            "losses": 5,
+            "win_rate_pct": 68.75,
             "win_rate_wilson95_interval_pct": [
-              29.999331513839202,
-              90.32285888942195
+              44.40435583474066,
+              85.83535614521796
             ],
-            "profit_factor": 0.3938223938223938,
-            "net_usd": -1570.0,
-            "expectancy_usd_per_trade": -261.6666666666667,
-            "trades_per_5_sessions": 4.285714285714286,
-            "max_trade_close_drawdown_usd": 2080.0,
+            "profit_factor": 0.6038751345532831,
+            "net_usd": -1840.0,
+            "expectancy_usd_per_trade": -115.0,
+            "trades_per_5_sessions": 4.2105263157894735,
+            "max_trade_close_drawdown_usd": 3545.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1295.0
+            "average_loss_usd": -929.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -10673,18 +11583,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 5,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37297.0,
+            "first_bar_stops_differing_from_fill_based": 25,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 34040.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -10854,15 +11806,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 172,
-        "wins": 142,
-        "win_rate_pct": 82.55813953488372,
-        "profit_factor": 1.0659405357668532,
-        "net_usd": 2240.0,
-        "trades_per_5_sessions": 4.648648648648648,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 205,
+        "wins": 165,
+        "win_rate_pct": 80.48780487804878,
+        "profit_factor": 0.9616043880699349,
+        "net_usd": -1680.0,
+        "trades_per_5_sessions": 4.555555555555555,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -11208,84 +12160,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 21,
-            "wins": 16,
-            "losses": 5,
-            "win_rate_pct": 76.19047619047619,
+            "sessions": 63,
+            "trades": 54,
+            "wins": 40,
+            "losses": 14,
+            "win_rate_pct": 74.07407407407408,
             "win_rate_wilson95_interval_pct": [
-              54.90882631704924,
-              89.37198697736353
+              61.06910949571832,
+              83.88134737397927
             ],
-            "profit_factor": 0.6153846153846154,
-            "net_usd": -2550.0,
-            "expectancy_usd_per_trade": -121.42857142857143,
-            "trades_per_5_sessions": 4.565217391304348,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.6521739130434783,
+            "net_usd": -5440.0,
+            "expectancy_usd_per_trade": -100.74074074074075,
+            "trades_per_5_sessions": 4.285714285714286,
+            "max_trade_close_drawdown_usd": 6125.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1326.0
+            "average_loss_usd": -1117.142857142857
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 12,
-            "losses": 3,
-            "win_rate_pct": 80.0,
+            "sessions": 44,
+            "trades": 38,
+            "wins": 29,
+            "losses": 9,
+            "win_rate_pct": 76.3157894736842,
             "win_rate_wilson95_interval_pct": [
-              54.81455128483065,
-              92.95245065301843
+              60.7931876367602,
+              87.00629298294591
             ],
-            "profit_factor": 0.8406593406593407,
-            "net_usd": -580.0,
-            "expectancy_usd_per_trade": -38.666666666666664,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 3130.0,
+            "profit_factor": 0.6812528788576693,
+            "net_usd": -3460.0,
+            "expectancy_usd_per_trade": -91.05263157894737,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 4380.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1213.3333333333333
+            "average_loss_usd": -1206.111111111111
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 6,
-            "wins": 4,
-            "losses": 2,
-            "win_rate_pct": 66.66666666666667,
+            "sessions": 19,
+            "trades": 16,
+            "wins": 11,
+            "losses": 5,
+            "win_rate_pct": 68.75,
             "win_rate_wilson95_interval_pct": [
-              29.999331513839202,
-              90.32285888942195
+              44.40435583474066,
+              85.83535614521796
             ],
-            "profit_factor": 0.3411371237458194,
-            "net_usd": -1970.0,
-            "expectancy_usd_per_trade": -328.3333333333333,
-            "trades_per_5_sessions": 4.285714285714286,
-            "max_trade_close_drawdown_usd": 2480.0,
+            "profit_factor": 0.5862068965517241,
+            "net_usd": -1980.0,
+            "expectancy_usd_per_trade": -123.75,
+            "trades_per_5_sessions": 4.2105263157894735,
+            "max_trade_close_drawdown_usd": 3685.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1495.0
+            "average_loss_usd": -957.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -11313,18 +12279,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 8,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 37297.0,
+            "first_bar_stops_differing_from_fill_based": 33,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 34670.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -11494,15 +12502,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 172,
-        "wins": 145,
-        "win_rate_pct": 84.30232558139535,
-        "profit_factor": 1.1726926736441485,
-        "net_usd": 5445.0,
-        "trades_per_5_sessions": 4.648648648648648,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 205,
+        "wins": 169,
+        "win_rate_pct": 82.4390243902439,
+        "profit_factor": 1.0630241736556487,
+        "net_usd": 2555.0,
+        "trades_per_5_sessions": 4.555555555555555,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 0
@@ -11848,84 +12856,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 20,
-            "wins": 15,
-            "losses": 5,
-            "win_rate_pct": 75.0,
+            "sessions": 63,
+            "trades": 56,
+            "wins": 39,
+            "losses": 17,
+            "win_rate_pct": 69.64285714285714,
             "win_rate_wilson95_interval_pct": [
-              53.1299122381256,
-              88.81382985923342
+              56.66413471427517,
+              80.09967491463055
             ],
-            "profit_factor": 0.6477561388653683,
-            "net_usd": -2080.0,
-            "expectancy_usd_per_trade": -104.0,
-            "trades_per_5_sessions": 4.3478260869565215,
-            "max_trade_close_drawdown_usd": 4035.0,
+            "profit_factor": 0.5695876288659794,
+            "net_usd": -7515.0,
+            "expectancy_usd_per_trade": -134.19642857142858,
+            "trades_per_5_sessions": 4.444444444444445,
+            "max_trade_close_drawdown_usd": 7770.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1181.0
+            "average_loss_usd": -1027.0588235294117
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 11,
-            "losses": 4,
-            "win_rate_pct": 73.33333333333333,
+            "sessions": 44,
+            "trades": 38,
+            "wins": 27,
+            "losses": 11,
+            "win_rate_pct": 71.05263157894737,
             "win_rate_wilson95_interval_pct": [
-              48.04956594401943,
-              89.10254667430762
+              55.242862324247945,
+              82.99672217151694
             ],
-            "profit_factor": 0.6538461538461539,
-            "net_usd": -1485.0,
-            "expectancy_usd_per_trade": -99.0,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 4035.0,
+            "profit_factor": 0.6141837644959858,
+            "net_usd": -4325.0,
+            "expectancy_usd_per_trade": -113.8157894736842,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 4325.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1072.5
+            "average_loss_usd": -1019.0909090909091
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 4,
-            "losses": 1,
-            "win_rate_pct": 80.0,
+            "sessions": 19,
+            "trades": 18,
+            "wins": 12,
+            "losses": 6,
+            "win_rate_pct": 66.66666666666667,
             "win_rate_wilson95_interval_pct": [
-              37.55346297625253,
-              96.37758913675698
+              43.7494672959451,
+              83.7212252491663
             ],
-            "profit_factor": 0.631578947368421,
-            "net_usd": -595.0,
-            "expectancy_usd_per_trade": -119.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 1615.0,
+            "profit_factor": 0.4896,
+            "net_usd": -3190.0,
+            "expectancy_usd_per_trade": -177.22222222222223,
+            "trades_per_5_sessions": 4.7368421052631575,
+            "max_trade_close_drawdown_usd": 4465.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1615.0
+            "average_loss_usd": -1041.6666666666667
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -11953,6 +12975,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -11962,9 +13026,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 4,
-            "max_estimated_entry_margin_usd": 60470.5,
-            "min_estimated_entry_margin_headroom_usd": 36392.0,
+            "first_bar_stops_differing_from_fill_based": 27,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 33469.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -12134,14 +13198,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 176,
-        "wins": 143,
-        "win_rate_pct": 81.25,
-        "profit_factor": 1.0316876503041448,
-        "net_usd": 1120.0,
-        "trades_per_5_sessions": 4.756756756756757,
-        "full_et_weeks": 34,
+        "sessions": 225,
+        "trades": 212,
+        "wins": 167,
+        "win_rate_pct": 78.77358490566037,
+        "profit_factor": 0.9079957356076759,
+        "net_usd": -4315.0,
+        "trades_per_5_sessions": 4.711111111111111,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
@@ -12488,84 +13552,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 20,
-            "wins": 15,
-            "losses": 5,
-            "win_rate_pct": 75.0,
+            "sessions": 63,
+            "trades": 56,
+            "wins": 41,
+            "losses": 15,
+            "win_rate_pct": 73.21428571428571,
             "win_rate_wilson95_interval_pct": [
-              53.1299122381256,
-              88.81382985923342
+              60.40544407084484,
+              83.04269458149828
             ],
-            "profit_factor": 0.6066613798572561,
-            "net_usd": -2480.0,
-            "expectancy_usd_per_trade": -124.0,
-            "trades_per_5_sessions": 4.3478260869565215,
-            "max_trade_close_drawdown_usd": 4035.0,
+            "profit_factor": 0.6956087824351297,
+            "net_usd": -4575.0,
+            "expectancy_usd_per_trade": -81.69642857142857,
+            "trades_per_5_sessions": 4.444444444444445,
+            "max_trade_close_drawdown_usd": 4830.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1261.0
+            "average_loss_usd": -1002.0
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 11,
-            "losses": 4,
-            "win_rate_pct": 73.33333333333333,
+            "sessions": 44,
+            "trades": 38,
+            "wins": 28,
+            "losses": 10,
+            "win_rate_pct": 73.6842105263158,
             "win_rate_wilson95_interval_pct": [
-              48.04956594401943,
-              89.10254667430762
+              57.99115381253364,
+              85.02837874520186
             ],
-            "profit_factor": 0.6538461538461539,
-            "net_usd": -1485.0,
-            "expectancy_usd_per_trade": -99.0,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 4035.0,
+            "profit_factor": 0.6868686868686869,
+            "net_usd": -3255.0,
+            "expectancy_usd_per_trade": -85.65789473684211,
+            "trades_per_5_sessions": 4.318181818181818,
+            "max_trade_close_drawdown_usd": 4245.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1072.5
+            "average_loss_usd": -1039.5
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 4,
-            "losses": 1,
-            "win_rate_pct": 80.0,
+            "sessions": 19,
+            "trades": 18,
+            "wins": 13,
+            "losses": 5,
+            "win_rate_pct": 72.22222222222223,
             "win_rate_wilson95_interval_pct": [
-              37.55346297625253,
-              96.37758913675698
+              49.12734343970254,
+              87.500246620446
             ],
-            "profit_factor": 0.5062034739454094,
-            "net_usd": -995.0,
-            "expectancy_usd_per_trade": -199.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 2015.0,
+            "profit_factor": 0.7152103559870551,
+            "net_usd": -1320.0,
+            "expectancy_usd_per_trade": -73.33333333333333,
+            "trades_per_5_sessions": 4.7368421052631575,
+            "max_trade_close_drawdown_usd": 3105.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -2015.0
+            "average_loss_usd": -927.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -12593,6 +13671,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 6
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -12602,9 +13722,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 10,
-            "max_estimated_entry_margin_usd": 60470.5,
-            "min_estimated_entry_margin_headroom_usd": 36392.0,
+            "first_bar_stops_differing_from_fill_based": 35,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 35508.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -12774,14 +13894,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 176,
-        "wins": 145,
-        "win_rate_pct": 82.38636363636364,
-        "profit_factor": 1.0712733594089525,
-        "net_usd": 2460.0,
-        "trades_per_5_sessions": 4.756756756756757,
-        "full_et_weeks": 34,
+        "sessions": 225,
+        "trades": 212,
+        "wins": 171,
+        "win_rate_pct": 80.66037735849056,
+        "profit_factor": 1.0084412580943571,
+        "net_usd": 365.0,
+        "trades_per_5_sessions": 4.711111111111111,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
@@ -13124,84 +14244,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 1,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 23,
-            "wins": 16,
-            "losses": 7,
-            "win_rate_pct": 69.56521739130434,
+            "sessions": 63,
+            "trades": 63,
+            "wins": 52,
+            "losses": 11,
+            "win_rate_pct": 82.53968253968254,
             "win_rate_wilson95_interval_pct": [
-              49.134243731240794,
-              84.39597554678598
+              71.37857247924102,
+              89.96060342053211
             ],
-            "profit_factor": 0.3330612244897959,
-            "net_usd": -8170.0,
-            "expectancy_usd_per_trade": -355.2173913043478,
+            "profit_factor": 0.8162511542012927,
+            "net_usd": -2985.0,
+            "expectancy_usd_per_trade": -47.38095238095238,
             "trades_per_5_sessions": 5.0,
             "max_trade_close_drawdown_usd": 9460.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1750.0
+            "average_loss_usd": -1476.8181818181818
           },
           "train": {
-            "sessions": 16,
-            "trades": 16,
-            "wins": 11,
-            "losses": 5,
-            "win_rate_pct": 68.75,
+            "sessions": 44,
+            "trades": 44,
+            "wins": 35,
+            "losses": 9,
+            "win_rate_pct": 79.54545454545455,
             "win_rate_wilson95_interval_pct": [
-              44.40435583474066,
-              85.83535614521796
+              65.49942193889834,
+              88.84674692991871
             ],
-            "profit_factor": 0.3261627906976744,
-            "net_usd": -5795.0,
-            "expectancy_usd_per_trade": -362.1875,
+            "profit_factor": 0.5877510701350016,
+            "net_usd": -6260.0,
+            "expectancy_usd_per_trade": -142.27272727272728,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 7340.0,
+            "max_trade_close_drawdown_usd": 9460.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1720.0
+            "average_loss_usd": -1687.2222222222222
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 7,
-            "wins": 5,
+            "sessions": 19,
+            "trades": 19,
+            "wins": 17,
             "losses": 2,
-            "win_rate_pct": 71.42857142857143,
+            "win_rate_pct": 89.47368421052632,
             "win_rate_wilson95_interval_pct": [
-              35.89344518326193,
-              91.77810759959432
+              68.60591728889099,
+              97.064143970113
             ],
-            "profit_factor": 0.3493150684931507,
-            "net_usd": -2375.0,
-            "expectancy_usd_per_trade": -339.2857142857143,
+            "profit_factor": 4.089622641509434,
+            "net_usd": 3275.0,
+            "expectancy_usd_per_trade": 172.3684210526316,
             "trades_per_5_sessions": 5.0,
-            "max_trade_close_drawdown_usd": 3395.0,
+            "max_trade_close_drawdown_usd": 685.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1825.0
+            "average_loss_usd": -530.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -13229,6 +14363,48 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
             }
           ],
           "full_et_weeks_below_three_trades": 0,
@@ -13238,9 +14414,9 @@
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 10,
-            "max_estimated_entry_margin_usd": 60487.0,
-            "min_estimated_entry_margin_headroom_usd": 34364.0,
+            "first_bar_stops_differing_from_fill_based": 31,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 31905.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -13410,14 +14586,14 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 185,
-        "wins": 159,
-        "win_rate_pct": 85.94594594594595,
-        "profit_factor": 0.9769879518072289,
-        "net_usd": -955.0,
+        "sessions": 225,
+        "trades": 225,
+        "wins": 195,
+        "win_rate_pct": 86.66666666666667,
+        "profit_factor": 1.0929772502472799,
+        "net_usd": 4230.0,
         "trades_per_5_sessions": 5.0,
-        "full_et_weeks": 34,
+        "full_et_weeks": 42,
         "weeks_below_three_trades": 0,
         "continuous_drawdown_reported": false
       },
@@ -13764,84 +14940,98 @@
             "pending_order_at_end": false
           }
         },
-        "NQU6_JUL_2026": {
+        "NQU6_Q3_2026": {
           "source": {
             "provider": "Massive futures aggregates",
             "endpoint": "/futures/v1/aggs/{ticker}",
             "interval": "1min",
             "contract": "NQU6",
-            "source_file": "/workspace/nq_validation_data/nqu6_july_2026_1m.csv",
-            "source_file_sha256": "57a6b4fa62a235a47a2f22d1196ce6d370338b9b62c38c28ef729ba4b827d793",
-            "rows_for_contract": 31379,
-            "session_end_date_start": "2026-07-01",
-            "session_end_date_end": "2026-07-31",
-            "first_bar_utc": "2026-07-01T00:00:00+00:00",
-            "last_bar_utc": "2026-07-31T20:59:00+00:00",
+            "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+            "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+            "rows_for_contract": 86540,
+            "session_end_date_start": "2026-06-20",
+            "session_end_date_end": "2026-09-18",
+            "first_bar_utc": "2026-06-18T22:00:00+00:00",
+            "last_bar_utc": "2026-09-18T13:29:00+00:00",
             "median_gap_seconds": 60,
             "max_gap_seconds": 190860,
             "duplicate_timestamps": 0
           },
-          "sessions": 23,
-          "boundary_signals_excluded": 0,
+          "sessions": 63,
+          "boundary_signals_excluded": 2,
           "split": {
-            "train_sessions": 16,
-            "first_later_session_et": "2026-07-23"
+            "train_sessions": 44,
+            "first_later_session_et": "2026-08-21"
           },
           "full": {
-            "sessions": 23,
-            "trades": 20,
-            "wins": 14,
-            "losses": 6,
-            "win_rate_pct": 70.0,
+            "sessions": 63,
+            "trades": 49,
+            "wins": 37,
+            "losses": 12,
+            "win_rate_pct": 75.51020408163265,
             "win_rate_wilson95_interval_pct": [
-              48.10271816464765,
-              85.45227551323956
+              61.91368101239605,
+              85.39765474166023
             ],
-            "profit_factor": 0.43037974683544306,
-            "net_usd": -4725.0,
-            "expectancy_usd_per_trade": -236.25,
-            "trades_per_5_sessions": 4.3478260869565215,
-            "max_trade_close_drawdown_usd": 4980.0,
+            "profit_factor": 0.5678603671381282,
+            "net_usd": -7180.0,
+            "expectancy_usd_per_trade": -146.53061224489795,
+            "trades_per_5_sessions": 3.888888888888889,
+            "max_trade_close_drawdown_usd": 7435.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1382.5
+            "average_loss_usd": -1384.5833333333333
           },
           "train": {
-            "sessions": 16,
-            "trades": 15,
-            "wins": 11,
-            "losses": 4,
-            "win_rate_pct": 73.33333333333333,
+            "sessions": 44,
+            "trades": 35,
+            "wins": 28,
+            "losses": 7,
+            "win_rate_pct": 80.0,
             "win_rate_wilson95_interval_pct": [
-              48.04956594401943,
-              89.10254667430762
+              64.10838693433439,
+              89.95755352620137
             ],
-            "profit_factor": 0.528746465598492,
-            "net_usd": -2500.0,
-            "expectancy_usd_per_trade": -166.66666666666666,
-            "trades_per_5_sessions": 4.6875,
-            "max_trade_close_drawdown_usd": 4285.0,
+            "profit_factor": 0.6452779032986896,
+            "net_usd": -3925.0,
+            "expectancy_usd_per_trade": -112.14285714285714,
+            "trades_per_5_sessions": 3.977272727272727,
+            "max_trade_close_drawdown_usd": 5200.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1326.25
+            "average_loss_usd": -1580.7142857142858
           },
           "later_split": {
-            "sessions": 7,
-            "trades": 5,
-            "wins": 3,
-            "losses": 2,
-            "win_rate_pct": 60.0,
+            "sessions": 19,
+            "trades": 14,
+            "wins": 9,
+            "losses": 5,
+            "win_rate_pct": 64.28571428571429,
             "win_rate_wilson95_interval_pct": [
-              23.07242812760128,
-              88.2379225767352
+              38.7644231039074,
+              83.65526824644587
             ],
-            "profit_factor": 0.25585284280936454,
-            "net_usd": -2225.0,
-            "expectancy_usd_per_trade": -445.0,
-            "trades_per_5_sessions": 3.5714285714285716,
-            "max_trade_close_drawdown_usd": 2480.0,
+            "profit_factor": 0.4135135135135135,
+            "net_usd": -3255.0,
+            "expectancy_usd_per_trade": -232.5,
+            "trades_per_5_sessions": 3.6842105263157894,
+            "max_trade_close_drawdown_usd": 4275.0,
             "average_win_usd": 255.0,
-            "average_loss_usd": -1495.0
+            "average_loss_usd": -1110.0
           },
           "full_et_weeks": [
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
             {
               "iso_week": "2026-W28",
               "monday_et": "2026-07-06",
@@ -13869,18 +15059,60 @@
               "friday_et": "2026-07-31",
               "observed_rth_sessions": 5,
               "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
             }
           ],
-          "full_et_weeks_below_three_trades": 0,
+          "full_et_weeks_below_three_trades": 1,
           "passes": {
             "full": false,
             "train": false,
             "later_split": false
           },
           "order_diagnostics": {
-            "first_bar_stops_differing_from_fill_based": 8,
-            "max_estimated_entry_margin_usd": 60452.5,
-            "min_estimated_entry_margin_headroom_usd": 36830.0,
+            "first_bar_stops_differing_from_fill_based": 28,
+            "max_estimated_entry_margin_usd": 61787.5,
+            "min_estimated_entry_margin_headroom_usd": 33809.0,
             "open_position_at_end": false,
             "pending_order_at_end": false
           }
@@ -14050,15 +15282,15 @@
         }
       },
       "pooled_disjoint_windows": {
-        "sessions": 185,
-        "trades": 159,
-        "wins": 141,
-        "win_rate_pct": 88.67924528301887,
-        "profit_factor": 1.739477503628447,
-        "net_usd": 15285.0,
-        "trades_per_5_sessions": 4.297297297297297,
-        "full_et_weeks": 34,
-        "weeks_below_three_trades": 1,
+        "sessions": 225,
+        "trades": 188,
+        "wins": 164,
+        "win_rate_pct": 87.23404255319149,
+        "profit_factor": 1.4425664022076579,
+        "net_usd": 12830.0,
+        "trades_per_5_sessions": 4.177777777777778,
+        "full_et_weeks": 42,
+        "weeks_below_three_trades": 2,
         "continuous_drawdown_reported": false
       },
       "periods_passing_full": 1

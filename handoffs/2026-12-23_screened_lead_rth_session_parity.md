@@ -42,6 +42,15 @@ PineTS 0.13.1 executed this exact Pine hash: `69edefef4985447916aff3dd6a2d24a61a
 - A second local check on 9,329 post-roll NQH7 bars (SHA-256 `3d5bd69985a650d335ce1edab74437e877a648cdce16afdb9905e3d6e7ecf420`) matched 37,316 plot values and six trades in both session modes. This includes one trade in the partial Dec 22 session and is parity evidence only, not a performance sample.
 - Runtime code is from `research/pine_runtime/` on `codex/pine-order-tick-parity-20261222` at `f82d3d6f77ce57fa37ac7fa90045f1551f830bbf`.
 
+### Latest calendar-corrected Pine revision
+
+The current Pine source after removing the unsupported 2026-11-11 early-close override has SHA-256 `6eff41f78aa7ce225f33a9efc2cf6416bb8f526f4d445a3e6f5bb9bd51e52898`. A fresh local run used PineTS 0.13.1 and `pinescript-v6-validator` 0.4.3; the validator returned zero diagnostics and PineTS returned zero warnings.
+
+- The deterministic 5,520-bar run passed its malformed-v6, typo, HA-provider, and six broker-control checks.
+- On the archived September chart sample, 22,068 chart bars produced 88,272 matching plot values and 11 closed trades; entry/exit ledgers matched both Python session modes exactly.
+- On the full NQZ6 sample, 70,995 chart bars produced 283,980 matching plot values and 43 closed trades; entry/exit ledgers matched both Python session modes exactly. The runtime 1m input hash was `aedad04320bc077a142dd4dc2d0b511e10234c85c029b6f7660c018be584c2f3`.
+- The runner used the source checker and PineTS runtime from the pinned local harness. This validates the current source through that independent local implementation, not through TradingView.
+
 This is local PineTS/reference parity, not TradingView compilation or broker-emulator verification. Native TradingView compile remains unverified.
 
 ## Reproduction

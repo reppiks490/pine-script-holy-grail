@@ -38,6 +38,8 @@ PineTS 0.13.1 executed this exact Pine hash: `69edefef4985447916aff3dd6a2d24a61a
 
 - 70,995 chart bars produced 283,980 matched 1m/10m/20m/60m plot values.
 - All 43 closed trades matched the Python reference in both extended and RTH session modes after applying the strict 09:30 signal guard to the reference.
+- `pinescript-v6-validator` 0.4.3 reported zero diagnostics for this lead source.
+- A second local check on 9,329 post-roll NQH7 bars (SHA-256 `3d5bd69985a650d335ce1edab74437e877a648cdce16afdb9905e3d6e7ecf420`) matched 37,316 plot values and six trades in both session modes. This includes one trade in the partial Dec 22 session and is parity evidence only, not a performance sample.
 - Runtime code is from `research/pine_runtime/` on `codex/pine-order-tick-parity-20261222` at `f82d3d6f77ce57fa37ac7fa90045f1551f830bbf`.
 
 This is local PineTS/reference parity, not TradingView compilation or broker-emulator verification. Native TradingView compile remains unverified.

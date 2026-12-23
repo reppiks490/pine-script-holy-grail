@@ -124,7 +124,10 @@ def breakout_signals(raw: list[nr.Bar], gate_mode: str, range_minutes: int):
     return signals, diagnostics
 
 
-def simulate(raw: list[nr.Bar], signal_rows: list[dict], stop_mode: str) -> list[dict]:
+def simulate(raw: list[nr.Bar], signal_rows: list[dict], stop_mode: str,
+             max_hold_minutes: int | None = None) -> list[dict]:
+    if max_hold_minutes is not None and max_hold_minutes < 1:
+        raise ValueError("max_hold_minutes must be positive or None")
     by_ts = {b.ts: b for b in raw}
     rth_days = rth_bars_by_date(raw)
     trades = []
@@ -170,6 +173,13 @@ def simulate(raw: list[nr.Bar], signal_rows: list[dict], stop_mode: str) -> list
                 exit_price = target
                 exit_reason, exit_ts = "target", b.ts + 60
                 break
+            if (max_hold_minutes is not None
+                    and b.ts + 60 - entrybar.ts >= max_hold_minutes * 60):
+                # A Pine implementation can use an immediate close on this
+                # confirmed bar. Slippage is applied to the market exit.
+                exit_price = b.c - direction * SLIP
+                exit_reason, exit_ts = "time_exit", b.ts + 60
+                break
             if b.ts == rth_days[s["day"]][-1].ts:
                 exit_price = b.c - direction * SLIP
                 exit_reason, exit_ts = "session_close", b.ts + 60
@@ -180,12 +190,15 @@ def simulate(raw: list[nr.Bar], signal_rows: list[dict], stop_mode: str) -> list
             exit_reason, exit_ts = "session_close", b.ts + 60
         gross = (exit_price - entry) * direction * POINT_VALUE
         net = gross - 2 * COMMISSION_PER_SIDE
-        trades.append({**s, "entry_price": entry, "stop_price": stop,
-                       "stop_distance_pts": round(abs(entry - stop), 2),
-                       "target_price": target, "exit_ts": exit_ts,
-                       "exit_price": exit_price, "exit_reason": exit_reason,
-                       "gross_usd": round(gross, 2), "net_usd": round(net, 2),
-                       "net_points": round(net / POINT_VALUE, 4), "win": net > 0})
+        trade = {**s, "entry_price": entry, "stop_price": stop,
+                 "stop_distance_pts": round(abs(entry - stop), 2),
+                 "target_price": target, "exit_ts": exit_ts,
+                 "exit_price": exit_price, "exit_reason": exit_reason,
+                 "gross_usd": round(gross, 2), "net_usd": round(net, 2),
+                 "net_points": round(net / POINT_VALUE, 4), "win": net > 0}
+        if max_hold_minutes is not None:
+            trade["max_hold_minutes"] = max_hold_minutes
+        trades.append(trade)
     return trades
 
 

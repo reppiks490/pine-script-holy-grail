@@ -31,6 +31,7 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 - The 30-case NQZ6 ORB alternative screen found zero full-window or training passes. The best full row had 92.16% wins but PF1.346 with median 191.5-point risk; a later-only row failed training. See `handoffs/2026-12-23_massive_nqz6_orb_alternative.md`.
 - A 15m ORB target sweep (13–50 points) also found zero full-window or training passes across 84 combinations; seven passed only on the already-seen later split. The top full/train row still had median 191.5-point initial risk. See `handoffs/2026-12-23_massive_nqz6_orb_target_sensitivity.md`.
 - The 60-case ORB range-length screen had one training-only pass (30m, no gate, outer stop: 96.97% / PF19.429) that collapsed to PF0.230 and -$9,380 later; there was no full-window pass. See `handoffs/2026-12-23_massive_nqz6_orb_range_sensitivity.md`.
+- The 72-case ORB time-exit screen had zero full passes; four training-only and nine later-only passes were split-dependent. Focused tests cover time-exit and target ordering, while native TradingView close-fill parity remains open. See `handoffs/2026-12-23_massive_nqz6_orb_time_exit.md`.
 
 ## Next Probe
 

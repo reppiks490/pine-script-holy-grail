@@ -70,7 +70,9 @@ Keeping only one Supertrend signal side also reduced the 2025 trade pace below t
 
 ## Opening-range alternative
 
-Ten no-HTF-gate ORB variants compared 5m/15m opening ranges and opposite-edge, midpoint, 20-, 40-, and 80-point risk caps at the same 13-point target and costs. Zero passed in full, train, or later split. The best full PF was the 15m opposite-edge stop: 220/246 wins (89.43%), PF1.055, +$2,930, $8,835 drawdown, and a 101.5-point median initial stop. Its later 30% was 61/72 wins (84.72%), PF0.747, and -$5,255. This exploratory family also omits the required HTF gate.
+The 30-case ORB screen compared 5m/15m opening ranges, five stop modes, and no/20m/10m+20m HA gates. Zero passed in full, train, or later split. The best full PF was the 15m opposite-edge stop with the 10m+20m HA gate: 78/84 wins (92.86%), PF1.998, +$9,935, and a 98.5-point median initial stop. Its pace was only 1.69 trades per five sessions, with 21 full ET weeks below three. The no-gate 15m opposite-edge row was 89.43% / PF1.055 over 246 trades.
+
+A 24-case follow-up used a “first gate-aligned break” policy for the 15m ORB: it continued scanning after a rejected break, then took the first break aligned with the 10m+20m HA gate. It varied the last signal time from noon through 15:00 ET and six stop modes. Zero rows passed full/train/later. The top full row (outer stop, noon cutoff) was 138/147 wins (93.88%), PF1.946, and 2.95 trades per five sessions; 21 weeks had fewer than three. Extending to 14:00 raised pace to 3.41, but 14 weeks remained short, PF was 1.745, and the later slice was 88.68% / PF0.992.
 
 ## Opening-gap fade alternative
 

@@ -18,6 +18,8 @@ DEFAULT_SOURCE = Path("/workspace/nq_validation_data/nq_2025_front_month_rth_1m.
 DEFAULT_OUTPUT = Path("research/massive_nq_2025_orb_transfer.json")
 RANGES = (5, 15)
 STOP_MODES = ("other_side", "middle", "cap_20", "cap_40", "cap_80")
+ALIGNED_BREAK_CUTOFFS_MINUTES = (12 * 60, 13 * 60, 14 * 60, 15 * 60)
+ALIGNED_BREAK_STOPS = ("other_side", "cap_100", "cap_80", "cap_60", "cap_40", "cap_20")
 
 
 def compact(metrics: dict[str, Any]) -> dict[str, Any]:
@@ -39,6 +41,66 @@ def pass_goal(metrics: dict[str, Any], weeks_below_three: int = 0) -> bool:
         and metrics.get("trades_per_5_rth_days", 0.0) >= 3.0
         and weeks_below_three == 0
     )
+
+
+def first_gate_aligned_breakout_signals(raw, range_minutes: int, last_signal_minute: int):
+    """Continue after rejected breaks; take the first confirmed HTF-aligned break."""
+    maps = orb.gate_maps(raw)
+    days = orb.rth_bars_by_date(raw)
+    range_end = orb.OR_START + range_minutes
+    required = (10, 20)
+    signals = []
+    diagnostics = {"rth_days": len(days), "valid_or_days": 0,
+                   "missing_or_days": [], "breaks_seen": 0,
+                   "gate_rejections": 0, "missing_htf_gate": 0}
+    for day, bars in sorted(days.items()):
+        opening = sorted(
+            [bar for bar in bars if orb.OR_START <= orb.minute(bar.ts) < range_end],
+            key=lambda bar: bar.ts,
+        )
+        if len(opening) != range_minutes or [orb.minute(bar.ts) for bar in opening] != list(
+            range(orb.OR_START, range_end)
+        ):
+            diagnostics["missing_or_days"].append(day)
+            continue
+        diagnostics["valid_or_days"] += 1
+        opening_high = max(bar.h for bar in opening)
+        opening_low = min(bar.l for bar in opening)
+        for bar in bars:
+            minute = orb.minute(bar.ts)
+            if minute < range_end or minute >= last_signal_minute:
+                continue
+            direction = 1 if bar.c > opening_high else -1 if bar.c < opening_low else 0
+            if direction == 0:
+                continue
+            diagnostics["breaks_seen"] += 1
+            states = {
+                timeframe: orb.latest(ends, directions, bar.ts)
+                for timeframe, (ends, directions) in maps.items()
+            }
+            if any(states[timeframe] is None for timeframe in required):
+                diagnostics["missing_htf_gate"] += 1
+                continue
+            if any(states[timeframe] != direction for timeframe in required):
+                diagnostics["gate_rejections"] += 1
+                continue
+            entry_bar = next((candidate for candidate in bars if candidate.ts == bar.ts + 60), None)
+            if entry_bar is None:
+                break
+            signals.append({
+                "day": day,
+                "signal_ts": bar.ts,
+                "direction": direction,
+                "or_high": opening_high,
+                "or_low": opening_low,
+                "range_width": opening_high - opening_low,
+                "signal_close": bar.c,
+                "entry_bar_ts": entry_bar.ts,
+                "ha10_st": states[10],
+                "ha20_st": states[20],
+            })
+            break
+    return signals, diagnostics
 
 
 def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
@@ -71,30 +133,80 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
     split_day = days[split_index]
     rows: list[dict[str, Any]] = []
     for range_minutes in RANGES:
-        signals, diagnostics = orb.breakout_signals(raw, "none", range_minutes)
-        for stop_mode in STOP_MODES:
+        for gate in orb.GATE_MODES:
+            signals, diagnostics = orb.breakout_signals(raw, gate, range_minutes)
+            for stop_mode in STOP_MODES:
+                trades = orb.simulate(raw, signals, stop_mode)
+                train = [trade for trade in trades if trade["day"] < split_day]
+                later = [trade for trade in trades if trade["day"] >= split_day]
+                train_days = [day for day in days if day < split_day]
+                later_days = [day for day in days if day >= split_day]
+                full_metrics = orb.metrics(trades, len(days))
+                train_metrics = orb.metrics(train, len(train_days))
+                later_metrics = orb.metrics(later, len(later_days))
+                weeks = orb_stress.full_week_trade_counts(trades, days)
+                train_weeks = orb_stress.full_week_trade_counts(train, train_days)
+                later_weeks = orb_stress.full_week_trade_counts(later, later_days)
+                weeks_below = sum(week["completed_trades"] < 3 for week in weeks)
+                train_below = sum(week["completed_trades"] < 3 for week in train_weeks)
+                later_below = sum(week["completed_trades"] < 3 for week in later_weeks)
+                rows.append({
+                    "range_minutes": range_minutes,
+                    "stop_mode": stop_mode,
+                    "htf_gate": gate,
+                    "diagnostics": diagnostics,
+                    "full": compact(full_metrics),
+                    "train": compact(train_metrics),
+                    "later": compact(later_metrics),
+                    "full_et_weeks": weeks,
+                    "weeks_below_three": {
+                        "full": weeks_below,
+                        "train": train_below,
+                        "later": later_below,
+                    },
+                    "passes": {
+                        "full": pass_goal(full_metrics, weeks_below),
+                        "train": pass_goal(train_metrics, train_below),
+                        "later": pass_goal(later_metrics, later_below),
+                    },
+                })
+    aligned_break_rows = []
+    for cutoff in ALIGNED_BREAK_CUTOFFS_MINUTES:
+        signals, diagnostics = first_gate_aligned_breakout_signals(raw, 15, cutoff)
+        for stop_mode in ALIGNED_BREAK_STOPS:
             trades = orb.simulate(raw, signals, stop_mode)
             train = [trade for trade in trades if trade["day"] < split_day]
             later = [trade for trade in trades if trade["day"] >= split_day]
+            train_days = [day for day in days if day < split_day]
+            later_days = [day for day in days if day >= split_day]
             full_metrics = orb.metrics(trades, len(days))
-            train_metrics = orb.metrics(train, sum(day < split_day for day in days))
-            later_metrics = orb.metrics(later, sum(day >= split_day for day in days))
+            train_metrics = orb.metrics(train, len(train_days))
+            later_metrics = orb.metrics(later, len(later_days))
             weeks = orb_stress.full_week_trade_counts(trades, days)
+            train_weeks = orb_stress.full_week_trade_counts(train, train_days)
+            later_weeks = orb_stress.full_week_trade_counts(later, later_days)
             weeks_below = sum(week["completed_trades"] < 3 for week in weeks)
-            rows.append({
-                "range_minutes": range_minutes,
+            train_below = sum(week["completed_trades"] < 3 for week in train_weeks)
+            later_below = sum(week["completed_trades"] < 3 for week in later_weeks)
+            aligned_break_rows.append({
+                "range_minutes": 15,
+                "last_signal_minute_et": cutoff,
                 "stop_mode": stop_mode,
-                "htf_gate": "none",
+                "htf_gate": "ha_st10_and_20",
+                "gate_policy": "continue after rejected breaks; take first aligned break",
                 "diagnostics": diagnostics,
                 "full": compact(full_metrics),
                 "train": compact(train_metrics),
                 "later": compact(later_metrics),
-                "full_et_weeks": weeks,
-                "full_et_weeks_below_three_trades": weeks_below,
+                "weeks_below_three": {
+                    "full": weeks_below,
+                    "train": train_below,
+                    "later": later_below,
+                },
                 "passes": {
                     "full": pass_goal(full_metrics, weeks_below),
-                    "train": pass_goal(train_metrics),
-                    "later": pass_goal(later_metrics),
+                    "train": pass_goal(train_metrics, train_below),
+                    "later": pass_goal(later_metrics, later_below),
                 },
             })
     result = {
@@ -108,7 +220,7 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
         "mechanism": {
             "opening_ranges_minutes": list(RANGES),
             "stop_modes": list(STOP_MODES),
-            "htf_gate": "none",
+            "htf_gates": list(orb.GATE_MODES),
             "target_points": orb.TP_POINTS,
             "costs": {
                 "slippage_ticks_per_market_side": orb.SLIPPAGE_TICKS_PER_SIDE,
@@ -117,6 +229,23 @@ def run(source: Path = DEFAULT_SOURCE, output: Path = DEFAULT_OUTPUT) -> dict[st
             },
         },
         "rows": rows,
+        "first_gate_aligned_break_policy": {
+            "combinations": len(aligned_break_rows),
+            "last_signal_minutes_et": list(ALIGNED_BREAK_CUTOFFS_MINUTES),
+            "stop_modes": list(ALIGNED_BREAK_STOPS),
+            "htf_gate": "ha_st10_and_20",
+            "policy": "skip rejected breaks and keep scanning for the first gate-aligned break",
+            "pass_counts": {
+                key: sum(row["passes"][key] for row in aligned_break_rows)
+                for key in ("full", "train", "later")
+            },
+            "top_full_ranked": sorted(
+                aligned_break_rows,
+                key=lambda row: row["full"]["profit_factor"] or 0.0,
+                reverse=True,
+            )[:10],
+            "rows": aligned_break_rows,
+        },
         "pass_counts": {
             key: sum(row["passes"][key] for row in rows)
             for key in ("full", "train", "later")
@@ -142,9 +271,30 @@ def main() -> None:
         "status": result["status"],
         "combinations": len(result["rows"]),
         "pass_counts": result["pass_counts"],
-        "best_full_by_pf": max(
-            result["rows"], key=lambda row: row["full"]["profit_factor"] or 0.0
-        )["full"],
+        "best_full_by_pf": {
+            "settings": {
+                "range_minutes": (best := max(
+                    result["rows"], key=lambda row: row["full"]["profit_factor"] or 0.0
+                ))["range_minutes"],
+                "stop_mode": best["stop_mode"],
+                "htf_gate": best["htf_gate"],
+            },
+            "metrics": best["full"],
+        },
+        "first_gate_aligned_policy": {
+            "combinations": result["first_gate_aligned_break_policy"]["combinations"],
+            "pass_counts": result["first_gate_aligned_break_policy"]["pass_counts"],
+            "top_full_by_pf": [
+                {
+                    "cutoff": row["last_signal_minute_et"],
+                    "stop_mode": row["stop_mode"],
+                    "full": row["full"],
+                    "weeks_below_three": row["weeks_below_three"]["full"],
+                    "later": row["later"],
+                }
+                for row in result["first_gate_aligned_break_policy"]["top_full_ranked"][:3]
+            ],
+        },
         "output": str(args.output),
     }, indent=2))
 

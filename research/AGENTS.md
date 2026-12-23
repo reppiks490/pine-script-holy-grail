@@ -43,3 +43,5 @@ This directory contains Python research runners, frozen specifications, derived 
 - Acceptance rules live in `../docs/GOAL_SPEC.md`.
 
 <!-- MANUAL: Add new runner contracts below this line. -->
+
+The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_nq_2025_top_profile_transfer.py`, and `massive_nq_2025_orb_transfer.py`; they require standardized Massive 1m files outside the repo under `/workspace/nq_validation_data` and write aggregate JSON only. The lead runner includes fixed-signal bracket, overnight direction, and side ablations.

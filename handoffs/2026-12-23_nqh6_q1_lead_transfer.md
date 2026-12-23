@@ -8,6 +8,7 @@ Test whether a 1-minute NQ parameter search on the Q1 2026 NQH6 contract transfe
 
 - NQH6 Q1 source file: `/workspace/nq_validation_data/nqh6_q1_2026_1m_v2.csv`, 75,238 eligible bars, session_end_date 2026-01-02 through 2026-03-19, 55 RTH sessions; source file SHA-256 `b648edff94e17887434415372886019d46ee910acc362aa6e8ad589f9ba9fc13`.
 - NQZ6 transfer: 52 RTH sessions, 2026-10-01 through 2026-12-11; raw export SHA-256 `5af899d350d9bc2a5195882265c12efff34b5f15e2ea5595e9626bcb60dd34f3`.
+- The NQZ6 export has no 1m bars from 15:00 to 16:00 ET on 2026-11-11, although CME's official calendar lists normal Veterans Day trading. The screened lead's NQZ6 11/11 trade exited at 11:26, but grid rows with open positions across that hour are not fully verifiable.
 - The NQH6 period overlaps older broad 5m NQ-equivalent research; this is a cross-contract transfer check, not an untouched final holdout.
 
 ## Grid and results

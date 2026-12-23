@@ -12,7 +12,7 @@ This directory contains the current Pine strategy and research-only Pine experim
 | File | Description |
 |------|-------------|
 | `icarus_free_1m_supertrend_candidate.pine` | Current standard-OHLC 1-minute NQ candidate |
-| `icarus_nq_1m_supertrend_screened_lead.pine` | Separate NQZ6-screened lead with strict RTH-open boundary guard; not forward-qualified |
+| `icarus_nq_1m_supertrend_screened_lead.pine` | Separate NQZ6-screened lead with strict RTH-open boundary guard and observed 2025–2026 early-close schedule; not forward-qualified |
 | `ICARUS_Free_1m_ST_ScreenedCandidate.pine` | Earlier compact screened candidate |
 | `ICARUS_1m_ST_Ride_Experimental.pine` | Experimental hand-built HTF Supertrend port |
 | `PULSE_10m_researched_profile_v1.pine` | Separate 10-minute PULSE profile |

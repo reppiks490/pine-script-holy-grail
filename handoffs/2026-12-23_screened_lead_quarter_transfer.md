@@ -25,6 +25,8 @@ Across these disjoint windows, the lead pooled 141/159 wins (88.68%), PF1.739, a
 
 The lead is strong on NQZ6 Q4, close to the hit-rate threshold on NQM6 Q2, and weak on NQH6 Q1 and NQU6 July. The NQZ6 period drove parameter selection, and the windows overlap broad prior 5m research, so this is transfer evidence rather than an untouched final holdout.
 
+Coverage note: the Massive NQZ6 export has a 60-minute 1m data gap from 15:00 to 16:00 ET on 2026-11-11. CME's official calendar lists normal Veterans Day trading, so this is not modeled as an early close. The screened lead exited its 2026-11-11 trade at 11:26 ET; its aggregate result is unchanged when the false 15:00 override is removed. Other profiles held across the gap are not fully verifiable from this export.
+
 The top 20 NQH6 training-ranked profiles, the NQH6 full-pass row, and the NQZ6-selected lead were then evaluated across all four windows. None passed the pooled thresholds, and no profile passed the full-window thresholds in more than one of the four periods. The best pooled PF remained the NQZ6-selected lead at 88.68% / PF1.739. See `research/massive_nq_lead_top_profile_transfer.py` and its JSON result.
 
 ## Data provenance

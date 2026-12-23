@@ -40,6 +40,21 @@ TARGET_POINTS = 20.0
 MAX_INITIAL_RISK_POINTS = 80.0
 COOLDOWN_MINUTES = 360
 EARLY_CLOSES_ET = {
+    date(2025, 1, 20): time(13, 0),
+    date(2025, 2, 17): time(13, 0),
+    date(2025, 5, 26): time(13, 0),
+    date(2025, 6, 19): time(13, 0),
+    date(2025, 7, 3): time(13, 15),
+    date(2025, 7, 4): time(13, 0),
+    date(2025, 9, 1): time(13, 0),
+    date(2025, 11, 27): time(13, 0),
+    date(2025, 11, 28): time(13, 15),
+    date(2025, 12, 24): time(13, 15),
+    date(2026, 1, 19): time(13, 0),
+    date(2026, 2, 16): time(13, 0),
+    date(2026, 5, 25): time(13, 0),
+    date(2026, 7, 3): time(13, 0),
+    date(2026, 9, 7): time(13, 0),
     date(2026, 11, 26): time(13, 0),
     date(2026, 11, 27): time(13, 15),
 }

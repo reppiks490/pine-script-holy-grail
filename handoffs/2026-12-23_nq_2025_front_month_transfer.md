@@ -1,0 +1,87 @@
+# 2025 NQ 1m front-month transfer — 2026-12-23
+
+## Scope and data handling
+
+Replay the screened NQ 1m Supertrend lead across the 2025 front-month chain. Each contract has its own indicator warmup; signals are allowed only inside that contract's active-front-month date window. Raw Massive bars stay outside the repository.
+
+| Contract | Active front-month window ET | Standardized bars | SHA-256 |
+|---|---|---:|---|
+| NQH5 | 2025-01-01–2025-03-20 | 74,062 | `1d5bb207ebd3d1ae734851c8dc530eb34e72f0989e8086aa34dbebc98852cdec` |
+| NQM5 | 2025-03-21–2025-06-19 | 99,702 | `cef2d8eb4e8d59cc05e360b4cff22f22986eb6178be023a96be7e757020fa4a3` |
+| NQU5 | 2025-06-20–2025-09-18 | 97,754 | `f9920759e39e8c47dedb25db78bb3800aafc919c1ec8334ab4a7541e8fc80077` |
+| NQZ5 | 2025-09-19–2025-12-18 | 97,501 | `f62b95b84391fc8378faddc0be2925ac6bec38fe336d03f9ca68ee0f40b4cc87` |
+| NQH6 | 2025-12-19–2025-12-31 | 21,999 | `9bfdc620703a1cbba86aab97b5f3db05276dd8bb908e60346fbaeacca5bbaecc` |
+
+The 2025 period includes 249 observed RTH sessions. Source file hashes, time ranges, and per-contract diagnostics are recorded in `research/massive_nq_2025_lead_transfer.json`.
+
+The RTH-only ORB input is `/workspace/nq_validation_data/nq_2025_front_month_rth_1m.csv`: 95,253 standard 1m rows, SHA-256 `b72f76d92d0ef7e8d758f4c87ba352e83e5a26bc5cd72cbf461ee63a6c7b9167`.
+
+## Fixed lead result
+
+Frozen profile: Supertrend(14, 3.0), confirmed 10m+20m HA and 60m standard directions, TP13, risk cap100, 480-minute cooldown, and the strict 09:30 boundary guard. The order model applies two adverse ticks per market side, $2.50 commission per side, and $20 per NQ point.
+
+| Window | Sessions | Trades / wins | Win rate | PF | Net | Trade-close DD | Trades / 5 sessions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2025 full front-month chain | 249 | 221 / 169 | 76.47% | 1.003 | +$135 | $8,460 | 4.44 |
+| First 70% (train) | 174 | 151 / 115 | 76.16% | 1.055 | +$1,530 | $7,100 | 4.34 |
+| Later 30% | 75 | 70 / 54 | 77.14% | 0.908 | -$1,395 | $6,230 | 4.67 |
+
+The full-sample Wilson 95% interval is 70.46–81.58%. Mean win was $253.85 and mean loss was $822.40. Session-close equity drawdown was $8,460 (8.00% of peak equity); annualized close-to-close Sharpe 0.055, Sortino 0.062, and Calmar 0.017 are descriptive. All 51 full ET weeks had at least three completed trades; the minimum was three.
+
+The 2025 front-month result passes the observed weekly pace but fails the accuracy and PF thresholds. This is post-selection transfer evidence, not untouched final validation: the selected lead came from 2026 NQZ6, and these dates overlap prior broad 5m MNQ proxy research.
+
+## Bracket sensitivity
+
+Forty-eight fully replayed TP/risk combinations used the fixed lead signal profile across the same 2025 front-month chain. The screen varied targets 13, 15, 20, 25, 30, and 40 points and risk caps 15, 20, 25, 30, 40, 60, 80, and 100 points. Zero combinations passed accuracy, PF, pace, and weekly-frequency thresholds in the full, training, or later slice.
+
+The top training-ranked bracket was TP25/risk25. It returned 119/221 wins (53.85%), PF1.196, +$9,505, and $4,510 trade-close DD full-year; its later slice was 36/70 wins (51.43%), PF1.024, and +$400. The higher net does not approach the win-rate or PF goals.
+
+## Profile transfer screen
+
+A 3,456-setting Supertrend/gate/bracket/cooldown grid ranked only on NQH5's first 70% of sessions. The top 20 training profiles were fully replayed across the 2025 active-contract chain. None passed the combined thresholds in the full-year period, its chronological train split, or its later split. The strongest training-ranked row (14/2.0, 10m+60m gate, TP13/risk80/480m) fell to 71.72% / PF0.999 over 244 trades full-year and 72.22% / PF1.078 over the later 72 trades.
+
+See `research/massive_nq_2025_top_profile_transfer.py` and `research/massive_nq_2025_top_profile_transfer.json` for all rows and per-contract details.
+
+## Overnight direction ablation
+
+A predeclared overnight drift factor used standard OHLC from the prior 18:00 ET open through the 08:29 ET close. Every mode reduced the full-year pace below three trades per five sessions and remained below PF1.02:
+
+| Gate | Trades / wins | Win rate | PF | Net | Pace / 5 sessions | Full ET weeks below 3 |
+|---|---:|---:|---:|---:|---:|---:|
+| No overnight gate | 221 / 169 | 76.47% | 1.003 | +$135 | 4.44 | 0 |
+| Keep non-opposed drift (≥0 signed points) | 140 / 104 | 74.29% | 0.889 | -$3,300 | 2.81 | 22 |
+| Require aligned drift (>0) | 139 / 104 | 74.82% | 0.921 | -$2,270 | 2.79 | 23 |
+| Require ≥10 aligned points | 130 / 100 | 76.92% | 0.994 | -$150 | 2.61 | 27 |
+| Require ≥20 aligned points | 118 / 92 | 77.97% | 1.012 | +$265 | 2.37 | 31 |
+
+The stricter gates improve hit rate slightly but fail both PF and the weekly pace floor. The factor is not added to Pine. All mode metrics and chronological splits are in `research/massive_nq_2025_lead_transfer.json`.
+
+## Direction ablation
+
+Keeping only one Supertrend signal side also reduced the 2025 trade pace below the contract floor. Long-only returned 90/124 wins (72.58%), PF0.857, -$3,830, and 2.49 trades per five sessions; 25 full ET weeks had fewer than three trades. Short-only returned 89/112 wins (79.46%), PF1.149, +$2,915, and 2.25 trades per five sessions; 31 weeks fell below three. The later split weakened short-only PF to 0.669. Neither side is promoted.
+
+## Opening-range alternative
+
+Ten no-HTF-gate ORB variants compared 5m/15m opening ranges and opposite-edge, midpoint, 20-, 40-, and 80-point risk caps at the same 13-point target and costs. Zero passed in full, train, or later split. The best full PF was the 15m opposite-edge stop: 220/246 wins (89.43%), PF1.055, +$2,930, $8,835 drawdown, and a 101.5-point median initial stop. Its later 30% was 61/72 wins (84.72%), PF0.747, and -$5,255. This exploratory family also omits the required HTF gate.
+
+## Early closes and Pine status
+
+The screened Pine lead and Python replay calendar include early closes observed in the 2025–2026 1m exports, including 2025-12-24 at 13:15 ET. CME's official 2026 calendar does not list Veterans Day as an early close, and the E-mini Nasdaq-100 product spec lists regular hours that day. The NQZ6 Massive export has no 1m bars from 15:00 to 16:00 ET on 2026-11-11; this is treated as a data gap, not a scheduled close. The screened lead trade that day exited at 11:26, so removing the false 15:00 close did not change the lead's 43-trade result. Other profiles with open positions across that gap are not fully verifiable. The schedule regression test passes, and the other session's parity branch remains separate and untouched.
+
+Official schedule/source: [CME Group Holiday and Trading Hours](https://www.cmegroup.com/trading-hours) and the E-mini Nasdaq-100 product specifications linked there.
+
+Native TradingView compilation remains unverified. A browser attempt failed with `the gaas-browser node_repl sandbox cannot be disabled`; LocalCommander reported its paired device offline. The output JSON marks no TradingView compile or broker-emulator certification.
+
+The current screened-lead hash `6eff41f78aa7ce225f33a9efc2cf6416bb8f526f4d445a3e6f5bb9bd51e52898` passed the local line-based Pine validator with zero diagnostics. PineTS 0.13.1 ran 5,520 NQZ6 bars with zero warnings, matched 22,080 plot slots, and produced an exact four-trade ledger match with the Python extended-chart replay. The prior revision (with an invalid Nov 11 15:00 close override) ran 70,995 NQZ6 bars with 283,980 matching plot slots and an exact 43-trade match; the latest revision has not yet been replayed over that full tape. The harness source is on the separate `codex/pine-order-tick-parity-20261222` branch at `b0a9768`; it was used from a temporary copy and that branch was not modified. Native TradingView and RTH-chart parity remain unverified.
+
+## Reproduction
+
+With the standardized 2025 data files present under `/workspace/nq_validation_data`, run:
+
+```sh
+python -B research/massive_nq_2025_lead_transfer.py
+python -B research/massive_nq_2025_top_profile_transfer.py
+python -B research/massive_nq_2025_orb_transfer.py
+```
+
+Both scripts write derived JSON only; the raw/standardized bar files remain outside the repository. The lead runner includes the 48-case bracket grid, overnight-direction ablation, and long/short-only check.

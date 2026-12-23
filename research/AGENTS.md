@@ -36,6 +36,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_time_screen_risk_override.py` | Risk-cap override check for fully replayed transfer screens |
 | `massive_nq_failed_break_reversal_screen.py` | Fixed RTH failed-break/reclaim reversal across 2025 and 2026 NQ |
 | `test_nq_failed_break_reversal_screen.py` | Sweep, close-back-inside, body direction, and HTF alignment checks |
+| `massive_nq_prior_session_reclaim_screen.py` | Prior RTH session high/low reclaim transfer across 2025/2026 NQ |
+| `test_nq_prior_session_reclaim_screen.py` | Prior-session level, sweep/reclaim, and HTF alignment regression checks |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -73,3 +75,5 @@ The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_
 `massive_nq_donchian_breakout_screen.py` uses prior RTH OHLC bars only for its breakout channel and structure stop, with confirmed extended-session HTF context.
 
 `massive_nq_failed_break_reversal_screen.py` uses the same prior RTH channel and HTF context, but triggers when a sweep closes back inside the channel.
+
+`massive_nq_prior_session_reclaim_screen.py` builds each day's levels only from the preceding observed RTH session and fully replays the resulting signal map.

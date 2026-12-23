@@ -32,6 +32,8 @@ For 2026, NQU6 Q3 and NQZ6 Q4 provide 115 sessions with volume. The baseline ret
 
 The standardized NQH6 Q1 and NQM6 Q2 files do not contain a volume field and were excluded from the 2026 volume transfer. NQU6 Q3 and NQZ6 Q4 contain aggregated trade volume. The runner records each source path, hash, and the periods it skipped. It does not synthesize volume for missing fields.
 
+An attempt to retrieve NQH6/NQM6 volume-only sidecars from the historical aggregate endpoint hit its rate limit before both periods were complete. Partial sidecars were removed and are not included in the results. Retry after rate limits reset if a complete 2026 volume transfer is needed.
+
 Run `python -B research/massive_nq_volume_participation_screen.py` when the 2025 and available-volume 2026 Massive files exist under `/workspace/nq_validation_data`. It writes `research/massive_nq_volume_participation_screen.json` with all gate results, splits, weekly counts, costs, and provenance.
 
 These datasets were already inspected; this is not an untouched holdout. Volume is aggregated trade volume, not full order-book or queue data. No Pine source change was made, and the replay does not establish TradingView compilation or broker-emulator parity.

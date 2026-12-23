@@ -22,6 +22,7 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_free_pine_candidate_static.py` | Static Pine source assertions |
 | `test_nq_1m_break_even_exit.py` | Break-even stop activation and next-bar fill regression |
 | `test_nq_1m_time_exit.py` | First available RTH open time-exit regression |
+| `test_nq_2025_rsi2_screen.py` | Wilder RSI initialization regression for the exploratory RSI(2) screen |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -46,4 +47,4 @@ This directory contains Python research runners, frozen specifications, derived 
 
 <!-- MANUAL: Add new runner contracts below this line. -->
 
-The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_nq_2025_top_profile_transfer.py`, `massive_nq_2025_orb_transfer.py`, and `massive_nq_2025_gap_fade_screen.py`; they require standardized Massive 1m files outside the repo under `/workspace/nq_validation_data` and write aggregate JSON only. The lead runner includes fixed-signal bracket, overnight direction, side, break-even, and time-exit ablations.
+The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_nq_2025_top_profile_transfer.py`, `massive_nq_2025_orb_transfer.py`, `massive_nq_2025_gap_fade_screen.py`, and `massive_nq_2025_rsi2_screen.py`; they require standardized Massive 1m files outside the repo under `/workspace/nq_validation_data` and write aggregate JSON only. The lead runner includes fixed-signal bracket, overnight direction, side, break-even, and time-exit ablations.

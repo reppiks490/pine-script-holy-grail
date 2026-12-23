@@ -78,6 +78,10 @@ A 24-case follow-up used a “first gate-aligned break” policy for the 15m ORB
 
 A 40-case no-HTF screen faded the previous RTH close to the current 09:30 open gap, entered at the next 1m open, and used TP13 with 10–100-point risk caps. Roll mornings were skipped. Zero combinations passed full, train, or later thresholds. The best full PF row (10-point minimum gap, risk80) returned 194/230 wins (84.35%), PF0.851, -$8,670, and 4.62 trades per five sessions; later was 56/67 wins (83.58%), PF0.804, and -$3,485. This exploratory rule also omits the HTF gate.
 
+## RSI(2) mean-reversion screen
+
+A 27-case RSI(2) cross-back screen varied 5/95, 10/90, and 15/85 thresholds; no gate, 20m HA, or the full 10m+20m HA+60m standard gate; and 20/40/80-point initial risk caps. TP13 and 480-minute spacing were fixed. Zero passed full, train, or later thresholds. The best full row (5/95, full HTF gate, risk40) returned 176/236 wins (74.58%), PF1.009, +$415, and 4.74 trades per five sessions; later was 59/73 (80.82%), PF1.414, and +$4,405. This is exploratory transfer evidence and was not ported to Pine.
+
 ## Early closes and Pine status
 
 The screened Pine lead and Python replay calendar include early closes observed in the 2025–2026 1m exports, including 2025-12-24 at 13:15 ET. CME's official 2026 calendar does not list Veterans Day as an early close, and the E-mini Nasdaq-100 product spec lists regular hours that day. The NQZ6 Massive export has no 1m bars from 15:00 to 16:00 ET on 2026-11-11; this is treated as a data gap, not a scheduled close. The screened lead trade that day exited at 11:26, so removing the false 15:00 close did not change the lead's 43-trade result. Other profiles with open positions across that gap are not fully verifiable. The schedule regression test passes, and the other session's parity branch remains separate and untouched.
@@ -97,6 +101,7 @@ python -B research/massive_nq_2025_lead_transfer.py
 python -B research/massive_nq_2025_top_profile_transfer.py
 python -B research/massive_nq_2025_orb_transfer.py
 python -B research/massive_nq_2025_gap_fade_screen.py
+python -B research/massive_nq_2025_rsi2_screen.py
 ```
 
-All four scripts write derived JSON only; the raw/standardized bar files remain outside the repository. The lead runner includes bracket, overnight-direction, one-sided, break-even, and time-exit ablations.
+All five scripts write derived JSON only; the raw/standardized bar files remain outside the repository. The lead runner includes bracket, overnight-direction, one-sided, break-even, and time-exit ablations.

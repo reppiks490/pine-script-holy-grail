@@ -1,0 +1,2677 @@
+{
+  "status": "2025_rsi2_mean_reversion_screen_not_untouched_final_holdout",
+  "split": {
+    "sessions": 249,
+    "train_sessions": 174,
+    "first_later_session_et": "2025-09-15"
+  },
+  "mechanism": {
+    "rsi_period": 2,
+    "entry": "cross back above oversold for long / back below overbought for short",
+    "threshold_pairs": [
+      [
+        5.0,
+        95.0
+      ],
+      [
+        10.0,
+        90.0
+      ],
+      [
+        15.0,
+        85.0
+      ]
+    ],
+    "gates_minutes": [
+      [],
+      [
+        20
+      ],
+      [
+        10,
+        20,
+        60
+      ]
+    ],
+    "risk_caps_points": [
+      20.0,
+      40.0,
+      80.0
+    ],
+    "target_points": 13.0,
+    "cooldown_minutes": 480,
+    "stop": "fixed risk cap, no trailing stop",
+    "costs": {
+      "slippage_ticks_per_market_side": 2,
+      "commission_per_side_usd": 2.5,
+      "point_value_usd": 20.0
+    }
+  },
+  "sources": {
+    "NQH5": {
+      "provider": "Massive futures aggregates",
+      "endpoint": "/futures/v1/aggs/{ticker}",
+      "interval": "1min",
+      "contract": "NQH5",
+      "source_file": "/workspace/nq_validation_data/nqh5_2025_full_1m.csv",
+      "source_file_sha256": "1d5bb207ebd3d1ae734851c8dc530eb34e72f0989e8086aa34dbebc98852cdec",
+      "rows_for_contract": 74062,
+      "session_end_date_start": "2025-01-01",
+      "session_end_date_end": "2025-12-31",
+      "first_bar_utc": "2025-01-01T23:00:00+00:00",
+      "last_bar_utc": "2025-03-21T13:29:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 255600,
+      "duplicate_timestamps": 0
+    },
+    "NQM5": {
+      "provider": "Massive futures aggregates",
+      "endpoint": "/futures/v1/aggs/{ticker}",
+      "interval": "1min",
+      "contract": "NQM5",
+      "source_file": "/workspace/nq_validation_data/nqm5_2025_full_1m.csv",
+      "source_file_sha256": "cef2d8eb4e8d59cc05e360b4cff22f22986eb6178be023a96be7e757020fa4a3",
+      "rows_for_contract": 99702,
+      "session_end_date_start": "2025-01-01",
+      "session_end_date_end": "2025-12-31",
+      "first_bar_utc": "2025-03-02T23:00:00+00:00",
+      "last_bar_utc": "2025-06-20T13:29:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 262860,
+      "duplicate_timestamps": 0
+    },
+    "NQU5": {
+      "provider": "Massive futures aggregates",
+      "endpoint": "/futures/v1/aggs/{ticker}",
+      "interval": "1min",
+      "contract": "NQU5",
+      "source_file": "/workspace/nq_validation_data/nqu5_2025_full_1m.csv",
+      "source_file_sha256": "f9920759e39e8c47dedb25db78bb3800aafc919c1ec8334ab4a7541e8fc80077",
+      "rows_for_contract": 97754,
+      "session_end_date_start": "2025-01-01",
+      "session_end_date_end": "2025-12-31",
+      "first_bar_utc": "2025-06-01T22:00:00+00:00",
+      "last_bar_utc": "2025-09-19T13:29:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 190860,
+      "duplicate_timestamps": 0
+    },
+    "NQZ5": {
+      "provider": "Massive futures aggregates",
+      "endpoint": "/futures/v1/aggs/{ticker}",
+      "interval": "1min",
+      "contract": "NQZ5",
+      "source_file": "/workspace/nq_validation_data/nqz5_2025_full_1m.csv",
+      "source_file_sha256": "f62b95b84391fc8378faddc0be2925ac6bec38fe336d03f9ca68ee0f40b4cc87",
+      "rows_for_contract": 97501,
+      "session_end_date_start": "2025-01-01",
+      "session_end_date_end": "2025-12-31",
+      "first_bar_utc": "2025-09-01T00:16:00+00:00",
+      "last_bar_utc": "2025-12-19T14:29:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 255600,
+      "duplicate_timestamps": 0
+    },
+    "NQH6": {
+      "provider": "Massive futures aggregates",
+      "endpoint": "/futures/v1/aggs/{ticker}",
+      "interval": "1min",
+      "contract": "NQH6",
+      "source_file": "/workspace/nq_validation_data/nqh6_2025_full_1m.csv",
+      "source_file_sha256": "9bfdc620703a1cbba86aab97b5f3db05276dd8bb908e60346fbaeacca5bbaecc",
+      "rows_for_contract": 21999,
+      "session_end_date_start": "2025-01-01",
+      "session_end_date_end": "2025-12-31",
+      "first_bar_utc": "2025-12-01T00:04:00+00:00",
+      "last_bar_utc": "2025-12-31T21:59:00+00:00",
+      "median_gap_seconds": 60,
+      "max_gap_seconds": 176820,
+      "duplicate_timestamps": 0
+    }
+  },
+  "grid_combinations": 27,
+  "pass_counts": {
+    "full": 0,
+    "train": 0,
+    "later": 0
+  },
+  "top_full_ranked": [
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 236,
+        "wins": 176,
+        "losses": 60,
+        "win_rate_pct": 74.57627118644068,
+        "win_rate_wilson95_interval_pct": [
+          68.65791158115195,
+          79.70737128961385
+        ],
+        "profit_factor": 1.009380650994575,
+        "net_usd": 415.0,
+        "expectancy_usd_per_trade": 1.7584745762711864,
+        "trades_per_5_sessions": 4.738955823293173,
+        "max_trade_close_drawdown_usd": 9595.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 163,
+        "wins": 117,
+        "losses": 46,
+        "win_rate_pct": 71.77914110429448,
+        "win_rate_wilson95_interval_pct": [
+          64.42993433045967,
+          78.12543560088592
+        ],
+        "profit_factor": 0.88125,
+        "net_usd": -3990.0,
+        "expectancy_usd_per_trade": -24.478527607361965,
+        "trades_per_5_sessions": 4.683908045977011,
+        "max_trade_close_drawdown_usd": 9595.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 59,
+        "losses": 14,
+        "win_rate_pct": 80.82191780821918,
+        "win_rate_wilson95_interval_pct": [
+          70.34449738686679,
+          88.2176391090128
+        ],
+        "profit_factor": 1.4140037593984962,
+        "net_usd": 4405.0,
+        "expectancy_usd_per_trade": 60.342465753424655,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2240.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 170,
+        "losses": 68,
+        "win_rate_pct": 71.42857142857143,
+        "win_rate_wilson95_interval_pct": [
+          65.384460344156,
+          76.79193095673537
+        ],
+        "profit_factor": 0.9564633463905988,
+        "net_usd": -1945.0,
+        "expectancy_usd_per_trade": -8.172268907563025,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 6090.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 113,
+        "losses": 52,
+        "win_rate_pct": 68.48484848484848,
+        "win_rate_wilson95_interval_pct": [
+          61.04413614807387,
+          75.08443110434524
+        ],
+        "profit_factor": 0.8436564931178935,
+        "net_usd": -5225.0,
+        "expectancy_usd_per_trade": -31.666666666666668,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 5940.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 57,
+        "losses": 16,
+        "win_rate_pct": 78.08219178082192,
+        "win_rate_wilson95_interval_pct": [
+          67.3227338877521,
+          86.03387936404931
+        ],
+        "profit_factor": 1.2914260328742782,
+        "net_usd": 3280.0,
+        "expectancy_usd_per_trade": 44.93150684931507,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2750.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 236,
+        "wins": 141,
+        "losses": 95,
+        "win_rate_pct": 59.74576271186441,
+        "win_rate_wilson95_interval_pct": [
+          53.38122615333776,
+          65.79811015748317
+        ],
+        "profit_factor": 0.9233751130637033,
+        "net_usd": -2965.0,
+        "expectancy_usd_per_trade": -12.563559322033898,
+        "trades_per_5_sessions": 4.738955823293173,
+        "max_trade_close_drawdown_usd": 6230.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 163,
+        "wins": 93,
+        "losses": 70,
+        "win_rate_pct": 57.05521472392638,
+        "win_rate_wilson95_interval_pct": [
+          49.37999351288448,
+          64.40554885924156
+        ],
+        "profit_factor": 0.8294491525423728,
+        "net_usd": -4830.0,
+        "expectancy_usd_per_trade": -29.631901840490798,
+        "trades_per_5_sessions": 4.683908045977011,
+        "max_trade_close_drawdown_usd": 6230.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 48,
+        "losses": 25,
+        "win_rate_pct": 65.75342465753425,
+        "win_rate_wilson95_interval_pct": [
+          54.326625992768115,
+          75.60513266068143
+        ],
+        "profit_factor": 1.1797590361445782,
+        "net_usd": 1865.0,
+        "expectancy_usd_per_trade": 25.54794520547945,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 3135.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 166,
+        "losses": 72,
+        "win_rate_pct": 69.74789915966386,
+        "win_rate_wilson95_interval_pct": [
+          63.636427830111586,
+          75.23201121188632
+        ],
+        "profit_factor": 0.8779777945456505,
+        "net_usd": -5660.0,
+        "expectancy_usd_per_trade": -23.781512605042018,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 8190.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 111,
+        "losses": 54,
+        "win_rate_pct": 67.27272727272727,
+        "win_rate_wilson95_interval_pct": [
+          59.79128801608259,
+          73.9681928591287
+        ],
+        "profit_factor": 0.8046011353450851,
+        "net_usd": -6540.0,
+        "expectancy_usd_per_trade": -39.63636363636363,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 7885.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 55,
+        "losses": 18,
+        "win_rate_pct": 75.34246575342466,
+        "win_rate_wilson95_interval_pct": [
+          64.35555465577501,
+          83.7955353519482
+        ],
+        "profit_factor": 1.0681378242353852,
+        "net_usd": 880.0,
+        "expectancy_usd_per_trade": 12.054794520547945,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2240.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 179,
+        "losses": 59,
+        "win_rate_pct": 75.21008403361344,
+        "win_rate_wilson95_interval_pct": [
+          69.35293207867294,
+          80.26635180472866
+        ],
+        "profit_factor": 0.822449538770664,
+        "net_usd": -9720.0,
+        "expectancy_usd_per_trade": -40.84033613445378,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 14195.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 119,
+        "losses": 46,
+        "win_rate_pct": 72.12121212121212,
+        "win_rate_wilson95_interval_pct": [
+          64.83562737206647,
+          78.40019901197608
+        ],
+        "profit_factor": 0.6890356977283264,
+        "net_usd": -13415.0,
+        "expectancy_usd_per_trade": -81.3030303030303,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 14155.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 60,
+        "losses": 13,
+        "win_rate_pct": 82.1917808219178,
+        "win_rate_wilson95_interval_pct": [
+          71.87827114087395,
+          89.28662697704472
+        ],
+        "profit_factor": 1.3183972425678587,
+        "net_usd": 3695.0,
+        "expectancy_usd_per_trade": 50.61643835616438,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2570.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 135,
+        "losses": 103,
+        "win_rate_pct": 56.72268907563025,
+        "win_rate_wilson95_interval_pct": [
+          50.37058378868592,
+          62.861225246887834
+        ],
+        "profit_factor": 0.8024793388429752,
+        "net_usd": -8365.0,
+        "expectancy_usd_per_trade": -35.14705882352941,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 8580.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 91,
+        "losses": 74,
+        "win_rate_pct": 55.15151515151515,
+        "win_rate_wilson95_interval_pct": [
+          47.53166772876133,
+          62.53694937437187
+        ],
+        "profit_factor": 0.7509483753917203,
+        "net_usd": -7550.0,
+        "expectancy_usd_per_trade": -45.75757575757576,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 7805.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 44,
+        "losses": 29,
+        "win_rate_pct": 60.273972602739725,
+        "win_rate_wilson95_interval_pct": [
+          48.80741402294003,
+          70.71329814235315
+        ],
+        "profit_factor": 0.9322808475280432,
+        "net_usd": -815.0,
+        "expectancy_usd_per_trade": -11.164383561643836,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2300.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 177,
+        "losses": 72,
+        "win_rate_pct": 71.08433734939759,
+        "win_rate_wilson95_interval_pct": [
+          65.16655464959332,
+          76.36144494736445
+        ],
+        "profit_factor": 0.7998405103668261,
+        "net_usd": -11295.0,
+        "expectancy_usd_per_trade": -45.36144578313253,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 16710.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 124,
+        "losses": 50,
+        "win_rate_pct": 71.26436781609195,
+        "win_rate_wilson95_interval_pct": [
+          64.13833990139094,
+          77.4717551184713
+        ],
+        "profit_factor": 0.8046825295839165,
+        "net_usd": -7675.0,
+        "expectancy_usd_per_trade": -44.10919540229885,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 12885.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 53,
+        "losses": 22,
+        "win_rate_pct": 70.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.559554832613934,
+          79.75985967809675
+        ],
+        "profit_factor": 0.788736504231106,
+        "net_usd": -3620.0,
+        "expectancy_usd_per_trade": -48.266666666666666,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 6940.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 134,
+        "losses": 104,
+        "win_rate_pct": 56.30252100840336,
+        "win_rate_wilson95_interval_pct": [
+          49.950244389536294,
+          62.454576581314114
+        ],
+        "profit_factor": 0.7977190876350541,
+        "net_usd": -8425.0,
+        "expectancy_usd_per_trade": -35.39915966386555,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 9470.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 92,
+        "losses": 73,
+        "win_rate_pct": 55.75757575757576,
+        "win_rate_wilson95_interval_pct": [
+          48.13374248604851,
+          63.11941780568859
+        ],
+        "profit_factor": 0.7821782178217822,
+        "net_usd": -6270.0,
+        "expectancy_usd_per_trade": -38.0,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 7760.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 42,
+        "losses": 31,
+        "win_rate_pct": 57.534246575342465,
+        "win_rate_wilson95_interval_pct": [
+          46.09938046379387,
+          68.21580845742112
+        ],
+        "profit_factor": 0.8324912553439565,
+        "net_usd": -2155.0,
+        "expectancy_usd_per_trade": -29.52054794520548,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 3200.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 236,
+        "wins": 187,
+        "losses": 49,
+        "win_rate_pct": 79.23728813559322,
+        "win_rate_wilson95_interval_pct": [
+          73.61443444390886,
+          83.92357448855391
+        ],
+        "profit_factor": 0.7862608117099135,
+        "net_usd": -12850.0,
+        "expectancy_usd_per_trade": -54.44915254237288,
+        "trades_per_5_sessions": 4.738955823293173,
+        "max_trade_close_drawdown_usd": 16160.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 163,
+        "wins": 126,
+        "losses": 37,
+        "win_rate_pct": 77.30061349693251,
+        "win_rate_wilson95_interval_pct": [
+          70.28486433685777,
+          83.05919092919515
+        ],
+        "profit_factor": 0.7190794694479083,
+        "net_usd": -12390.0,
+        "expectancy_usd_per_trade": -76.0122699386503,
+        "trades_per_5_sessions": 4.683908045977011,
+        "max_trade_close_drawdown_usd": 16160.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 61,
+        "losses": 12,
+        "win_rate_pct": 83.56164383561644,
+        "win_rate_wilson95_interval_pct": [
+          73.42895643180931,
+          90.33870330814847
+        ],
+        "profit_factor": 0.9712769278801124,
+        "net_usd": -460.0,
+        "expectancy_usd_per_trade": -6.301369863013699,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 4735.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 140,
+        "losses": 109,
+        "win_rate_pct": 56.22489959839358,
+        "win_rate_wilson95_interval_pct": [
+          50.01451632434048,
+          62.24613117571373
+        ],
+        "profit_factor": 0.7814782031422881,
+        "net_usd": -9875.0,
+        "expectancy_usd_per_trade": -39.65863453815261,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 11550.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 94,
+        "losses": 80,
+        "win_rate_pct": 54.02298850574713,
+        "win_rate_wilson95_interval_pct": [
+          46.610850752021626,
+          61.26132938687123
+        ],
+        "profit_factor": 0.7113557532800483,
+        "net_usd": -9570.0,
+        "expectancy_usd_per_trade": -55.0,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 10950.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 46,
+        "losses": 29,
+        "win_rate_pct": 61.333333333333336,
+        "win_rate_wilson95_interval_pct": [
+          50.017476683822224,
+          71.5447828865675
+        ],
+        "profit_factor": 0.9746572496884088,
+        "net_usd": -305.0,
+        "expectancy_usd_per_trade": -4.066666666666666,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 2305.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    }
+  ],
+  "rows": [
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 135,
+        "losses": 114,
+        "win_rate_pct": 54.21686746987952,
+        "win_rate_wilson95_interval_pct": [
+          48.011397718855754,
+          60.29420220053579
+        ],
+        "profit_factor": 0.7337738463178088,
+        "net_usd": -12490.0,
+        "expectancy_usd_per_trade": -50.16064257028113,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 14145.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 91,
+        "losses": 83,
+        "win_rate_pct": 52.298850574712645,
+        "win_rate_wilson95_interval_pct": [
+          44.908248570555415,
+          59.59014008024048
+        ],
+        "profit_factor": 0.6736826825373784,
+        "net_usd": -11240.0,
+        "expectancy_usd_per_trade": -64.59770114942529,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 12575.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 44,
+        "losses": 31,
+        "win_rate_pct": 58.666666666666664,
+        "win_rate_wilson95_interval_pct": [
+          47.36651586070437,
+          69.12227086959368
+        ],
+        "profit_factor": 0.8997594226142742,
+        "net_usd": -1250.0,
+        "expectancy_usd_per_trade": -16.666666666666668,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 3095.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 171,
+        "losses": 78,
+        "win_rate_pct": 68.67469879518072,
+        "win_rate_wilson95_interval_pct": [
+          62.66691185899143,
+          74.11503064117116
+        ],
+        "profit_factor": 0.7030796517252499,
+        "net_usd": -18415.0,
+        "expectancy_usd_per_trade": -73.95582329317268,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 20150.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 119,
+        "losses": 55,
+        "win_rate_pct": 68.39080459770115,
+        "win_rate_wilson95_interval_pct": [
+          61.14861255359296,
+          74.83849665277438
+        ],
+        "profit_factor": 0.6885636487406399,
+        "net_usd": -13725.0,
+        "expectancy_usd_per_trade": -78.87931034482759,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 15000.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 52,
+        "losses": 23,
+        "win_rate_pct": 69.33333333333333,
+        "win_rate_wilson95_interval_pct": [
+          58.16954517744293,
+          78.61313291322192
+        ],
+        "profit_factor": 0.7387186629526462,
+        "net_usd": -4690.0,
+        "expectancy_usd_per_trade": -62.53333333333333,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 5915.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 194,
+        "losses": 55,
+        "win_rate_pct": 77.91164658634538,
+        "win_rate_wilson95_interval_pct": [
+          72.35666114083575,
+          82.61850023037502
+        ],
+        "profit_factor": 0.699169093104183,
+        "net_usd": -21180.0,
+        "expectancy_usd_per_trade": -85.06024096385542,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 22285.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 136,
+        "losses": 38,
+        "win_rate_pct": 78.16091954022988,
+        "win_rate_wilson95_interval_pct": [
+          71.45007302279758,
+          83.65518794945244
+        ],
+        "profit_factor": 0.6919393455706305,
+        "net_usd": -15440.0,
+        "expectancy_usd_per_trade": -88.73563218390805,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 17840.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 58,
+        "losses": 17,
+        "win_rate_pct": 77.33333333333333,
+        "win_rate_wilson95_interval_pct": [
+          66.66446452773059,
+          85.33863208320935
+        ],
+        "profit_factor": 0.7170322898693616,
+        "net_usd": -5740.0,
+        "expectancy_usd_per_trade": -76.53333333333333,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 6910.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 131,
+        "losses": 118,
+        "win_rate_pct": 52.610441767068274,
+        "win_rate_wilson95_interval_pct": [
+          46.41603302784964,
+          58.725528827011786
+        ],
+        "profit_factor": 0.6919730709476954,
+        "net_usd": -14870.0,
+        "expectancy_usd_per_trade": -59.71887550200803,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 17450.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 91,
+        "losses": 83,
+        "win_rate_pct": 52.298850574712645,
+        "win_rate_wilson95_interval_pct": [
+          44.908248570555415,
+          59.59014008024048
+        ],
+        "profit_factor": 0.6796016986381608,
+        "net_usd": -10940.0,
+        "expectancy_usd_per_trade": -62.87356321839081,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 12405.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 40,
+        "losses": 35,
+        "win_rate_pct": 53.333333333333336,
+        "win_rate_wilson95_interval_pct": [
+          42.157537389084965,
+          64.18430366102965
+        ],
+        "profit_factor": 0.721868365180467,
+        "net_usd": -3930.0,
+        "expectancy_usd_per_trade": -52.4,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 7240.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 177,
+        "losses": 72,
+        "win_rate_pct": 71.08433734939759,
+        "win_rate_wilson95_interval_pct": [
+          65.16655464959332,
+          76.36144494736445
+        ],
+        "profit_factor": 0.7998405103668261,
+        "net_usd": -11295.0,
+        "expectancy_usd_per_trade": -45.36144578313253,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 16710.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 124,
+        "losses": 50,
+        "win_rate_pct": 71.26436781609195,
+        "win_rate_wilson95_interval_pct": [
+          64.13833990139094,
+          77.4717551184713
+        ],
+        "profit_factor": 0.8046825295839165,
+        "net_usd": -7675.0,
+        "expectancy_usd_per_trade": -44.10919540229885,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 12885.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 53,
+        "losses": 22,
+        "win_rate_pct": 70.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.559554832613934,
+          79.75985967809675
+        ],
+        "profit_factor": 0.788736504231106,
+        "net_usd": -3620.0,
+        "expectancy_usd_per_trade": -48.266666666666666,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 6940.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 194,
+        "losses": 55,
+        "win_rate_pct": 77.91164658634538,
+        "win_rate_wilson95_interval_pct": [
+          72.35666114083575,
+          82.61850023037502
+        ],
+        "profit_factor": 0.6885656621894356,
+        "net_usd": -22375.0,
+        "expectancy_usd_per_trade": -89.85943775100401,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 24930.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 135,
+        "losses": 39,
+        "win_rate_pct": 77.58620689655173,
+        "win_rate_wilson95_interval_pct": [
+          70.83254761755626,
+          83.14811619199476
+        ],
+        "profit_factor": 0.6849383207321926,
+        "net_usd": -15835.0,
+        "expectancy_usd_per_trade": -91.00574712643679,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 19240.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 59,
+        "losses": 16,
+        "win_rate_pct": 78.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          68.12003421070318,
+          86.41979882028261
+        ],
+        "profit_factor": 0.6970118137595552,
+        "net_usd": -6540.0,
+        "expectancy_usd_per_trade": -87.2,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 9075.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 236,
+        "wins": 141,
+        "losses": 95,
+        "win_rate_pct": 59.74576271186441,
+        "win_rate_wilson95_interval_pct": [
+          53.38122615333776,
+          65.79811015748317
+        ],
+        "profit_factor": 0.9233751130637033,
+        "net_usd": -2965.0,
+        "expectancy_usd_per_trade": -12.563559322033898,
+        "trades_per_5_sessions": 4.738955823293173,
+        "max_trade_close_drawdown_usd": 6230.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 163,
+        "wins": 93,
+        "losses": 70,
+        "win_rate_pct": 57.05521472392638,
+        "win_rate_wilson95_interval_pct": [
+          49.37999351288448,
+          64.40554885924156
+        ],
+        "profit_factor": 0.8294491525423728,
+        "net_usd": -4830.0,
+        "expectancy_usd_per_trade": -29.631901840490798,
+        "trades_per_5_sessions": 4.683908045977011,
+        "max_trade_close_drawdown_usd": 6230.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 48,
+        "losses": 25,
+        "win_rate_pct": 65.75342465753425,
+        "win_rate_wilson95_interval_pct": [
+          54.326625992768115,
+          75.60513266068143
+        ],
+        "profit_factor": 1.1797590361445782,
+        "net_usd": 1865.0,
+        "expectancy_usd_per_trade": 25.54794520547945,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 3135.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 236,
+        "wins": 176,
+        "losses": 60,
+        "win_rate_pct": 74.57627118644068,
+        "win_rate_wilson95_interval_pct": [
+          68.65791158115195,
+          79.70737128961385
+        ],
+        "profit_factor": 1.009380650994575,
+        "net_usd": 415.0,
+        "expectancy_usd_per_trade": 1.7584745762711864,
+        "trades_per_5_sessions": 4.738955823293173,
+        "max_trade_close_drawdown_usd": 9595.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 163,
+        "wins": 117,
+        "losses": 46,
+        "win_rate_pct": 71.77914110429448,
+        "win_rate_wilson95_interval_pct": [
+          64.42993433045967,
+          78.12543560088592
+        ],
+        "profit_factor": 0.88125,
+        "net_usd": -3990.0,
+        "expectancy_usd_per_trade": -24.478527607361965,
+        "trades_per_5_sessions": 4.683908045977011,
+        "max_trade_close_drawdown_usd": 9595.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 59,
+        "losses": 14,
+        "win_rate_pct": 80.82191780821918,
+        "win_rate_wilson95_interval_pct": [
+          70.34449738686679,
+          88.2176391090128
+        ],
+        "profit_factor": 1.4140037593984962,
+        "net_usd": 4405.0,
+        "expectancy_usd_per_trade": 60.342465753424655,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2240.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 5.0,
+      "overbought": 95.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 236,
+        "wins": 187,
+        "losses": 49,
+        "win_rate_pct": 79.23728813559322,
+        "win_rate_wilson95_interval_pct": [
+          73.61443444390886,
+          83.92357448855391
+        ],
+        "profit_factor": 0.7862608117099135,
+        "net_usd": -12850.0,
+        "expectancy_usd_per_trade": -54.44915254237288,
+        "trades_per_5_sessions": 4.738955823293173,
+        "max_trade_close_drawdown_usd": 16160.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 163,
+        "wins": 126,
+        "losses": 37,
+        "win_rate_pct": 77.30061349693251,
+        "win_rate_wilson95_interval_pct": [
+          70.28486433685777,
+          83.05919092919515
+        ],
+        "profit_factor": 0.7190794694479083,
+        "net_usd": -12390.0,
+        "expectancy_usd_per_trade": -76.0122699386503,
+        "trades_per_5_sessions": 4.683908045977011,
+        "max_trade_close_drawdown_usd": 16160.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 61,
+        "losses": 12,
+        "win_rate_pct": 83.56164383561644,
+        "win_rate_wilson95_interval_pct": [
+          73.42895643180931,
+          90.33870330814847
+        ],
+        "profit_factor": 0.9712769278801124,
+        "net_usd": -460.0,
+        "expectancy_usd_per_trade": -6.301369863013699,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 4735.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 140,
+        "losses": 109,
+        "win_rate_pct": 56.22489959839358,
+        "win_rate_wilson95_interval_pct": [
+          50.01451632434048,
+          62.24613117571373
+        ],
+        "profit_factor": 0.7814782031422881,
+        "net_usd": -9875.0,
+        "expectancy_usd_per_trade": -39.65863453815261,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 11550.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 94,
+        "losses": 80,
+        "win_rate_pct": 54.02298850574713,
+        "win_rate_wilson95_interval_pct": [
+          46.610850752021626,
+          61.26132938687123
+        ],
+        "profit_factor": 0.7113557532800483,
+        "net_usd": -9570.0,
+        "expectancy_usd_per_trade": -55.0,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 10950.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 46,
+        "losses": 29,
+        "win_rate_pct": 61.333333333333336,
+        "win_rate_wilson95_interval_pct": [
+          50.017476683822224,
+          71.5447828865675
+        ],
+        "profit_factor": 0.9746572496884088,
+        "net_usd": -305.0,
+        "expectancy_usd_per_trade": -4.066666666666666,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 2305.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 172,
+        "losses": 77,
+        "win_rate_pct": 69.07630522088354,
+        "win_rate_wilson95_interval_pct": [
+          63.08226602901995,
+          74.49068598727519
+        ],
+        "profit_factor": 0.7362740098589156,
+        "net_usd": -15515.0,
+        "expectancy_usd_per_trade": -62.30923694779116,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 19700.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 116,
+        "losses": 58,
+        "win_rate_pct": 66.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.36903342778774,
+          73.24428429048267
+        ],
+        "profit_factor": 0.6651013629595693,
+        "net_usd": -14620.0,
+        "expectancy_usd_per_trade": -84.02298850574712,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 15755.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 56,
+        "losses": 19,
+        "win_rate_pct": 74.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          63.78967313440042,
+          83.13995063644785
+        ],
+        "profit_factor": 0.9410214168039539,
+        "net_usd": -895.0,
+        "expectancy_usd_per_trade": -11.933333333333334,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 4570.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 190,
+        "losses": 59,
+        "win_rate_pct": 76.30522088353413,
+        "win_rate_wilson95_interval_pct": [
+          70.6491860760636,
+          81.16193723061706
+        ],
+        "profit_factor": 0.755301537248719,
+        "net_usd": -15520.0,
+        "expectancy_usd_per_trade": -62.329317269076306,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 20685.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 130,
+        "losses": 44,
+        "win_rate_pct": 74.71264367816092,
+        "win_rate_wilson95_interval_pct": [
+          67.76834808762243,
+          80.58932990843371
+        ],
+        "profit_factor": 0.6994529657835461,
+        "net_usd": -14010.0,
+        "expectancy_usd_per_trade": -80.51724137931035,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 15890.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 60,
+        "losses": 15,
+        "win_rate_pct": 80.0,
+        "win_rate_wilson95_interval_pct": [
+          69.58871716522836,
+          87.48785228580329
+        ],
+        "profit_factor": 0.91017251635931,
+        "net_usd": -1510.0,
+        "expectancy_usd_per_trade": -20.133333333333333,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 5420.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 130,
+        "losses": 119,
+        "win_rate_pct": 52.208835341365464,
+        "win_rate_wilson95_interval_pct": [
+          46.01817615633996,
+          58.332376182388955
+        ],
+        "profit_factor": 0.6730413325107958,
+        "net_usd": -15900.0,
+        "expectancy_usd_per_trade": -63.855421686746986,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 17110.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 94,
+        "losses": 80,
+        "win_rate_pct": 54.02298850574713,
+        "win_rate_wilson95_interval_pct": [
+          46.610850752021626,
+          61.26132938687123
+        ],
+        "profit_factor": 0.7171132764920828,
+        "net_usd": -9290.0,
+        "expectancy_usd_per_trade": -53.39080459770115,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 10500.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 36,
+        "losses": 39,
+        "win_rate_pct": 48.0,
+        "win_rate_wilson95_interval_pct": [
+          37.06911114274907,
+          59.12578422718215
+        ],
+        "profit_factor": 0.5813806206459785,
+        "net_usd": -6610.0,
+        "expectancy_usd_per_trade": -88.13333333333334,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 7340.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 166,
+        "losses": 83,
+        "win_rate_pct": 66.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          60.59737654469254,
+          72.22951837480741
+        ],
+        "profit_factor": 0.6773251095601364,
+        "net_usd": -19880.0,
+        "expectancy_usd_per_trade": -79.83935742971887,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 21980.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 116,
+        "losses": 58,
+        "win_rate_pct": 66.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.36903342778774,
+          73.24428429048267
+        ],
+        "profit_factor": 0.6786885245901639,
+        "net_usd": -13720.0,
+        "expectancy_usd_per_trade": -78.85057471264368,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 15250.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 50,
+        "losses": 25,
+        "win_rate_pct": 66.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          55.41742611414865,
+          76.29177913642448
+        ],
+        "profit_factor": 0.674246430460074,
+        "net_usd": -6160.0,
+        "expectancy_usd_per_trade": -82.13333333333334,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 6985.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 184,
+        "losses": 65,
+        "win_rate_pct": 73.89558232931726,
+        "win_rate_wilson95_interval_pct": [
+          68.10672319800844,
+          78.95834301187702
+        ],
+        "profit_factor": 0.6177647372632702,
+        "net_usd": -28660.0,
+        "expectancy_usd_per_trade": -115.1004016064257,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 30190.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 128,
+        "losses": 46,
+        "win_rate_pct": 73.5632183908046,
+        "win_rate_wilson95_interval_pct": [
+          66.55292638910788,
+          79.55555728155028
+        ],
+        "profit_factor": 0.6050420168067226,
+        "net_usd": -20915.0,
+        "expectancy_usd_per_trade": -120.20114942528735,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 22730.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 56,
+        "losses": 19,
+        "win_rate_pct": 74.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          63.78967313440042,
+          83.13995063644785
+        ],
+        "profit_factor": 0.6483541430192963,
+        "net_usd": -7745.0,
+        "expectancy_usd_per_trade": -103.26666666666667,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 9005.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 135,
+        "losses": 103,
+        "win_rate_pct": 56.72268907563025,
+        "win_rate_wilson95_interval_pct": [
+          50.37058378868592,
+          62.861225246887834
+        ],
+        "profit_factor": 0.8024793388429752,
+        "net_usd": -8365.0,
+        "expectancy_usd_per_trade": -35.14705882352941,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 8580.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 91,
+        "losses": 74,
+        "win_rate_pct": 55.15151515151515,
+        "win_rate_wilson95_interval_pct": [
+          47.53166772876133,
+          62.53694937437187
+        ],
+        "profit_factor": 0.7509483753917203,
+        "net_usd": -7550.0,
+        "expectancy_usd_per_trade": -45.75757575757576,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 7805.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 44,
+        "losses": 29,
+        "win_rate_pct": 60.273972602739725,
+        "win_rate_wilson95_interval_pct": [
+          48.80741402294003,
+          70.71329814235315
+        ],
+        "profit_factor": 0.9322808475280432,
+        "net_usd": -815.0,
+        "expectancy_usd_per_trade": -11.164383561643836,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2300.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 170,
+        "losses": 68,
+        "win_rate_pct": 71.42857142857143,
+        "win_rate_wilson95_interval_pct": [
+          65.384460344156,
+          76.79193095673537
+        ],
+        "profit_factor": 0.9564633463905988,
+        "net_usd": -1945.0,
+        "expectancy_usd_per_trade": -8.172268907563025,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 6090.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 113,
+        "losses": 52,
+        "win_rate_pct": 68.48484848484848,
+        "win_rate_wilson95_interval_pct": [
+          61.04413614807387,
+          75.08443110434524
+        ],
+        "profit_factor": 0.8436564931178935,
+        "net_usd": -5225.0,
+        "expectancy_usd_per_trade": -31.666666666666668,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 5940.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 57,
+        "losses": 16,
+        "win_rate_pct": 78.08219178082192,
+        "win_rate_wilson95_interval_pct": [
+          67.3227338877521,
+          86.03387936404931
+        ],
+        "profit_factor": 1.2914260328742782,
+        "net_usd": 3280.0,
+        "expectancy_usd_per_trade": 44.93150684931507,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2750.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 10.0,
+      "overbought": 90.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 179,
+        "losses": 59,
+        "win_rate_pct": 75.21008403361344,
+        "win_rate_wilson95_interval_pct": [
+          69.35293207867294,
+          80.26635180472866
+        ],
+        "profit_factor": 0.822449538770664,
+        "net_usd": -9720.0,
+        "expectancy_usd_per_trade": -40.84033613445378,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 14195.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 119,
+        "losses": 46,
+        "win_rate_pct": 72.12121212121212,
+        "win_rate_wilson95_interval_pct": [
+          64.83562737206647,
+          78.40019901197608
+        ],
+        "profit_factor": 0.6890356977283264,
+        "net_usd": -13415.0,
+        "expectancy_usd_per_trade": -81.3030303030303,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 14155.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 60,
+        "losses": 13,
+        "win_rate_pct": 82.1917808219178,
+        "win_rate_wilson95_interval_pct": [
+          71.87827114087395,
+          89.28662697704472
+        ],
+        "profit_factor": 1.3183972425678587,
+        "net_usd": 3695.0,
+        "expectancy_usd_per_trade": 50.61643835616438,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2570.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 135,
+        "losses": 113,
+        "win_rate_pct": 54.21686746987952,
+        "win_rate_wilson95_interval_pct": [
+          48.011397718855754,
+          60.29420220053579
+        ],
+        "profit_factor": 0.747185484752432,
+        "net_usd": -11565.0,
+        "expectancy_usd_per_trade": -46.44578313253012,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 14600.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 95,
+        "losses": 79,
+        "win_rate_pct": 54.59770114942529,
+        "win_rate_wilson95_interval_pct": [
+          47.18029976687252,
+          61.816477534719326
+        ],
+        "profit_factor": 0.7483226712435638,
+        "net_usd": -8065.0,
+        "expectancy_usd_per_trade": -46.35057471264368,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 11195.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 40,
+        "losses": 34,
+        "win_rate_pct": 53.333333333333336,
+        "win_rate_wilson95_interval_pct": [
+          42.157537389084965,
+          64.18430366102965
+        ],
+        "profit_factor": 0.7445255474452555,
+        "net_usd": -3500.0,
+        "expectancy_usd_per_trade": -46.666666666666664,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 4005.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 170,
+        "losses": 78,
+        "win_rate_pct": 68.27309236947791,
+        "win_rate_wilson95_interval_pct": [
+          62.252046442749595,
+          73.73888654128046
+        ],
+        "profit_factor": 0.7546088030343124,
+        "net_usd": -13910.0,
+        "expectancy_usd_per_trade": -55.863453815261046,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 18335.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 117,
+        "losses": 57,
+        "win_rate_pct": 67.24137931034483,
+        "win_rate_wilson95_interval_pct": [
+          59.961077703753354,
+          73.77683717721602
+        ],
+        "profit_factor": 0.7120954003407155,
+        "net_usd": -11830.0,
+        "expectancy_usd_per_trade": -67.98850574712644,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 14355.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 53,
+        "losses": 21,
+        "win_rate_pct": 70.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.559554832613934,
+          79.75985967809675
+        ],
+        "profit_factor": 0.866623917922411,
+        "net_usd": -2080.0,
+        "expectancy_usd_per_trade": -27.733333333333334,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 3980.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 179,
+        "losses": 69,
+        "win_rate_pct": 71.88755020080322,
+        "win_rate_wilson95_interval_pct": [
+          66.00388698321298,
+          77.10613164600983
+        ],
+        "profit_factor": 0.6469068465623654,
+        "net_usd": -24600.0,
+        "expectancy_usd_per_trade": -98.79518072289157,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 26825.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 123,
+        "losses": 51,
+        "win_rate_pct": 70.6896551724138,
+        "win_rate_wilson95_interval_pct": [
+          63.53793273115983,
+          76.94756512600344
+        ],
+        "profit_factor": 0.6148776834747878,
+        "net_usd": -19285.0,
+        "expectancy_usd_per_trade": -110.83333333333333,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 20235.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 56,
+        "losses": 18,
+        "win_rate_pct": 74.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          63.78967313440042,
+          83.13995063644785
+        ],
+        "profit_factor": 0.7287573360551161,
+        "net_usd": -5315.0,
+        "expectancy_usd_per_trade": -70.86666666666666,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 6650.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 128,
+        "losses": 120,
+        "win_rate_pct": 51.40562248995984,
+        "win_rate_wilson95_interval_pct": [
+          45.22364015385141,
+          57.54489315261243
+        ],
+        "profit_factor": 0.669884771099346,
+        "net_usd": -15900.0,
+        "expectancy_usd_per_trade": -63.855421686746986,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 17430.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 94,
+        "losses": 80,
+        "win_rate_pct": 54.02298850574713,
+        "win_rate_wilson95_interval_pct": [
+          46.610850752021626,
+          61.26132938687123
+        ],
+        "profit_factor": 0.7475051481070806,
+        "net_usd": -7970.0,
+        "expectancy_usd_per_trade": -45.804597701149426,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 9500.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 34,
+        "losses": 40,
+        "win_rate_pct": 45.333333333333336,
+        "win_rate_wilson95_interval_pct": [
+          34.56979638413221,
+          56.55162614570731
+        ],
+        "profit_factor": 0.522289156626506,
+        "net_usd": -7930.0,
+        "expectancy_usd_per_trade": -105.73333333333333,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 9330.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 164,
+        "losses": 84,
+        "win_rate_pct": 65.86345381526104,
+        "win_rate_wilson95_interval_pct": [
+          59.772854579024305,
+          71.47202130821057
+        ],
+        "profit_factor": 0.6808213552361396,
+        "net_usd": -19430.0,
+        "expectancy_usd_per_trade": -78.03212851405623,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 21420.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 116,
+        "losses": 58,
+        "win_rate_pct": 66.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.36903342778774,
+          73.24428429048267
+        ],
+        "profit_factor": 0.7184501845018451,
+        "net_usd": -11445.0,
+        "expectancy_usd_per_trade": -65.77586206896552,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 13380.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 48,
+        "losses": 26,
+        "win_rate_pct": 64.0,
+        "win_rate_wilson95_interval_pct": [
+          52.70066131909778,
+          73.93507109138366
+        ],
+        "profit_factor": 0.6051915945611867,
+        "net_usd": -7985.0,
+        "expectancy_usd_per_trade": -106.46666666666667,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 9365.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        20
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 249,
+        "wins": 176,
+        "losses": 72,
+        "win_rate_pct": 70.68273092369478,
+        "win_rate_wilson95_interval_pct": [
+          64.74867573661366,
+          75.98831434421157
+        ],
+        "profit_factor": 0.5555486206466109,
+        "net_usd": -35605.0,
+        "expectancy_usd_per_trade": -142.99196787148594,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 37135.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 174,
+        "wins": 123,
+        "losses": 51,
+        "win_rate_pct": 70.6896551724138,
+        "win_rate_wilson95_interval_pct": [
+          63.53793273115983,
+          76.94756512600344
+        ],
+        "profit_factor": 0.5781177128999161,
+        "net_usd": -22615.0,
+        "expectancy_usd_per_trade": -129.9712643678161,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 24550.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 75,
+        "wins": 53,
+        "losses": 21,
+        "win_rate_pct": 70.66666666666667,
+        "win_rate_wilson95_interval_pct": [
+          59.559554832613934,
+          79.75985967809675
+        ],
+        "profit_factor": 0.5099037917374081,
+        "net_usd": -12990.0,
+        "expectancy_usd_per_trade": -173.2,
+        "trades_per_5_sessions": 5.0,
+        "max_trade_close_drawdown_usd": 13830.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 20.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 134,
+        "losses": 104,
+        "win_rate_pct": 56.30252100840336,
+        "win_rate_wilson95_interval_pct": [
+          49.950244389536294,
+          62.454576581314114
+        ],
+        "profit_factor": 0.7977190876350541,
+        "net_usd": -8425.0,
+        "expectancy_usd_per_trade": -35.39915966386555,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 9470.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 92,
+        "losses": 73,
+        "win_rate_pct": 55.75757575757576,
+        "win_rate_wilson95_interval_pct": [
+          48.13374248604851,
+          63.11941780568859
+        ],
+        "profit_factor": 0.7821782178217822,
+        "net_usd": -6270.0,
+        "expectancy_usd_per_trade": -38.0,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 7760.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 42,
+        "losses": 31,
+        "win_rate_pct": 57.534246575342465,
+        "win_rate_wilson95_interval_pct": [
+          46.09938046379387,
+          68.21580845742112
+        ],
+        "profit_factor": 0.8324912553439565,
+        "net_usd": -2155.0,
+        "expectancy_usd_per_trade": -29.52054794520548,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 3200.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 40.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 166,
+        "losses": 72,
+        "win_rate_pct": 69.74789915966386,
+        "win_rate_wilson95_interval_pct": [
+          63.636427830111586,
+          75.23201121188632
+        ],
+        "profit_factor": 0.8779777945456505,
+        "net_usd": -5660.0,
+        "expectancy_usd_per_trade": -23.781512605042018,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 8190.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 111,
+        "losses": 54,
+        "win_rate_pct": 67.27272727272727,
+        "win_rate_wilson95_interval_pct": [
+          59.79128801608259,
+          73.9681928591287
+        ],
+        "profit_factor": 0.8046011353450851,
+        "net_usd": -6540.0,
+        "expectancy_usd_per_trade": -39.63636363636363,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 7885.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 55,
+        "losses": 18,
+        "win_rate_pct": 75.34246575342466,
+        "win_rate_wilson95_interval_pct": [
+          64.35555465577501,
+          83.7955353519482
+        ],
+        "profit_factor": 1.0681378242353852,
+        "net_usd": 880.0,
+        "expectancy_usd_per_trade": 12.054794520547945,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 2240.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    },
+    {
+      "rsi_period": 2,
+      "oversold": 15.0,
+      "overbought": 85.0,
+      "gate_minutes": [
+        10,
+        20,
+        60
+      ],
+      "risk_cap_points": 80.0,
+      "target_points": 13.0,
+      "full": {
+        "sessions": 249,
+        "trades": 238,
+        "wins": 175,
+        "losses": 63,
+        "win_rate_pct": 73.52941176470588,
+        "win_rate_wilson95_interval_pct": [
+          67.58285942100494,
+          78.72847220350324
+        ],
+        "profit_factor": 0.7347566182749786,
+        "net_usd": -15530.0,
+        "expectancy_usd_per_trade": -65.25210084033614,
+        "trades_per_5_sessions": 4.779116465863454,
+        "max_trade_close_drawdown_usd": 17465.0
+      },
+      "train": {
+        "sessions": 174,
+        "trades": 165,
+        "wins": 117,
+        "losses": 48,
+        "win_rate_pct": 70.9090909090909,
+        "win_rate_wilson95_interval_pct": [
+          63.56612221260212,
+          77.30061779423264
+        ],
+        "profit_factor": 0.6601716539086059,
+        "net_usd": -14650.0,
+        "expectancy_usd_per_trade": -88.78787878787878,
+        "trades_per_5_sessions": 4.741379310344827,
+        "max_trade_close_drawdown_usd": 16420.0
+      },
+      "later": {
+        "sessions": 75,
+        "trades": 73,
+        "wins": 58,
+        "losses": 15,
+        "win_rate_pct": 79.45205479452055,
+        "win_rate_wilson95_interval_pct": [
+          68.82634698485865,
+          87.13302788898184
+        ],
+        "profit_factor": 0.9430051813471503,
+        "net_usd": -880.0,
+        "expectancy_usd_per_trade": -12.054794520547945,
+        "trades_per_5_sessions": 4.866666666666666,
+        "max_trade_close_drawdown_usd": 3910.0
+      },
+      "weeks_below_three": {
+        "full": 0,
+        "train": 0,
+        "later": 0
+      },
+      "passes": {
+        "full": false,
+        "train": false,
+        "later": false
+      }
+    }
+  ],
+  "limitations": [
+    "The screen uses the post-selection 2025 1m front-month chain and overlaps prior 5m MNQ proxy research.",
+    "The signal family is exploratory and uses no separate overnight or volume filter.",
+    "No RSI2 row is a Pine candidate until its full entry/exit behavior is independently implemented and verified."
+  ]
+}

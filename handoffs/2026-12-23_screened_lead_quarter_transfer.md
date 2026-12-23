@@ -23,7 +23,9 @@ Replay the screened NQ 1m Supertrend lead with the same strict 09:30 boundary gu
 
 Across these disjoint windows, the lead pooled 141/159 wins (88.68%), PF1.739, and +$15,285 across 185 sessions. The pooled trade pace is 4.30 trades per five sessions; one of 34 full ET weeks had fewer than three. No continuous drawdown is asserted because the windows are discontinuous.
 
-The result is contract-sensitive: the lead is strong on NQZ6 Q4, close to the hit-rate threshold on NQM6 Q2, and weak on NQH6 Q1 and NQU6 July. The NQZ6 period drove parameter selection, and these windows overlap broad prior 5m research, so none is an untouched final holdout.
+The lead is strong on NQZ6 Q4, close to the hit-rate threshold on NQM6 Q2, and weak on NQH6 Q1 and NQU6 July. The NQZ6 period drove parameter selection, and the windows overlap broad prior 5m research, so this is transfer evidence rather than an untouched final holdout.
+
+The top 20 NQH6 training-ranked profiles, the NQH6 full-pass row, and the NQZ6-selected lead were then evaluated across all four windows. None passed the pooled thresholds, and no profile passed the full-window thresholds in more than one of the four periods. The best pooled PF remained the NQZ6-selected lead at 88.68% / PF1.739. See `research/massive_nq_lead_top_profile_transfer.py` and its JSON result.
 
 ## Data provenance
 
@@ -39,5 +41,7 @@ Raw bars stay outside the repository.
 ## Reproduction
 
 Run `python -B research/massive_nq_lead_quarter_transfer.py` when the four local Massive exports are present at the paths recorded in the runner. It writes `research/massive_nq_lead_quarter_transfer_2026.json` with per-period metrics and provenance.
+
+Run `python -B research/massive_nq_lead_top_profile_transfer.py` to transfer the NQH6 Q1 training-ranked settings and selected lead across the same four windows.
 
 The screened lead is not qualified for deployment. Native TradingView compilation and broker-emulator parity remain unverified.

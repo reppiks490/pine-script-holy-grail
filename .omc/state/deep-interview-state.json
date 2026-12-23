@@ -18,7 +18,7 @@
     "pending_user_input": {
       "status": "awaiting",
       "question": "What validation input can be provided: a complete untouched 1-minute NQ export or TradingView compile/replay results?",
-      "context": "Linked data sources do not contain a suitable untouched period. The Massive NQZ6 replay, 60-case bracket/spacing screen, 8-mode HTF gate screen, and 480-case joint gate/bracket screen found no full-window or training 92% / PF2.1 pass. Post-roll NQH7 stress returned 5/6 wins and PF1.223 across six complete sessions; its later 2/2 split is too small, and three trade details differ from the Yahoo NQ=F ledger. The user chart archive adds no new standard 1m data. Local PineTS matched the screened September export and the full NQZ6 stress ledger, but TradingView compilation and native fill parity remain unverified."
+      "context": "Linked data sources do not contain a suitable untouched period. The Massive NQZ6 Supertrend and ORB screens, 60-case bracket/spacing screen, 8-mode HTF gate screen, and 480-case joint gate/bracket screen found no full-window or training 92% / PF2.1 pass. Post-roll NQH7 stress returned 5/6 wins and PF1.223 across six complete sessions; its later 2/2 split is too small, and three trade details differ from the Yahoo NQ=F ledger. The user chart archive adds no new standard 1m data. Local PineTS matched the screened September export and the full NQZ6 stress ledger, but TradingView compilation and native fill parity remain unverified."
     },
     "topology": {
       "status": "pending",

@@ -28,6 +28,7 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 - A new 8-mode HTF gate screen on the 52-session NQZ6 stress sample found no full-window 92% / PF2.1 pass for either the frozen defaults or prior training-ranked TP13/risk40/480m profile. The no-gate later split was strong but its training split failed; all 10 full ET weeks had at least three trades. The detailed result is in `handoffs/2026-12-23_massive_nq_1m_htf_gate_sensitivity.md`.
 - A 480-case joint HTF/target/risk/cooldown screen found zero full-window and zero training passes. The top training-ranked row fell to 68.75% / PF0.552 on the later split; 22 later-split rows passed numeric thresholds only on that already-seen period. See `handoffs/2026-12-23_massive_nq_1m_joint_gate_bracket_screen.md`.
 - Post-roll NQH7 1m stress through Dec 21 returned 5/6 wins, PF1.223, +$360, and $1,615 drawdown over six complete RTH sessions; Dec 22 was partial and excluded. Its aggregate metrics match Yahoo NQ=F, but three trade details differ. See `handoffs/2026-12-23_nqh7_postroll_stress.md`.
+- The 30-case NQZ6 ORB alternative screen found zero full-window or training passes. The best full row had 92.16% wins but PF1.346 with median 191.5-point risk; a later-only row failed training. See `handoffs/2026-12-23_massive_nqz6_orb_alternative.md`.
 
 ## Next Probe
 

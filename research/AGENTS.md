@@ -38,6 +38,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_failed_break_reversal_screen.py` | Sweep, close-back-inside, body direction, and HTF alignment checks |
 | `massive_nq_prior_session_reclaim_screen.py` | Prior RTH session high/low reclaim transfer across 2025/2026 NQ |
 | `test_nq_prior_session_reclaim_screen.py` | Prior-session level, sweep/reclaim, and HTF alignment regression checks |
+| `massive_nq_prior_session_breakout_screen.py` | Close breakout beyond prior RTH session high/low across 2025/2026 NQ |
+| `test_nq_prior_session_breakout_screen.py` | Prior-session close breakout and HTF alignment regression checks |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents

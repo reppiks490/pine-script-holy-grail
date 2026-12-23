@@ -27,6 +27,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_2025_time_of_day_screen.py` | ET entry-window, period-pass, and session-calendar regression checks |
 | `massive_nq_volatility_gate_screen.py` | Causal ATR(14) state-gate screen across 2025 and 2026 front-month NQ |
 | `test_nq_volatility_gate_screen.py` | Causal ATR ratio, future-data exclusion, and gate-boundary regression checks |
+| `massive_nq_ema_reclaim_screen.py` | Fixed 1m EMA20 reclaim entry and two stop references across 2025/2026 NQ |
+| `test_nq_ema_reclaim_screen.py` | Causal EMA, aligned reclaim, and five-bar stop regression checks |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -56,3 +58,5 @@ The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_
 `massive_nq_time_of_day_screen.py` requires the same 2025/2026 standardized Massive 1m files outside the repo and fully replays each predeclared ET entry window; its aggregate JSON contains no raw trades or proprietary bars.
 
 `massive_nq_volatility_gate_screen.py` uses the same files and replay runner with ATR ratios computed at signal close from standard OHLC. It writes only aggregate metrics, weekly counts, and source provenance.
+
+`massive_nq_ema_reclaim_screen.py` compares the fixed 1m EMA20 reclaim with EMA and 5-bar swing stops under the same standard-OHLC HTF gate, costs, risk cap, and cooldown.

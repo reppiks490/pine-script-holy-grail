@@ -1,0 +1,5401 @@
+{
+  "status": "fixed_ema20_reclaim_transfer_screen_not_untouched_validation",
+  "profile": {
+    "ema_length": 20,
+    "signal": "confirmed 1m close crosses EMA20, candle body agrees with direction, and 10m/20m HA plus 60m standard Supertrends agree",
+    "stop_reference": {
+      "ema": "EMA20 at signal close, then trailing EMA20 while trend-side conditions hold",
+      "swing": "lowest low / highest high of current and previous 4 signal-timeframe bars, then trailing EMA20 while trend-side conditions hold"
+    },
+    "target_points": 13.0,
+    "risk_cap_points": 100.0,
+    "cooldown_minutes": 480,
+    "strict_rth_entries": true
+  },
+  "costs": {
+    "point_value_usd_per_point": 20.0,
+    "adverse_slippage_ticks_per_market_side": 2,
+    "commission_usd_per_contract_side": 2.5
+  },
+  "variants": {
+    "ema": {
+      "development_2025": {
+        "periods": [
+          {
+            "label": "NQH5",
+            "contract": "NQH5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQH5",
+              "source_file": "/workspace/nq_validation_data/nqh5_2025_full_1m.csv",
+              "source_file_sha256": "1d5bb207ebd3d1ae734851c8dc530eb34e72f0989e8086aa34dbebc98852cdec",
+              "rows_for_contract": 74062,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-01-01T23:00:00+00:00",
+              "last_bar_utc": "2025-03-21T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 255600,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 1,
+            "signals_after_time_filter": 892,
+            "full": {
+              "sessions": 53,
+              "trades": 50,
+              "wins": 18,
+              "losses": 32,
+              "win_rate_pct": 36.0,
+              "win_rate_wilson95_interval_pct": [
+                24.13874965184674,
+                49.858983123887306
+              ],
+              "profit_factor": 0.9493278179937953,
+              "net_usd": -245.0,
+              "expectancy_usd_per_trade": -4.9,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -151.09375,
+              "trades_per_5_sessions": 4.716981132075472,
+              "max_trade_close_drawdown_usd": 2095.0,
+              "exit_reasons": {
+                "stop": 32,
+                "target": 18
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W02",
+                "monday_et": "2025-01-06",
+                "friday_et": "2025-01-10",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W03",
+                "monday_et": "2025-01-13",
+                "friday_et": "2025-01-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W04",
+                "monday_et": "2025-01-20",
+                "friday_et": "2025-01-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W05",
+                "monday_et": "2025-01-27",
+                "friday_et": "2025-01-31",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W06",
+                "monday_et": "2025-02-03",
+                "friday_et": "2025-02-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W07",
+                "monday_et": "2025-02-10",
+                "friday_et": "2025-02-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W08",
+                "monday_et": "2025-02-17",
+                "friday_et": "2025-02-21",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W09",
+                "monday_et": "2025-02-24",
+                "friday_et": "2025-02-28",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W10",
+                "monday_et": "2025-03-03",
+                "friday_et": "2025-03-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W11",
+                "monday_et": "2025-03-10",
+                "friday_et": "2025-03-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 44,
+              "max_estimated_entry_margin_usd": 44375.5,
+              "min_estimated_entry_margin_headroom_usd": 54062.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQM5",
+            "contract": "NQM5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQM5",
+              "source_file": "/workspace/nq_validation_data/nqm5_2025_full_1m.csv",
+              "source_file_sha256": "cef2d8eb4e8d59cc05e360b4cff22f22986eb6178be023a96be7e757020fa4a3",
+              "rows_for_contract": 99702,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-03-02T23:00:00+00:00",
+              "last_bar_utc": "2025-06-20T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 262860,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 5,
+            "signals_after_time_filter": 946,
+            "full": {
+              "sessions": 62,
+              "trades": 55,
+              "wins": 19,
+              "losses": 36,
+              "win_rate_pct": 34.54545454545455,
+              "win_rate_wilson95_interval_pct": [
+                23.362709542089732,
+                47.7460964924384
+              ],
+              "profit_factor": 0.992827868852459,
+              "net_usd": -35.0,
+              "expectancy_usd_per_trade": -0.6363636363636364,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -135.55555555555554,
+              "trades_per_5_sessions": 4.435483870967742,
+              "max_trade_close_drawdown_usd": 1030.0,
+              "exit_reasons": {
+                "stop": 36,
+                "target": 19
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W13",
+                "monday_et": "2025-03-24",
+                "friday_et": "2025-03-28",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W14",
+                "monday_et": "2025-03-31",
+                "friday_et": "2025-04-04",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W15",
+                "monday_et": "2025-04-07",
+                "friday_et": "2025-04-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W16",
+                "monday_et": "2025-04-14",
+                "friday_et": "2025-04-18",
+                "observed_rth_sessions": 4,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2025-W17",
+                "monday_et": "2025-04-21",
+                "friday_et": "2025-04-25",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W18",
+                "monday_et": "2025-04-28",
+                "friday_et": "2025-05-02",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W19",
+                "monday_et": "2025-05-05",
+                "friday_et": "2025-05-09",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W20",
+                "monday_et": "2025-05-12",
+                "friday_et": "2025-05-16",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W21",
+                "monday_et": "2025-05-19",
+                "friday_et": "2025-05-23",
+                "observed_rth_sessions": 5,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2025-W22",
+                "monday_et": "2025-05-26",
+                "friday_et": "2025-05-30",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W23",
+                "monday_et": "2025-06-02",
+                "friday_et": "2025-06-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W24",
+                "monday_et": "2025-06-09",
+                "friday_et": "2025-06-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 44,
+              "max_estimated_entry_margin_usd": 43958.5,
+              "min_estimated_entry_margin_headroom_usd": 55904.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQU5",
+            "contract": "NQU5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQU5",
+              "source_file": "/workspace/nq_validation_data/nqu5_2025_full_1m.csv",
+              "source_file_sha256": "f9920759e39e8c47dedb25db78bb3800aafc919c1ec8334ab4a7541e8fc80077",
+              "rows_for_contract": 97754,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-06-01T22:00:00+00:00",
+              "last_bar_utc": "2025-09-19T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 190860,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 4,
+            "signals_after_time_filter": 1100,
+            "full": {
+              "sessions": 63,
+              "trades": 58,
+              "wins": 22,
+              "losses": 36,
+              "win_rate_pct": 37.93103448275862,
+              "win_rate_wilson95_interval_pct": [
+                26.564272677287583,
+                50.797192807231106
+              ],
+              "profit_factor": 1.792332268370607,
+              "net_usd": 2480.0,
+              "expectancy_usd_per_trade": 42.758620689655174,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -86.94444444444444,
+              "trades_per_5_sessions": 4.603174603174603,
+              "max_trade_close_drawdown_usd": 740.0,
+              "exit_reasons": {
+                "target": 22,
+                "stop": 36
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W26",
+                "monday_et": "2025-06-23",
+                "friday_et": "2025-06-27",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W27",
+                "monday_et": "2025-06-30",
+                "friday_et": "2025-07-04",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W28",
+                "monday_et": "2025-07-07",
+                "friday_et": "2025-07-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2025-W29",
+                "monday_et": "2025-07-14",
+                "friday_et": "2025-07-18",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W30",
+                "monday_et": "2025-07-21",
+                "friday_et": "2025-07-25",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W31",
+                "monday_et": "2025-07-28",
+                "friday_et": "2025-08-01",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W32",
+                "monday_et": "2025-08-04",
+                "friday_et": "2025-08-08",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W33",
+                "monday_et": "2025-08-11",
+                "friday_et": "2025-08-15",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W34",
+                "monday_et": "2025-08-18",
+                "friday_et": "2025-08-22",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W35",
+                "monday_et": "2025-08-25",
+                "friday_et": "2025-08-29",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W36",
+                "monday_et": "2025-09-01",
+                "friday_et": "2025-09-05",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W37",
+                "monday_et": "2025-09-08",
+                "friday_et": "2025-09-12",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 49,
+              "max_estimated_entry_margin_usd": 49051.0,
+              "min_estimated_entry_margin_headroom_usd": 53441.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQZ5",
+            "contract": "NQZ5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQZ5",
+              "source_file": "/workspace/nq_validation_data/nqz5_2025_full_1m.csv",
+              "source_file_sha256": "f62b95b84391fc8378faddc0be2925ac6bec38fe336d03f9ca68ee0f40b4cc87",
+              "rows_for_contract": 97501,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-09-01T00:16:00+00:00",
+              "last_bar_utc": "2025-12-19T14:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 255600,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 6,
+            "signals_after_time_filter": 1176,
+            "full": {
+              "sessions": 63,
+              "trades": 61,
+              "wins": 18,
+              "losses": 43,
+              "win_rate_pct": 29.508196721311474,
+              "win_rate_wilson95_interval_pct": [
+                19.555018758276056,
+                41.88940205722037
+              ],
+              "profit_factor": 0.8225806451612904,
+              "net_usd": -990.0,
+              "expectancy_usd_per_trade": -16.229508196721312,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -129.7674418604651,
+              "trades_per_5_sessions": 4.841269841269841,
+              "max_trade_close_drawdown_usd": 2185.0,
+              "exit_reasons": {
+                "target": 18,
+                "stop": 43
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W39",
+                "monday_et": "2025-09-22",
+                "friday_et": "2025-09-26",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W40",
+                "monday_et": "2025-09-29",
+                "friday_et": "2025-10-03",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W41",
+                "monday_et": "2025-10-06",
+                "friday_et": "2025-10-10",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W42",
+                "monday_et": "2025-10-13",
+                "friday_et": "2025-10-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W43",
+                "monday_et": "2025-10-20",
+                "friday_et": "2025-10-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W44",
+                "monday_et": "2025-10-27",
+                "friday_et": "2025-10-31",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W45",
+                "monday_et": "2025-11-03",
+                "friday_et": "2025-11-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W46",
+                "monday_et": "2025-11-10",
+                "friday_et": "2025-11-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W47",
+                "monday_et": "2025-11-17",
+                "friday_et": "2025-11-21",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W48",
+                "monday_et": "2025-11-24",
+                "friday_et": "2025-11-28",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W49",
+                "monday_et": "2025-12-01",
+                "friday_et": "2025-12-05",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W50",
+                "monday_et": "2025-12-08",
+                "friday_et": "2025-12-12",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 49,
+              "max_estimated_entry_margin_usd": 52592.0,
+              "min_estimated_entry_margin_headroom_usd": 46496.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQH6",
+            "contract": "NQH6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQH6",
+              "source_file": "/workspace/nq_validation_data/nqh6_2025_full_1m.csv",
+              "source_file_sha256": "9bfdc620703a1cbba86aab97b5f3db05276dd8bb908e60346fbaeacca5bbaecc",
+              "rows_for_contract": 21999,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-12-01T00:04:00+00:00",
+              "last_bar_utc": "2025-12-31T21:59:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 176820,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 1,
+            "signals_after_time_filter": 81,
+            "full": {
+              "sessions": 8,
+              "trades": 8,
+              "wins": 0,
+              "losses": 8,
+              "win_rate_pct": 0.0,
+              "win_rate_wilson95_interval_pct": [
+                0.0,
+                32.440756488388026
+              ],
+              "profit_factor": 0.0,
+              "net_usd": -1370.0,
+              "expectancy_usd_per_trade": -171.25,
+              "average_win_usd": 0.0,
+              "average_loss_usd": -171.25,
+              "trades_per_5_sessions": 5.0,
+              "max_trade_close_drawdown_usd": 1370.0,
+              "exit_reasons": {
+                "stop": 8
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W52",
+                "monday_et": "2025-12-22",
+                "friday_et": "2025-12-26",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 7,
+              "max_estimated_entry_margin_usd": 51817.0,
+              "min_estimated_entry_margin_headroom_usd": 47290.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          }
+        ],
+        "pooled_disjoint_windows": {
+          "sessions": 249,
+          "full": {
+            "sessions": 249,
+            "trades": 232,
+            "wins": 77,
+            "losses": 155,
+            "win_rate_pct": 33.189655172413794,
+            "win_rate_wilson95_interval_pct": [
+              27.447416053146505,
+              39.47951851127122
+            ],
+            "profit_factor": 0.9919171507956555,
+            "net_usd": -160.0,
+            "expectancy_usd_per_trade": -0.6896551724137931,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -127.70967741935483,
+            "trades_per_5_sessions": 4.658634538152611,
+            "max_trade_close_drawdown_usd": 2615.0,
+            "exit_reasons": {
+              "stop": 155,
+              "target": 77
+            }
+          },
+          "full_et_weeks": [
+            {
+              "iso_week": "2025-W02",
+              "monday_et": "2025-01-06",
+              "friday_et": "2025-01-10",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W03",
+              "monday_et": "2025-01-13",
+              "friday_et": "2025-01-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W04",
+              "monday_et": "2025-01-20",
+              "friday_et": "2025-01-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W05",
+              "monday_et": "2025-01-27",
+              "friday_et": "2025-01-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W06",
+              "monday_et": "2025-02-03",
+              "friday_et": "2025-02-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W07",
+              "monday_et": "2025-02-10",
+              "friday_et": "2025-02-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W08",
+              "monday_et": "2025-02-17",
+              "friday_et": "2025-02-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W09",
+              "monday_et": "2025-02-24",
+              "friday_et": "2025-02-28",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W10",
+              "monday_et": "2025-03-03",
+              "friday_et": "2025-03-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W11",
+              "monday_et": "2025-03-10",
+              "friday_et": "2025-03-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W12",
+              "monday_et": "2025-03-17",
+              "friday_et": "2025-03-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W13",
+              "monday_et": "2025-03-24",
+              "friday_et": "2025-03-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W14",
+              "monday_et": "2025-03-31",
+              "friday_et": "2025-04-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W15",
+              "monday_et": "2025-04-07",
+              "friday_et": "2025-04-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W16",
+              "monday_et": "2025-04-14",
+              "friday_et": "2025-04-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W17",
+              "monday_et": "2025-04-21",
+              "friday_et": "2025-04-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W18",
+              "monday_et": "2025-04-28",
+              "friday_et": "2025-05-02",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W19",
+              "monday_et": "2025-05-05",
+              "friday_et": "2025-05-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W20",
+              "monday_et": "2025-05-12",
+              "friday_et": "2025-05-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W21",
+              "monday_et": "2025-05-19",
+              "friday_et": "2025-05-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W22",
+              "monday_et": "2025-05-26",
+              "friday_et": "2025-05-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W23",
+              "monday_et": "2025-06-02",
+              "friday_et": "2025-06-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W24",
+              "monday_et": "2025-06-09",
+              "friday_et": "2025-06-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W25",
+              "monday_et": "2025-06-16",
+              "friday_et": "2025-06-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W26",
+              "monday_et": "2025-06-23",
+              "friday_et": "2025-06-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W27",
+              "monday_et": "2025-06-30",
+              "friday_et": "2025-07-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W28",
+              "monday_et": "2025-07-07",
+              "friday_et": "2025-07-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W29",
+              "monday_et": "2025-07-14",
+              "friday_et": "2025-07-18",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W30",
+              "monday_et": "2025-07-21",
+              "friday_et": "2025-07-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W31",
+              "monday_et": "2025-07-28",
+              "friday_et": "2025-08-01",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W32",
+              "monday_et": "2025-08-04",
+              "friday_et": "2025-08-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W33",
+              "monday_et": "2025-08-11",
+              "friday_et": "2025-08-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W34",
+              "monday_et": "2025-08-18",
+              "friday_et": "2025-08-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W35",
+              "monday_et": "2025-08-25",
+              "friday_et": "2025-08-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W36",
+              "monday_et": "2025-09-01",
+              "friday_et": "2025-09-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W37",
+              "monday_et": "2025-09-08",
+              "friday_et": "2025-09-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W38",
+              "monday_et": "2025-09-15",
+              "friday_et": "2025-09-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W39",
+              "monday_et": "2025-09-22",
+              "friday_et": "2025-09-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W40",
+              "monday_et": "2025-09-29",
+              "friday_et": "2025-10-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W41",
+              "monday_et": "2025-10-06",
+              "friday_et": "2025-10-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W42",
+              "monday_et": "2025-10-13",
+              "friday_et": "2025-10-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W43",
+              "monday_et": "2025-10-20",
+              "friday_et": "2025-10-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W44",
+              "monday_et": "2025-10-27",
+              "friday_et": "2025-10-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W45",
+              "monday_et": "2025-11-03",
+              "friday_et": "2025-11-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W46",
+              "monday_et": "2025-11-10",
+              "friday_et": "2025-11-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W47",
+              "monday_et": "2025-11-17",
+              "friday_et": "2025-11-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W48",
+              "monday_et": "2025-11-24",
+              "friday_et": "2025-11-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W49",
+              "monday_et": "2025-12-01",
+              "friday_et": "2025-12-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W50",
+              "monday_et": "2025-12-08",
+              "friday_et": "2025-12-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W51",
+              "monday_et": "2025-12-15",
+              "friday_et": "2025-12-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W52",
+              "monday_et": "2025-12-22",
+              "friday_et": "2025-12-26",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            }
+          ],
+          "weeks_below_three_trades": 0,
+          "continuous_drawdown_reported": false
+        },
+        "chronological_70_30": {
+          "train_sessions": 174,
+          "first_later_session_et": "2025-09-15",
+          "train": {
+            "sessions": 174,
+            "trades": 159,
+            "wins": 57,
+            "losses": 102,
+            "win_rate_pct": 35.84905660377358,
+            "win_rate_wilson95_interval_pct": [
+              28.809755273467797,
+              43.55600445019704
+            ],
+            "profit_factor": 1.1417910447761195,
+            "net_usd": 1805.0,
+            "expectancy_usd_per_trade": 11.352201257861635,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -124.80392156862744,
+            "trades_per_5_sessions": 4.568965517241379,
+            "max_trade_close_drawdown_usd": 2095.0,
+            "exit_reasons": {
+              "stop": 102,
+              "target": 57
+            }
+          },
+          "train_full_et_weeks": [
+            {
+              "iso_week": "2025-W02",
+              "monday_et": "2025-01-06",
+              "friday_et": "2025-01-10",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W03",
+              "monday_et": "2025-01-13",
+              "friday_et": "2025-01-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W04",
+              "monday_et": "2025-01-20",
+              "friday_et": "2025-01-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W05",
+              "monday_et": "2025-01-27",
+              "friday_et": "2025-01-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W06",
+              "monday_et": "2025-02-03",
+              "friday_et": "2025-02-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W07",
+              "monday_et": "2025-02-10",
+              "friday_et": "2025-02-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W08",
+              "monday_et": "2025-02-17",
+              "friday_et": "2025-02-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W09",
+              "monday_et": "2025-02-24",
+              "friday_et": "2025-02-28",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W10",
+              "monday_et": "2025-03-03",
+              "friday_et": "2025-03-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W11",
+              "monday_et": "2025-03-10",
+              "friday_et": "2025-03-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W12",
+              "monday_et": "2025-03-17",
+              "friday_et": "2025-03-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W13",
+              "monday_et": "2025-03-24",
+              "friday_et": "2025-03-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W14",
+              "monday_et": "2025-03-31",
+              "friday_et": "2025-04-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W15",
+              "monday_et": "2025-04-07",
+              "friday_et": "2025-04-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W16",
+              "monday_et": "2025-04-14",
+              "friday_et": "2025-04-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W17",
+              "monday_et": "2025-04-21",
+              "friday_et": "2025-04-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W18",
+              "monday_et": "2025-04-28",
+              "friday_et": "2025-05-02",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W19",
+              "monday_et": "2025-05-05",
+              "friday_et": "2025-05-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W20",
+              "monday_et": "2025-05-12",
+              "friday_et": "2025-05-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W21",
+              "monday_et": "2025-05-19",
+              "friday_et": "2025-05-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W22",
+              "monday_et": "2025-05-26",
+              "friday_et": "2025-05-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W23",
+              "monday_et": "2025-06-02",
+              "friday_et": "2025-06-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W24",
+              "monday_et": "2025-06-09",
+              "friday_et": "2025-06-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W25",
+              "monday_et": "2025-06-16",
+              "friday_et": "2025-06-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W26",
+              "monday_et": "2025-06-23",
+              "friday_et": "2025-06-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W27",
+              "monday_et": "2025-06-30",
+              "friday_et": "2025-07-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W28",
+              "monday_et": "2025-07-07",
+              "friday_et": "2025-07-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W29",
+              "monday_et": "2025-07-14",
+              "friday_et": "2025-07-18",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W30",
+              "monday_et": "2025-07-21",
+              "friday_et": "2025-07-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W31",
+              "monday_et": "2025-07-28",
+              "friday_et": "2025-08-01",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W32",
+              "monday_et": "2025-08-04",
+              "friday_et": "2025-08-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W33",
+              "monday_et": "2025-08-11",
+              "friday_et": "2025-08-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W34",
+              "monday_et": "2025-08-18",
+              "friday_et": "2025-08-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W35",
+              "monday_et": "2025-08-25",
+              "friday_et": "2025-08-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W36",
+              "monday_et": "2025-09-01",
+              "friday_et": "2025-09-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W37",
+              "monday_et": "2025-09-08",
+              "friday_et": "2025-09-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            }
+          ],
+          "train_weeks_below_three_trades": 0,
+          "later": {
+            "sessions": 75,
+            "trades": 73,
+            "wins": 20,
+            "losses": 53,
+            "win_rate_pct": 27.397260273972602,
+            "win_rate_wilson95_interval_pct": [
+              18.491444994664903,
+              38.56298824169006
+            ],
+            "profit_factor": 0.721868365180467,
+            "net_usd": -1965.0,
+            "expectancy_usd_per_trade": -26.91780821917808,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -133.30188679245282,
+            "trades_per_5_sessions": 4.866666666666666,
+            "max_trade_close_drawdown_usd": 2615.0,
+            "exit_reasons": {
+              "stop": 53,
+              "target": 20
+            }
+          },
+          "later_full_et_weeks": [
+            {
+              "iso_week": "2025-W38",
+              "monday_et": "2025-09-15",
+              "friday_et": "2025-09-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W39",
+              "monday_et": "2025-09-22",
+              "friday_et": "2025-09-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W40",
+              "monday_et": "2025-09-29",
+              "friday_et": "2025-10-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W41",
+              "monday_et": "2025-10-06",
+              "friday_et": "2025-10-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W42",
+              "monday_et": "2025-10-13",
+              "friday_et": "2025-10-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W43",
+              "monday_et": "2025-10-20",
+              "friday_et": "2025-10-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W44",
+              "monday_et": "2025-10-27",
+              "friday_et": "2025-10-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W45",
+              "monday_et": "2025-11-03",
+              "friday_et": "2025-11-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W46",
+              "monday_et": "2025-11-10",
+              "friday_et": "2025-11-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W47",
+              "monday_et": "2025-11-17",
+              "friday_et": "2025-11-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W48",
+              "monday_et": "2025-11-24",
+              "friday_et": "2025-11-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W49",
+              "monday_et": "2025-12-01",
+              "friday_et": "2025-12-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W50",
+              "monday_et": "2025-12-08",
+              "friday_et": "2025-12-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W51",
+              "monday_et": "2025-12-15",
+              "friday_et": "2025-12-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W52",
+              "monday_et": "2025-12-22",
+              "friday_et": "2025-12-26",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            }
+          ],
+          "later_weeks_below_three_trades": 0
+        },
+        "passes": {
+          "full": false,
+          "train": false,
+          "later": false
+        }
+      },
+      "cross_contract_2026": {
+        "periods": [
+          {
+            "label": "NQH6_Q1_2026",
+            "contract": "NQH6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQH6",
+              "source_file": "/workspace/nq_validation_data/nqh6_q1_2026_1m_v2.csv",
+              "source_file_sha256": "b648edff94e17887434415372886019d46ee910acc362aa6e8ad589f9ba9fc13",
+              "rows_for_contract": 75238,
+              "session_end_date_start": "2026-01-02",
+              "session_end_date_end": "2026-03-19",
+              "first_bar_utc": "2026-01-01T23:00:00+00:00",
+              "last_bar_utc": "2026-03-19T20:59:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 176460,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 2,
+            "signals_after_time_filter": 975,
+            "full": {
+              "sessions": 55,
+              "trades": 52,
+              "wins": 13,
+              "losses": 39,
+              "win_rate_pct": 25.0,
+              "win_rate_wilson95_interval_pct": [
+                15.233153863595772,
+                38.206457942597346
+              ],
+              "profit_factor": 0.628436018957346,
+              "net_usd": -1960.0,
+              "expectancy_usd_per_trade": -37.69230769230769,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -135.25641025641025,
+              "trades_per_5_sessions": 4.7272727272727275,
+              "max_trade_close_drawdown_usd": 2855.0,
+              "exit_reasons": {
+                "target": 13,
+                "stop": 39
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W02",
+                "monday_et": "2026-01-05",
+                "friday_et": "2026-01-09",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W03",
+                "monday_et": "2026-01-12",
+                "friday_et": "2026-01-16",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W04",
+                "monday_et": "2026-01-19",
+                "friday_et": "2026-01-23",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W05",
+                "monday_et": "2026-01-26",
+                "friday_et": "2026-01-30",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W06",
+                "monday_et": "2026-02-02",
+                "friday_et": "2026-02-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W07",
+                "monday_et": "2026-02-09",
+                "friday_et": "2026-02-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W08",
+                "monday_et": "2026-02-16",
+                "friday_et": "2026-02-20",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W09",
+                "monday_et": "2026-02-23",
+                "friday_et": "2026-02-27",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W10",
+                "monday_et": "2026-03-02",
+                "friday_et": "2026-03-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W11",
+                "monday_et": "2026-03-09",
+                "friday_et": "2026-03-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 43,
+              "max_estimated_entry_margin_usd": 52347.5,
+              "min_estimated_entry_margin_headroom_usd": 48209.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQM6_Q2_2026",
+            "contract": "NQM6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQM6",
+              "source_file": "/workspace/nq_validation_data/nqm6_q2_2026_1m.csv",
+              "source_file_sha256": "40980a8c73709853790aaf50e03816a4c53a94aca7f0c943aab0715d1fb1155d",
+              "rows_for_contract": 77023,
+              "session_end_date_start": "2026-04-01",
+              "session_end_date_end": "2026-06-19",
+              "first_bar_utc": "2026-04-01T00:00:00+00:00",
+              "last_bar_utc": "2026-06-18T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 204360,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 2,
+            "signals_after_time_filter": 935,
+            "full": {
+              "sessions": 55,
+              "trades": 52,
+              "wins": 19,
+              "losses": 33,
+              "win_rate_pct": 36.53846153846154,
+              "win_rate_wilson95_interval_pct": [
+                24.800699873813393,
+                50.1283218679829
+              ],
+              "profit_factor": 0.8149705634987384,
+              "net_usd": -1100.0,
+              "expectancy_usd_per_trade": -21.153846153846153,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -180.15151515151516,
+              "trades_per_5_sessions": 4.7272727272727275,
+              "max_trade_close_drawdown_usd": 2110.0,
+              "exit_reasons": {
+                "stop": 33,
+                "target": 19
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W15",
+                "monday_et": "2026-04-06",
+                "friday_et": "2026-04-10",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W16",
+                "monday_et": "2026-04-13",
+                "friday_et": "2026-04-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W17",
+                "monday_et": "2026-04-20",
+                "friday_et": "2026-04-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W18",
+                "monday_et": "2026-04-27",
+                "friday_et": "2026-05-01",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W19",
+                "monday_et": "2026-05-04",
+                "friday_et": "2026-05-08",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W20",
+                "monday_et": "2026-05-11",
+                "friday_et": "2026-05-15",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W21",
+                "monday_et": "2026-05-18",
+                "friday_et": "2026-05-22",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W22",
+                "monday_et": "2026-05-25",
+                "friday_et": "2026-05-29",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W23",
+                "monday_et": "2026-06-01",
+                "friday_et": "2026-06-05",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W24",
+                "monday_et": "2026-06-08",
+                "friday_et": "2026-06-12",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 44,
+              "max_estimated_entry_margin_usd": 61470.0,
+              "min_estimated_entry_margin_headroom_usd": 37092.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQU6_Q3_2026",
+            "contract": "NQU6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQU6",
+              "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+              "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+              "rows_for_contract": 86540,
+              "session_end_date_start": "2026-06-20",
+              "session_end_date_end": "2026-09-18",
+              "first_bar_utc": "2026-06-18T22:00:00+00:00",
+              "last_bar_utc": "2026-09-18T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 190860,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 2,
+            "signals_after_time_filter": 1021,
+            "full": {
+              "sessions": 63,
+              "trades": 54,
+              "wins": 17,
+              "losses": 37,
+              "win_rate_pct": 31.48148148148148,
+              "win_rate_wilson95_interval_pct": [
+                20.679280660052914,
+                44.743444824795105
+              ],
+              "profit_factor": 0.8312559923298178,
+              "net_usd": -880.0,
+              "expectancy_usd_per_trade": -16.296296296296298,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -140.94594594594594,
+              "trades_per_5_sessions": 4.285714285714286,
+              "max_trade_close_drawdown_usd": 1345.0,
+              "exit_reasons": {
+                "target": 17,
+                "stop": 37
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W26",
+                "monday_et": "2026-06-22",
+                "friday_et": "2026-06-26",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W27",
+                "monday_et": "2026-06-29",
+                "friday_et": "2026-07-03",
+                "observed_rth_sessions": 4,
+                "completed_trades": 2
+              },
+              {
+                "iso_week": "2026-W28",
+                "monday_et": "2026-07-06",
+                "friday_et": "2026-07-10",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W29",
+                "monday_et": "2026-07-13",
+                "friday_et": "2026-07-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W30",
+                "monday_et": "2026-07-20",
+                "friday_et": "2026-07-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W31",
+                "monday_et": "2026-07-27",
+                "friday_et": "2026-07-31",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W32",
+                "monday_et": "2026-08-03",
+                "friday_et": "2026-08-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W33",
+                "monday_et": "2026-08-10",
+                "friday_et": "2026-08-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W34",
+                "monday_et": "2026-08-17",
+                "friday_et": "2026-08-21",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W35",
+                "monday_et": "2026-08-24",
+                "friday_et": "2026-08-28",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W36",
+                "monday_et": "2026-08-31",
+                "friday_et": "2026-09-04",
+                "observed_rth_sessions": 4,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2026-W37",
+                "monday_et": "2026-09-07",
+                "friday_et": "2026-09-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 1,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 45,
+              "max_estimated_entry_margin_usd": 61692.0,
+              "min_estimated_entry_margin_headroom_usd": 38305.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQZ6_Q4_2026",
+            "contract": "NQZ6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQZ6",
+              "source_file": "/workspace/nq_validation_data/nq_front_month_1m_2026-10-01_to_2026-12-22.csv",
+              "source_file_sha256": "5af899d350d9bc2a5195882265c12efff34b5f15e2ea5595e9626bcb60dd34f3",
+              "rows_for_contract": 70995,
+              "session_end_date_start": "2026-10-01",
+              "session_end_date_end": "2026-12-11",
+              "first_bar_utc": "2026-10-01T00:00:00+00:00",
+              "last_bar_utc": "2026-12-11T21:59:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 189960,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 4,
+            "signals_after_time_filter": 905,
+            "full": {
+              "sessions": 52,
+              "trades": 46,
+              "wins": 13,
+              "losses": 33,
+              "win_rate_pct": 28.26086956521739,
+              "win_rate_wilson95_interval_pct": [
+                17.32420238187063,
+                42.5485612305459
+              ],
+              "profit_factor": 0.445265278710544,
+              "net_usd": -4130.0,
+              "expectancy_usd_per_trade": -89.78260869565217,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -225.6060606060606,
+              "trades_per_5_sessions": 4.423076923076923,
+              "max_trade_close_drawdown_usd": 4475.0,
+              "exit_reasons": {
+                "stop": 33,
+                "target": 13
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W41",
+                "monday_et": "2026-10-05",
+                "friday_et": "2026-10-09",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W42",
+                "monday_et": "2026-10-12",
+                "friday_et": "2026-10-16",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W43",
+                "monday_et": "2026-10-19",
+                "friday_et": "2026-10-23",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W44",
+                "monday_et": "2026-10-26",
+                "friday_et": "2026-10-30",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W45",
+                "monday_et": "2026-11-02",
+                "friday_et": "2026-11-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2026-W46",
+                "monday_et": "2026-11-09",
+                "friday_et": "2026-11-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W47",
+                "monday_et": "2026-11-16",
+                "friday_et": "2026-11-20",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W48",
+                "monday_et": "2026-11-23",
+                "friday_et": "2026-11-27",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W49",
+                "monday_et": "2026-11-30",
+                "friday_et": "2026-12-04",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W50",
+                "monday_et": "2026-12-07",
+                "friday_et": "2026-12-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 40,
+              "max_estimated_entry_margin_usd": 63020.5,
+              "min_estimated_entry_margin_headroom_usd": 36207.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          }
+        ],
+        "pooled_disjoint_windows": {
+          "sessions": 225,
+          "full": {
+            "sessions": 225,
+            "trades": 204,
+            "wins": 62,
+            "losses": 142,
+            "win_rate_pct": 30.392156862745097,
+            "win_rate_wilson95_interval_pct": [
+              24.491019265326674,
+              37.0181038644256
+            ],
+            "profit_factor": 0.6620603015075377,
+            "net_usd": -8070.0,
+            "expectancy_usd_per_trade": -39.55882352941177,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -168.16901408450704,
+            "trades_per_5_sessions": 4.533333333333333,
+            "max_trade_close_drawdown_usd": 8965.0,
+            "exit_reasons": {
+              "target": 62,
+              "stop": 142
+            }
+          },
+          "full_et_weeks": [
+            {
+              "iso_week": "2026-W02",
+              "monday_et": "2026-01-05",
+              "friday_et": "2026-01-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W03",
+              "monday_et": "2026-01-12",
+              "friday_et": "2026-01-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W04",
+              "monday_et": "2026-01-19",
+              "friday_et": "2026-01-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W05",
+              "monday_et": "2026-01-26",
+              "friday_et": "2026-01-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W06",
+              "monday_et": "2026-02-02",
+              "friday_et": "2026-02-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W07",
+              "monday_et": "2026-02-09",
+              "friday_et": "2026-02-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W08",
+              "monday_et": "2026-02-16",
+              "friday_et": "2026-02-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W09",
+              "monday_et": "2026-02-23",
+              "friday_et": "2026-02-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W10",
+              "monday_et": "2026-03-02",
+              "friday_et": "2026-03-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W11",
+              "monday_et": "2026-03-09",
+              "friday_et": "2026-03-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W12",
+              "monday_et": "2026-03-16",
+              "friday_et": "2026-03-20",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W13",
+              "monday_et": "2026-03-23",
+              "friday_et": "2026-03-27",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W14",
+              "monday_et": "2026-03-30",
+              "friday_et": "2026-04-03",
+              "observed_rth_sessions": 2,
+              "completed_trades": 1
+            },
+            {
+              "iso_week": "2026-W15",
+              "monday_et": "2026-04-06",
+              "friday_et": "2026-04-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W16",
+              "monday_et": "2026-04-13",
+              "friday_et": "2026-04-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W17",
+              "monday_et": "2026-04-20",
+              "friday_et": "2026-04-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W18",
+              "monday_et": "2026-04-27",
+              "friday_et": "2026-05-01",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W19",
+              "monday_et": "2026-05-04",
+              "friday_et": "2026-05-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W20",
+              "monday_et": "2026-05-11",
+              "friday_et": "2026-05-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W21",
+              "monday_et": "2026-05-18",
+              "friday_et": "2026-05-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W22",
+              "monday_et": "2026-05-25",
+              "friday_et": "2026-05-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W23",
+              "monday_et": "2026-06-01",
+              "friday_et": "2026-06-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W24",
+              "monday_et": "2026-06-08",
+              "friday_et": "2026-06-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W25",
+              "monday_et": "2026-06-15",
+              "friday_et": "2026-06-19",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W28",
+              "monday_et": "2026-07-06",
+              "friday_et": "2026-07-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W29",
+              "monday_et": "2026-07-13",
+              "friday_et": "2026-07-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W30",
+              "monday_et": "2026-07-20",
+              "friday_et": "2026-07-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W31",
+              "monday_et": "2026-07-27",
+              "friday_et": "2026-07-31",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W38",
+              "monday_et": "2026-09-14",
+              "friday_et": "2026-09-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W39",
+              "monday_et": "2026-09-21",
+              "friday_et": "2026-09-25",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W40",
+              "monday_et": "2026-09-28",
+              "friday_et": "2026-10-02",
+              "observed_rth_sessions": 2,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W41",
+              "monday_et": "2026-10-05",
+              "friday_et": "2026-10-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W42",
+              "monday_et": "2026-10-12",
+              "friday_et": "2026-10-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W43",
+              "monday_et": "2026-10-19",
+              "friday_et": "2026-10-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W44",
+              "monday_et": "2026-10-26",
+              "friday_et": "2026-10-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W45",
+              "monday_et": "2026-11-02",
+              "friday_et": "2026-11-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W46",
+              "monday_et": "2026-11-09",
+              "friday_et": "2026-11-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W47",
+              "monday_et": "2026-11-16",
+              "friday_et": "2026-11-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W48",
+              "monday_et": "2026-11-23",
+              "friday_et": "2026-11-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W49",
+              "monday_et": "2026-11-30",
+              "friday_et": "2026-12-04",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W50",
+              "monday_et": "2026-12-07",
+              "friday_et": "2026-12-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            }
+          ],
+          "weeks_below_three_trades": 5,
+          "continuous_drawdown_reported": false
+        },
+        "chronological_70_30": {
+          "train_sessions": 157,
+          "first_later_session_et": "2026-08-26",
+          "train": {
+            "sessions": 157,
+            "trades": 145,
+            "wins": 47,
+            "losses": 98,
+            "win_rate_pct": 32.41379310344828,
+            "win_rate_wilson95_interval_pct": [
+              25.334643950964796,
+              40.400709354434795
+            ],
+            "profit_factor": 0.8014042126379137,
+            "net_usd": -2970.0,
+            "expectancy_usd_per_trade": -20.482758620689655,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -152.60204081632654,
+            "trades_per_5_sessions": 4.617834394904459,
+            "max_trade_close_drawdown_usd": 4845.0,
+            "exit_reasons": {
+              "target": 47,
+              "stop": 98
+            }
+          },
+          "train_full_et_weeks": [
+            {
+              "iso_week": "2026-W02",
+              "monday_et": "2026-01-05",
+              "friday_et": "2026-01-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W03",
+              "monday_et": "2026-01-12",
+              "friday_et": "2026-01-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W04",
+              "monday_et": "2026-01-19",
+              "friday_et": "2026-01-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W05",
+              "monday_et": "2026-01-26",
+              "friday_et": "2026-01-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W06",
+              "monday_et": "2026-02-02",
+              "friday_et": "2026-02-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W07",
+              "monday_et": "2026-02-09",
+              "friday_et": "2026-02-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W08",
+              "monday_et": "2026-02-16",
+              "friday_et": "2026-02-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W09",
+              "monday_et": "2026-02-23",
+              "friday_et": "2026-02-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W10",
+              "monday_et": "2026-03-02",
+              "friday_et": "2026-03-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W11",
+              "monday_et": "2026-03-09",
+              "friday_et": "2026-03-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W12",
+              "monday_et": "2026-03-16",
+              "friday_et": "2026-03-20",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W13",
+              "monday_et": "2026-03-23",
+              "friday_et": "2026-03-27",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W14",
+              "monday_et": "2026-03-30",
+              "friday_et": "2026-04-03",
+              "observed_rth_sessions": 2,
+              "completed_trades": 1
+            },
+            {
+              "iso_week": "2026-W15",
+              "monday_et": "2026-04-06",
+              "friday_et": "2026-04-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W16",
+              "monday_et": "2026-04-13",
+              "friday_et": "2026-04-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W17",
+              "monday_et": "2026-04-20",
+              "friday_et": "2026-04-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W18",
+              "monday_et": "2026-04-27",
+              "friday_et": "2026-05-01",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W19",
+              "monday_et": "2026-05-04",
+              "friday_et": "2026-05-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W20",
+              "monday_et": "2026-05-11",
+              "friday_et": "2026-05-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W21",
+              "monday_et": "2026-05-18",
+              "friday_et": "2026-05-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W22",
+              "monday_et": "2026-05-25",
+              "friday_et": "2026-05-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W23",
+              "monday_et": "2026-06-01",
+              "friday_et": "2026-06-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W24",
+              "monday_et": "2026-06-08",
+              "friday_et": "2026-06-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W25",
+              "monday_et": "2026-06-15",
+              "friday_et": "2026-06-19",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W28",
+              "monday_et": "2026-07-06",
+              "friday_et": "2026-07-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W29",
+              "monday_et": "2026-07-13",
+              "friday_et": "2026-07-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W30",
+              "monday_et": "2026-07-20",
+              "friday_et": "2026-07-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W31",
+              "monday_et": "2026-07-27",
+              "friday_et": "2026-07-31",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            }
+          ],
+          "train_weeks_below_three_trades": 3,
+          "later": {
+            "sessions": 68,
+            "trades": 59,
+            "wins": 15,
+            "losses": 44,
+            "win_rate_pct": 25.423728813559322,
+            "win_rate_wilson95_interval_pct": [
+              16.055977573236905,
+              37.79614402892727
+            ],
+            "profit_factor": 0.42857142857142855,
+            "net_usd": -5100.0,
+            "expectancy_usd_per_trade": -86.44067796610169,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -202.8409090909091,
+            "trades_per_5_sessions": 4.338235294117647,
+            "max_trade_close_drawdown_usd": 5335.0,
+            "exit_reasons": {
+              "stop": 44,
+              "target": 15
+            }
+          },
+          "later_full_et_weeks": [
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W38",
+              "monday_et": "2026-09-14",
+              "friday_et": "2026-09-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W39",
+              "monday_et": "2026-09-21",
+              "friday_et": "2026-09-25",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W40",
+              "monday_et": "2026-09-28",
+              "friday_et": "2026-10-02",
+              "observed_rth_sessions": 2,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W41",
+              "monday_et": "2026-10-05",
+              "friday_et": "2026-10-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W42",
+              "monday_et": "2026-10-12",
+              "friday_et": "2026-10-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W43",
+              "monday_et": "2026-10-19",
+              "friday_et": "2026-10-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W44",
+              "monday_et": "2026-10-26",
+              "friday_et": "2026-10-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W45",
+              "monday_et": "2026-11-02",
+              "friday_et": "2026-11-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W46",
+              "monday_et": "2026-11-09",
+              "friday_et": "2026-11-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W47",
+              "monday_et": "2026-11-16",
+              "friday_et": "2026-11-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W48",
+              "monday_et": "2026-11-23",
+              "friday_et": "2026-11-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W49",
+              "monday_et": "2026-11-30",
+              "friday_et": "2026-12-04",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W50",
+              "monday_et": "2026-12-07",
+              "friday_et": "2026-12-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            }
+          ],
+          "later_weeks_below_three_trades": 2
+        },
+        "passes": {
+          "full": false,
+          "train": false,
+          "later": false
+        }
+      }
+    },
+    "swing": {
+      "development_2025": {
+        "periods": [
+          {
+            "label": "NQH5",
+            "contract": "NQH5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQH5",
+              "source_file": "/workspace/nq_validation_data/nqh5_2025_full_1m.csv",
+              "source_file_sha256": "1d5bb207ebd3d1ae734851c8dc530eb34e72f0989e8086aa34dbebc98852cdec",
+              "rows_for_contract": 74062,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-01-01T23:00:00+00:00",
+              "last_bar_utc": "2025-03-21T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 255600,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 1,
+            "signals_after_time_filter": 892,
+            "full": {
+              "sessions": 53,
+              "trades": 50,
+              "wins": 28,
+              "losses": 22,
+              "win_rate_pct": 56.0,
+              "win_rate_wilson95_interval_pct": [
+                42.30602802165686,
+                68.83780078874284
+              ],
+              "profit_factor": 0.967479674796748,
+              "net_usd": -240.0,
+              "expectancy_usd_per_trade": -4.8,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -335.45454545454544,
+              "trades_per_5_sessions": 4.716981132075472,
+              "max_trade_close_drawdown_usd": 3570.0,
+              "exit_reasons": {
+                "target": 28,
+                "stop": 22
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W02",
+                "monday_et": "2025-01-06",
+                "friday_et": "2025-01-10",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W03",
+                "monday_et": "2025-01-13",
+                "friday_et": "2025-01-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W04",
+                "monday_et": "2025-01-20",
+                "friday_et": "2025-01-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W05",
+                "monday_et": "2025-01-27",
+                "friday_et": "2025-01-31",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W06",
+                "monday_et": "2025-02-03",
+                "friday_et": "2025-02-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W07",
+                "monday_et": "2025-02-10",
+                "friday_et": "2025-02-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W08",
+                "monday_et": "2025-02-17",
+                "friday_et": "2025-02-21",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W09",
+                "monday_et": "2025-02-24",
+                "friday_et": "2025-02-28",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W10",
+                "monday_et": "2025-03-03",
+                "friday_et": "2025-03-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W11",
+                "monday_et": "2025-03-10",
+                "friday_et": "2025-03-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 44,
+              "max_estimated_entry_margin_usd": 44375.5,
+              "min_estimated_entry_margin_headroom_usd": 54027.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQM5",
+            "contract": "NQM5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQM5",
+              "source_file": "/workspace/nq_validation_data/nqm5_2025_full_1m.csv",
+              "source_file_sha256": "cef2d8eb4e8d59cc05e360b4cff22f22986eb6178be023a96be7e757020fa4a3",
+              "rows_for_contract": 99702,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-03-02T23:00:00+00:00",
+              "last_bar_utc": "2025-06-20T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 262860,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 5,
+            "signals_after_time_filter": 946,
+            "full": {
+              "sessions": 62,
+              "trades": 55,
+              "wins": 34,
+              "losses": 21,
+              "win_rate_pct": 61.81818181818182,
+              "win_rate_wilson95_interval_pct": [
+                48.60922023248993,
+                73.4840457411062
+              ],
+              "profit_factor": 1.9817142857142858,
+              "net_usd": 4295.0,
+              "expectancy_usd_per_trade": 78.0909090909091,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -208.33333333333334,
+              "trades_per_5_sessions": 4.435483870967742,
+              "max_trade_close_drawdown_usd": 615.0,
+              "exit_reasons": {
+                "target": 34,
+                "stop": 21
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W13",
+                "monday_et": "2025-03-24",
+                "friday_et": "2025-03-28",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W14",
+                "monday_et": "2025-03-31",
+                "friday_et": "2025-04-04",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W15",
+                "monday_et": "2025-04-07",
+                "friday_et": "2025-04-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W16",
+                "monday_et": "2025-04-14",
+                "friday_et": "2025-04-18",
+                "observed_rth_sessions": 4,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2025-W17",
+                "monday_et": "2025-04-21",
+                "friday_et": "2025-04-25",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W18",
+                "monday_et": "2025-04-28",
+                "friday_et": "2025-05-02",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W19",
+                "monday_et": "2025-05-05",
+                "friday_et": "2025-05-09",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W20",
+                "monday_et": "2025-05-12",
+                "friday_et": "2025-05-16",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W21",
+                "monday_et": "2025-05-19",
+                "friday_et": "2025-05-23",
+                "observed_rth_sessions": 5,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2025-W22",
+                "monday_et": "2025-05-26",
+                "friday_et": "2025-05-30",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W23",
+                "monday_et": "2025-06-02",
+                "friday_et": "2025-06-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W24",
+                "monday_et": "2025-06-09",
+                "friday_et": "2025-06-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 43,
+              "max_estimated_entry_margin_usd": 43958.5,
+              "min_estimated_entry_margin_headroom_usd": 59608.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQU5",
+            "contract": "NQU5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQU5",
+              "source_file": "/workspace/nq_validation_data/nqu5_2025_full_1m.csv",
+              "source_file_sha256": "f9920759e39e8c47dedb25db78bb3800aafc919c1ec8334ab4a7541e8fc80077",
+              "rows_for_contract": 97754,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-06-01T22:00:00+00:00",
+              "last_bar_utc": "2025-09-19T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 190860,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 4,
+            "signals_after_time_filter": 1100,
+            "full": {
+              "sessions": 63,
+              "trades": 58,
+              "wins": 30,
+              "losses": 28,
+              "win_rate_pct": 51.724137931034484,
+              "win_rate_wilson95_interval_pct": [
+                39.16226178340948,
+                64.07181457594501
+              ],
+              "profit_factor": 1.9053549190535493,
+              "net_usd": 3635.0,
+              "expectancy_usd_per_trade": 62.672413793103445,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -143.39285714285714,
+              "trades_per_5_sessions": 4.603174603174603,
+              "max_trade_close_drawdown_usd": 1170.0,
+              "exit_reasons": {
+                "target": 30,
+                "stop": 28
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W26",
+                "monday_et": "2025-06-23",
+                "friday_et": "2025-06-27",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W27",
+                "monday_et": "2025-06-30",
+                "friday_et": "2025-07-04",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W28",
+                "monday_et": "2025-07-07",
+                "friday_et": "2025-07-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2025-W29",
+                "monday_et": "2025-07-14",
+                "friday_et": "2025-07-18",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W30",
+                "monday_et": "2025-07-21",
+                "friday_et": "2025-07-25",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W31",
+                "monday_et": "2025-07-28",
+                "friday_et": "2025-08-01",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W32",
+                "monday_et": "2025-08-04",
+                "friday_et": "2025-08-08",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W33",
+                "monday_et": "2025-08-11",
+                "friday_et": "2025-08-15",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W34",
+                "monday_et": "2025-08-18",
+                "friday_et": "2025-08-22",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W35",
+                "monday_et": "2025-08-25",
+                "friday_et": "2025-08-29",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W36",
+                "monday_et": "2025-09-01",
+                "friday_et": "2025-09-05",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W37",
+                "monday_et": "2025-09-08",
+                "friday_et": "2025-09-12",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 49,
+              "max_estimated_entry_margin_usd": 49051.0,
+              "min_estimated_entry_margin_headroom_usd": 54040.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQZ5",
+            "contract": "NQZ5",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQZ5",
+              "source_file": "/workspace/nq_validation_data/nqz5_2025_full_1m.csv",
+              "source_file_sha256": "f62b95b84391fc8378faddc0be2925ac6bec38fe336d03f9ca68ee0f40b4cc87",
+              "rows_for_contract": 97501,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-09-01T00:16:00+00:00",
+              "last_bar_utc": "2025-12-19T14:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 255600,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 6,
+            "signals_after_time_filter": 1176,
+            "full": {
+              "sessions": 63,
+              "trades": 61,
+              "wins": 29,
+              "losses": 32,
+              "win_rate_pct": 47.540983606557376,
+              "win_rate_wilson95_interval_pct": [
+                35.530487422845255,
+                59.84284307501431
+              ],
+              "profit_factor": 0.7998918334234721,
+              "net_usd": -1850.0,
+              "expectancy_usd_per_trade": -30.327868852459016,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -288.90625,
+              "trades_per_5_sessions": 4.841269841269841,
+              "max_trade_close_drawdown_usd": 4225.0,
+              "exit_reasons": {
+                "target": 29,
+                "stop": 32
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W39",
+                "monday_et": "2025-09-22",
+                "friday_et": "2025-09-26",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W40",
+                "monday_et": "2025-09-29",
+                "friday_et": "2025-10-03",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W41",
+                "monday_et": "2025-10-06",
+                "friday_et": "2025-10-10",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W42",
+                "monday_et": "2025-10-13",
+                "friday_et": "2025-10-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W43",
+                "monday_et": "2025-10-20",
+                "friday_et": "2025-10-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W44",
+                "monday_et": "2025-10-27",
+                "friday_et": "2025-10-31",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W45",
+                "monday_et": "2025-11-03",
+                "friday_et": "2025-11-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W46",
+                "monday_et": "2025-11-10",
+                "friday_et": "2025-11-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W47",
+                "monday_et": "2025-11-17",
+                "friday_et": "2025-11-21",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W48",
+                "monday_et": "2025-11-24",
+                "friday_et": "2025-11-28",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2025-W49",
+                "monday_et": "2025-12-01",
+                "friday_et": "2025-12-05",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2025-W50",
+                "monday_et": "2025-12-08",
+                "friday_et": "2025-12-12",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 49,
+              "max_estimated_entry_margin_usd": 52592.0,
+              "min_estimated_entry_margin_headroom_usd": 45376.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQH6",
+            "contract": "NQH6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQH6",
+              "source_file": "/workspace/nq_validation_data/nqh6_2025_full_1m.csv",
+              "source_file_sha256": "9bfdc620703a1cbba86aab97b5f3db05276dd8bb908e60346fbaeacca5bbaecc",
+              "rows_for_contract": 21999,
+              "session_end_date_start": "2025-01-01",
+              "session_end_date_end": "2025-12-31",
+              "first_bar_utc": "2025-12-01T00:04:00+00:00",
+              "last_bar_utc": "2025-12-31T21:59:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 176820,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 1,
+            "signals_after_time_filter": 81,
+            "full": {
+              "sessions": 8,
+              "trades": 8,
+              "wins": 0,
+              "losses": 8,
+              "win_rate_pct": 0.0,
+              "win_rate_wilson95_interval_pct": [
+                0.0,
+                32.440756488388026
+              ],
+              "profit_factor": 0.0,
+              "net_usd": -2215.0,
+              "expectancy_usd_per_trade": -276.875,
+              "average_win_usd": 0.0,
+              "average_loss_usd": -276.875,
+              "trades_per_5_sessions": 5.0,
+              "max_trade_close_drawdown_usd": 2215.0,
+              "exit_reasons": {
+                "stop": 8
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2025-W52",
+                "monday_et": "2025-12-22",
+                "friday_et": "2025-12-26",
+                "observed_rth_sessions": 4,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 7,
+              "max_estimated_entry_margin_usd": 51817.0,
+              "min_estimated_entry_margin_headroom_usd": 46591.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          }
+        ],
+        "pooled_disjoint_windows": {
+          "sessions": 249,
+          "full": {
+            "sessions": 249,
+            "trades": 232,
+            "wins": 121,
+            "losses": 111,
+            "win_rate_pct": 52.1551724137931,
+            "win_rate_wilson95_interval_pct": [
+              45.7446191225402,
+              58.495517471765226
+            ],
+            "profit_factor": 1.1331252295262577,
+            "net_usd": 3625.0,
+            "expectancy_usd_per_trade": 15.625,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -245.3153153153153,
+            "trades_per_5_sessions": 4.658634538152611,
+            "max_trade_close_drawdown_usd": 4320.0,
+            "exit_reasons": {
+              "target": 121,
+              "stop": 111
+            }
+          },
+          "full_et_weeks": [
+            {
+              "iso_week": "2025-W02",
+              "monday_et": "2025-01-06",
+              "friday_et": "2025-01-10",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W03",
+              "monday_et": "2025-01-13",
+              "friday_et": "2025-01-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W04",
+              "monday_et": "2025-01-20",
+              "friday_et": "2025-01-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W05",
+              "monday_et": "2025-01-27",
+              "friday_et": "2025-01-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W06",
+              "monday_et": "2025-02-03",
+              "friday_et": "2025-02-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W07",
+              "monday_et": "2025-02-10",
+              "friday_et": "2025-02-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W08",
+              "monday_et": "2025-02-17",
+              "friday_et": "2025-02-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W09",
+              "monday_et": "2025-02-24",
+              "friday_et": "2025-02-28",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W10",
+              "monday_et": "2025-03-03",
+              "friday_et": "2025-03-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W11",
+              "monday_et": "2025-03-10",
+              "friday_et": "2025-03-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W12",
+              "monday_et": "2025-03-17",
+              "friday_et": "2025-03-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W13",
+              "monday_et": "2025-03-24",
+              "friday_et": "2025-03-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W14",
+              "monday_et": "2025-03-31",
+              "friday_et": "2025-04-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W15",
+              "monday_et": "2025-04-07",
+              "friday_et": "2025-04-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W16",
+              "monday_et": "2025-04-14",
+              "friday_et": "2025-04-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W17",
+              "monday_et": "2025-04-21",
+              "friday_et": "2025-04-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W18",
+              "monday_et": "2025-04-28",
+              "friday_et": "2025-05-02",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W19",
+              "monday_et": "2025-05-05",
+              "friday_et": "2025-05-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W20",
+              "monday_et": "2025-05-12",
+              "friday_et": "2025-05-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W21",
+              "monday_et": "2025-05-19",
+              "friday_et": "2025-05-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W22",
+              "monday_et": "2025-05-26",
+              "friday_et": "2025-05-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W23",
+              "monday_et": "2025-06-02",
+              "friday_et": "2025-06-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W24",
+              "monday_et": "2025-06-09",
+              "friday_et": "2025-06-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W25",
+              "monday_et": "2025-06-16",
+              "friday_et": "2025-06-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W26",
+              "monday_et": "2025-06-23",
+              "friday_et": "2025-06-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W27",
+              "monday_et": "2025-06-30",
+              "friday_et": "2025-07-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W28",
+              "monday_et": "2025-07-07",
+              "friday_et": "2025-07-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W29",
+              "monday_et": "2025-07-14",
+              "friday_et": "2025-07-18",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W30",
+              "monday_et": "2025-07-21",
+              "friday_et": "2025-07-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W31",
+              "monday_et": "2025-07-28",
+              "friday_et": "2025-08-01",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W32",
+              "monday_et": "2025-08-04",
+              "friday_et": "2025-08-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W33",
+              "monday_et": "2025-08-11",
+              "friday_et": "2025-08-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W34",
+              "monday_et": "2025-08-18",
+              "friday_et": "2025-08-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W35",
+              "monday_et": "2025-08-25",
+              "friday_et": "2025-08-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W36",
+              "monday_et": "2025-09-01",
+              "friday_et": "2025-09-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W37",
+              "monday_et": "2025-09-08",
+              "friday_et": "2025-09-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W38",
+              "monday_et": "2025-09-15",
+              "friday_et": "2025-09-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W39",
+              "monday_et": "2025-09-22",
+              "friday_et": "2025-09-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W40",
+              "monday_et": "2025-09-29",
+              "friday_et": "2025-10-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W41",
+              "monday_et": "2025-10-06",
+              "friday_et": "2025-10-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W42",
+              "monday_et": "2025-10-13",
+              "friday_et": "2025-10-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W43",
+              "monday_et": "2025-10-20",
+              "friday_et": "2025-10-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W44",
+              "monday_et": "2025-10-27",
+              "friday_et": "2025-10-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W45",
+              "monday_et": "2025-11-03",
+              "friday_et": "2025-11-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W46",
+              "monday_et": "2025-11-10",
+              "friday_et": "2025-11-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W47",
+              "monday_et": "2025-11-17",
+              "friday_et": "2025-11-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W48",
+              "monday_et": "2025-11-24",
+              "friday_et": "2025-11-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W49",
+              "monday_et": "2025-12-01",
+              "friday_et": "2025-12-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W50",
+              "monday_et": "2025-12-08",
+              "friday_et": "2025-12-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W51",
+              "monday_et": "2025-12-15",
+              "friday_et": "2025-12-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W52",
+              "monday_et": "2025-12-22",
+              "friday_et": "2025-12-26",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            }
+          ],
+          "weeks_below_three_trades": 0,
+          "continuous_drawdown_reported": false
+        },
+        "chronological_70_30": {
+          "train_sessions": 174,
+          "first_later_session_et": "2025-09-15",
+          "train": {
+            "sessions": 174,
+            "trades": 159,
+            "wins": 90,
+            "losses": 69,
+            "win_rate_pct": 56.60377358490566,
+            "win_rate_wilson95_interval_pct": [
+              48.83412392288156,
+              64.06185487274152
+            ],
+            "profit_factor": 1.4659853082082401,
+            "net_usd": 7295.0,
+            "expectancy_usd_per_trade": 45.880503144654085,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -226.8840579710145,
+            "trades_per_5_sessions": 4.568965517241379,
+            "max_trade_close_drawdown_usd": 3570.0,
+            "exit_reasons": {
+              "target": 90,
+              "stop": 69
+            }
+          },
+          "train_full_et_weeks": [
+            {
+              "iso_week": "2025-W02",
+              "monday_et": "2025-01-06",
+              "friday_et": "2025-01-10",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W03",
+              "monday_et": "2025-01-13",
+              "friday_et": "2025-01-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W04",
+              "monday_et": "2025-01-20",
+              "friday_et": "2025-01-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W05",
+              "monday_et": "2025-01-27",
+              "friday_et": "2025-01-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W06",
+              "monday_et": "2025-02-03",
+              "friday_et": "2025-02-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W07",
+              "monday_et": "2025-02-10",
+              "friday_et": "2025-02-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W08",
+              "monday_et": "2025-02-17",
+              "friday_et": "2025-02-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W09",
+              "monday_et": "2025-02-24",
+              "friday_et": "2025-02-28",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W10",
+              "monday_et": "2025-03-03",
+              "friday_et": "2025-03-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W11",
+              "monday_et": "2025-03-10",
+              "friday_et": "2025-03-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W12",
+              "monday_et": "2025-03-17",
+              "friday_et": "2025-03-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W13",
+              "monday_et": "2025-03-24",
+              "friday_et": "2025-03-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W14",
+              "monday_et": "2025-03-31",
+              "friday_et": "2025-04-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W15",
+              "monday_et": "2025-04-07",
+              "friday_et": "2025-04-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W16",
+              "monday_et": "2025-04-14",
+              "friday_et": "2025-04-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W17",
+              "monday_et": "2025-04-21",
+              "friday_et": "2025-04-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W18",
+              "monday_et": "2025-04-28",
+              "friday_et": "2025-05-02",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W19",
+              "monday_et": "2025-05-05",
+              "friday_et": "2025-05-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W20",
+              "monday_et": "2025-05-12",
+              "friday_et": "2025-05-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W21",
+              "monday_et": "2025-05-19",
+              "friday_et": "2025-05-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W22",
+              "monday_et": "2025-05-26",
+              "friday_et": "2025-05-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W23",
+              "monday_et": "2025-06-02",
+              "friday_et": "2025-06-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W24",
+              "monday_et": "2025-06-09",
+              "friday_et": "2025-06-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W25",
+              "monday_et": "2025-06-16",
+              "friday_et": "2025-06-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W26",
+              "monday_et": "2025-06-23",
+              "friday_et": "2025-06-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W27",
+              "monday_et": "2025-06-30",
+              "friday_et": "2025-07-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W28",
+              "monday_et": "2025-07-07",
+              "friday_et": "2025-07-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2025-W29",
+              "monday_et": "2025-07-14",
+              "friday_et": "2025-07-18",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W30",
+              "monday_et": "2025-07-21",
+              "friday_et": "2025-07-25",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W31",
+              "monday_et": "2025-07-28",
+              "friday_et": "2025-08-01",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W32",
+              "monday_et": "2025-08-04",
+              "friday_et": "2025-08-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W33",
+              "monday_et": "2025-08-11",
+              "friday_et": "2025-08-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W34",
+              "monday_et": "2025-08-18",
+              "friday_et": "2025-08-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W35",
+              "monday_et": "2025-08-25",
+              "friday_et": "2025-08-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W36",
+              "monday_et": "2025-09-01",
+              "friday_et": "2025-09-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W37",
+              "monday_et": "2025-09-08",
+              "friday_et": "2025-09-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            }
+          ],
+          "train_weeks_below_three_trades": 0,
+          "later": {
+            "sessions": 75,
+            "trades": 73,
+            "wins": 31,
+            "losses": 42,
+            "win_rate_pct": 42.465753424657535,
+            "win_rate_wilson95_interval_pct": [
+              31.784191542578867,
+              53.90061953620611
+            ],
+            "profit_factor": 0.6829373650107992,
+            "net_usd": -3670.0,
+            "expectancy_usd_per_trade": -50.273972602739725,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -275.5952380952381,
+            "trades_per_5_sessions": 4.866666666666666,
+            "max_trade_close_drawdown_usd": 4320.0,
+            "exit_reasons": {
+              "stop": 42,
+              "target": 31
+            }
+          },
+          "later_full_et_weeks": [
+            {
+              "iso_week": "2025-W38",
+              "monday_et": "2025-09-15",
+              "friday_et": "2025-09-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W39",
+              "monday_et": "2025-09-22",
+              "friday_et": "2025-09-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W40",
+              "monday_et": "2025-09-29",
+              "friday_et": "2025-10-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W41",
+              "monday_et": "2025-10-06",
+              "friday_et": "2025-10-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W42",
+              "monday_et": "2025-10-13",
+              "friday_et": "2025-10-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W43",
+              "monday_et": "2025-10-20",
+              "friday_et": "2025-10-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W44",
+              "monday_et": "2025-10-27",
+              "friday_et": "2025-10-31",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W45",
+              "monday_et": "2025-11-03",
+              "friday_et": "2025-11-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W46",
+              "monday_et": "2025-11-10",
+              "friday_et": "2025-11-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W47",
+              "monday_et": "2025-11-17",
+              "friday_et": "2025-11-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W48",
+              "monday_et": "2025-11-24",
+              "friday_et": "2025-11-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2025-W49",
+              "monday_et": "2025-12-01",
+              "friday_et": "2025-12-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W50",
+              "monday_et": "2025-12-08",
+              "friday_et": "2025-12-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W51",
+              "monday_et": "2025-12-15",
+              "friday_et": "2025-12-19",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2025-W52",
+              "monday_et": "2025-12-22",
+              "friday_et": "2025-12-26",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            }
+          ],
+          "later_weeks_below_three_trades": 0
+        },
+        "passes": {
+          "full": false,
+          "train": false,
+          "later": false
+        }
+      },
+      "cross_contract_2026": {
+        "periods": [
+          {
+            "label": "NQH6_Q1_2026",
+            "contract": "NQH6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQH6",
+              "source_file": "/workspace/nq_validation_data/nqh6_q1_2026_1m_v2.csv",
+              "source_file_sha256": "b648edff94e17887434415372886019d46ee910acc362aa6e8ad589f9ba9fc13",
+              "rows_for_contract": 75238,
+              "session_end_date_start": "2026-01-02",
+              "session_end_date_end": "2026-03-19",
+              "first_bar_utc": "2026-01-01T23:00:00+00:00",
+              "last_bar_utc": "2026-03-19T20:59:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 176460,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 2,
+            "signals_after_time_filter": 975,
+            "full": {
+              "sessions": 55,
+              "trades": 52,
+              "wins": 32,
+              "losses": 20,
+              "win_rate_pct": 61.53846153846154,
+              "win_rate_wilson95_interval_pct": [
+                47.95987371581939,
+                73.5295362197838
+              ],
+              "profit_factor": 1.1640513552068474,
+              "net_usd": 1150.0,
+              "expectancy_usd_per_trade": 22.115384615384617,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -350.5,
+              "trades_per_5_sessions": 4.7272727272727275,
+              "max_trade_close_drawdown_usd": 2155.0,
+              "exit_reasons": {
+                "target": 32,
+                "stop": 20
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W02",
+                "monday_et": "2026-01-05",
+                "friday_et": "2026-01-09",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W03",
+                "monday_et": "2026-01-12",
+                "friday_et": "2026-01-16",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W04",
+                "monday_et": "2026-01-19",
+                "friday_et": "2026-01-23",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W05",
+                "monday_et": "2026-01-26",
+                "friday_et": "2026-01-30",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W06",
+                "monday_et": "2026-02-02",
+                "friday_et": "2026-02-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W07",
+                "monday_et": "2026-02-09",
+                "friday_et": "2026-02-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W08",
+                "monday_et": "2026-02-16",
+                "friday_et": "2026-02-20",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W09",
+                "monday_et": "2026-02-23",
+                "friday_et": "2026-02-27",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W10",
+                "monday_et": "2026-03-02",
+                "friday_et": "2026-03-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W11",
+                "monday_et": "2026-03-09",
+                "friday_et": "2026-03-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 43,
+              "max_estimated_entry_margin_usd": 52347.5,
+              "min_estimated_entry_margin_headroom_usd": 48666.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQM6_Q2_2026",
+            "contract": "NQM6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQM6",
+              "source_file": "/workspace/nq_validation_data/nqm6_q2_2026_1m.csv",
+              "source_file_sha256": "40980a8c73709853790aaf50e03816a4c53a94aca7f0c943aab0715d1fb1155d",
+              "rows_for_contract": 77023,
+              "session_end_date_start": "2026-04-01",
+              "session_end_date_end": "2026-06-19",
+              "first_bar_utc": "2026-04-01T00:00:00+00:00",
+              "last_bar_utc": "2026-06-18T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 204360,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 2,
+            "signals_after_time_filter": 935,
+            "full": {
+              "sessions": 55,
+              "trades": 52,
+              "wins": 29,
+              "losses": 23,
+              "win_rate_pct": 55.76923076923077,
+              "win_rate_wilson95_interval_pct": [
+                42.33976178720288,
+                68.4049431805987
+              ],
+              "profit_factor": 0.7588506926629041,
+              "net_usd": -2350.0,
+              "expectancy_usd_per_trade": -45.19230769230769,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -423.69565217391306,
+              "trades_per_5_sessions": 4.7272727272727275,
+              "max_trade_close_drawdown_usd": 4500.0,
+              "exit_reasons": {
+                "stop": 23,
+                "target": 29
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W15",
+                "monday_et": "2026-04-06",
+                "friday_et": "2026-04-10",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W16",
+                "monday_et": "2026-04-13",
+                "friday_et": "2026-04-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W17",
+                "monday_et": "2026-04-20",
+                "friday_et": "2026-04-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W18",
+                "monday_et": "2026-04-27",
+                "friday_et": "2026-05-01",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W19",
+                "monday_et": "2026-05-04",
+                "friday_et": "2026-05-08",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W20",
+                "monday_et": "2026-05-11",
+                "friday_et": "2026-05-15",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W21",
+                "monday_et": "2026-05-18",
+                "friday_et": "2026-05-22",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W22",
+                "monday_et": "2026-05-25",
+                "friday_et": "2026-05-29",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W23",
+                "monday_et": "2026-06-01",
+                "friday_et": "2026-06-05",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W24",
+                "monday_et": "2026-06-08",
+                "friday_et": "2026-06-12",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 43,
+              "max_estimated_entry_margin_usd": 61470.0,
+              "min_estimated_entry_margin_headroom_usd": 35708.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQU6_Q3_2026",
+            "contract": "NQU6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQU6",
+              "source_file": "/workspace/nq_validation_data/nqu6_q3_2026_full_1m.csv",
+              "source_file_sha256": "9dbc65fa3aae23dd6d0a4c759a5c53c51d43c76f52f9b04770c2e6d6a6f23c24",
+              "rows_for_contract": 86540,
+              "session_end_date_start": "2026-06-20",
+              "session_end_date_end": "2026-09-18",
+              "first_bar_utc": "2026-06-18T22:00:00+00:00",
+              "last_bar_utc": "2026-09-18T13:29:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 190860,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 2,
+            "signals_after_time_filter": 1021,
+            "full": {
+              "sessions": 63,
+              "trades": 54,
+              "wins": 36,
+              "losses": 18,
+              "win_rate_pct": 66.66666666666667,
+              "win_rate_wilson95_interval_pct": [
+                53.36096360112935,
+                77.75858346250743
+              ],
+              "profit_factor": 1.2126816380449141,
+              "net_usd": 1610.0,
+              "expectancy_usd_per_trade": 29.814814814814813,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -420.55555555555554,
+              "trades_per_5_sessions": 4.285714285714286,
+              "max_trade_close_drawdown_usd": 2265.0,
+              "exit_reasons": {
+                "target": 36,
+                "stop": 18
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W26",
+                "monday_et": "2026-06-22",
+                "friday_et": "2026-06-26",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W27",
+                "monday_et": "2026-06-29",
+                "friday_et": "2026-07-03",
+                "observed_rth_sessions": 4,
+                "completed_trades": 2
+              },
+              {
+                "iso_week": "2026-W28",
+                "monday_et": "2026-07-06",
+                "friday_et": "2026-07-10",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W29",
+                "monday_et": "2026-07-13",
+                "friday_et": "2026-07-17",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W30",
+                "monday_et": "2026-07-20",
+                "friday_et": "2026-07-24",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W31",
+                "monday_et": "2026-07-27",
+                "friday_et": "2026-07-31",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W32",
+                "monday_et": "2026-08-03",
+                "friday_et": "2026-08-07",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W33",
+                "monday_et": "2026-08-10",
+                "friday_et": "2026-08-14",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W34",
+                "monday_et": "2026-08-17",
+                "friday_et": "2026-08-21",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W35",
+                "monday_et": "2026-08-24",
+                "friday_et": "2026-08-28",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W36",
+                "monday_et": "2026-08-31",
+                "friday_et": "2026-09-04",
+                "observed_rth_sessions": 4,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2026-W37",
+                "monday_et": "2026-09-07",
+                "friday_et": "2026-09-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 1,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 44,
+              "max_estimated_entry_margin_usd": 61692.0,
+              "min_estimated_entry_margin_headroom_usd": 38305.5,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          },
+          {
+            "label": "NQZ6_Q4_2026",
+            "contract": "NQZ6",
+            "source": {
+              "provider": "Massive futures aggregates",
+              "endpoint": "/futures/v1/aggs/{ticker}",
+              "interval": "1min",
+              "contract": "NQZ6",
+              "source_file": "/workspace/nq_validation_data/nq_front_month_1m_2026-10-01_to_2026-12-22.csv",
+              "source_file_sha256": "5af899d350d9bc2a5195882265c12efff34b5f15e2ea5595e9626bcb60dd34f3",
+              "rows_for_contract": 70995,
+              "session_end_date_start": "2026-10-01",
+              "session_end_date_end": "2026-12-11",
+              "first_bar_utc": "2026-10-01T00:00:00+00:00",
+              "last_bar_utc": "2026-12-11T21:59:00+00:00",
+              "median_gap_seconds": 60,
+              "max_gap_seconds": 189960,
+              "duplicate_timestamps": 0
+            },
+            "boundary_signals_excluded": 4,
+            "signals_after_time_filter": 905,
+            "full": {
+              "sessions": 52,
+              "trades": 46,
+              "wins": 29,
+              "losses": 17,
+              "win_rate_pct": 63.04347826086956,
+              "win_rate_wilson95_interval_pct": [
+                48.60009642338971,
+                75.47624540916037
+              ],
+              "profit_factor": 0.7699115044247787,
+              "net_usd": -2210.0,
+              "expectancy_usd_per_trade": -48.04347826086956,
+              "average_win_usd": 255.0,
+              "average_loss_usd": -565.0,
+              "trades_per_5_sessions": 4.423076923076923,
+              "max_trade_close_drawdown_usd": 3615.0,
+              "exit_reasons": {
+                "target": 29,
+                "stop": 17
+              }
+            },
+            "full_et_weeks": [
+              {
+                "iso_week": "2026-W41",
+                "monday_et": "2026-10-05",
+                "friday_et": "2026-10-09",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W42",
+                "monday_et": "2026-10-12",
+                "friday_et": "2026-10-16",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W43",
+                "monday_et": "2026-10-19",
+                "friday_et": "2026-10-23",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W44",
+                "monday_et": "2026-10-26",
+                "friday_et": "2026-10-30",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W45",
+                "monday_et": "2026-11-02",
+                "friday_et": "2026-11-06",
+                "observed_rth_sessions": 5,
+                "completed_trades": 3
+              },
+              {
+                "iso_week": "2026-W46",
+                "monday_et": "2026-11-09",
+                "friday_et": "2026-11-13",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W47",
+                "monday_et": "2026-11-16",
+                "friday_et": "2026-11-20",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W48",
+                "monday_et": "2026-11-23",
+                "friday_et": "2026-11-27",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              },
+              {
+                "iso_week": "2026-W49",
+                "monday_et": "2026-11-30",
+                "friday_et": "2026-12-04",
+                "observed_rth_sessions": 5,
+                "completed_trades": 5
+              },
+              {
+                "iso_week": "2026-W50",
+                "monday_et": "2026-12-07",
+                "friday_et": "2026-12-11",
+                "observed_rth_sessions": 5,
+                "completed_trades": 4
+              }
+            ],
+            "full_et_weeks_below_three_trades": 0,
+            "order_diagnostics": {
+              "first_bar_stops_differing_from_fill_based": 37,
+              "max_estimated_entry_margin_usd": 63020.5,
+              "min_estimated_entry_margin_headroom_usd": 37257.0,
+              "open_position_at_end": false,
+              "pending_order_at_end": false
+            }
+          }
+        ],
+        "pooled_disjoint_windows": {
+          "sessions": 225,
+          "full": {
+            "sessions": 225,
+            "trades": 204,
+            "wins": 126,
+            "losses": 78,
+            "win_rate_pct": 61.76470588235294,
+            "win_rate_wilson95_interval_pct": [
+              54.93698847799827,
+              68.15753764415037
+            ],
+            "profit_factor": 0.946949602122016,
+            "net_usd": -1800.0,
+            "expectancy_usd_per_trade": -8.823529411764707,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -435.0,
+            "trades_per_5_sessions": 4.533333333333333,
+            "max_trade_close_drawdown_usd": 5855.0,
+            "exit_reasons": {
+              "target": 126,
+              "stop": 78
+            }
+          },
+          "full_et_weeks": [
+            {
+              "iso_week": "2026-W02",
+              "monday_et": "2026-01-05",
+              "friday_et": "2026-01-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W03",
+              "monday_et": "2026-01-12",
+              "friday_et": "2026-01-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W04",
+              "monday_et": "2026-01-19",
+              "friday_et": "2026-01-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W05",
+              "monday_et": "2026-01-26",
+              "friday_et": "2026-01-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W06",
+              "monday_et": "2026-02-02",
+              "friday_et": "2026-02-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W07",
+              "monday_et": "2026-02-09",
+              "friday_et": "2026-02-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W08",
+              "monday_et": "2026-02-16",
+              "friday_et": "2026-02-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W09",
+              "monday_et": "2026-02-23",
+              "friday_et": "2026-02-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W10",
+              "monday_et": "2026-03-02",
+              "friday_et": "2026-03-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W11",
+              "monday_et": "2026-03-09",
+              "friday_et": "2026-03-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W12",
+              "monday_et": "2026-03-16",
+              "friday_et": "2026-03-20",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W13",
+              "monday_et": "2026-03-23",
+              "friday_et": "2026-03-27",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W14",
+              "monday_et": "2026-03-30",
+              "friday_et": "2026-04-03",
+              "observed_rth_sessions": 2,
+              "completed_trades": 1
+            },
+            {
+              "iso_week": "2026-W15",
+              "monday_et": "2026-04-06",
+              "friday_et": "2026-04-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W16",
+              "monday_et": "2026-04-13",
+              "friday_et": "2026-04-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W17",
+              "monday_et": "2026-04-20",
+              "friday_et": "2026-04-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W18",
+              "monday_et": "2026-04-27",
+              "friday_et": "2026-05-01",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W19",
+              "monday_et": "2026-05-04",
+              "friday_et": "2026-05-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W20",
+              "monday_et": "2026-05-11",
+              "friday_et": "2026-05-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W21",
+              "monday_et": "2026-05-18",
+              "friday_et": "2026-05-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W22",
+              "monday_et": "2026-05-25",
+              "friday_et": "2026-05-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W23",
+              "monday_et": "2026-06-01",
+              "friday_et": "2026-06-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W24",
+              "monday_et": "2026-06-08",
+              "friday_et": "2026-06-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W25",
+              "monday_et": "2026-06-15",
+              "friday_et": "2026-06-19",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W28",
+              "monday_et": "2026-07-06",
+              "friday_et": "2026-07-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W29",
+              "monday_et": "2026-07-13",
+              "friday_et": "2026-07-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W30",
+              "monday_et": "2026-07-20",
+              "friday_et": "2026-07-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W31",
+              "monday_et": "2026-07-27",
+              "friday_et": "2026-07-31",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W35",
+              "monday_et": "2026-08-24",
+              "friday_et": "2026-08-28",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W38",
+              "monday_et": "2026-09-14",
+              "friday_et": "2026-09-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W39",
+              "monday_et": "2026-09-21",
+              "friday_et": "2026-09-25",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W40",
+              "monday_et": "2026-09-28",
+              "friday_et": "2026-10-02",
+              "observed_rth_sessions": 2,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W41",
+              "monday_et": "2026-10-05",
+              "friday_et": "2026-10-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W42",
+              "monday_et": "2026-10-12",
+              "friday_et": "2026-10-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W43",
+              "monday_et": "2026-10-19",
+              "friday_et": "2026-10-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W44",
+              "monday_et": "2026-10-26",
+              "friday_et": "2026-10-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W45",
+              "monday_et": "2026-11-02",
+              "friday_et": "2026-11-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W46",
+              "monday_et": "2026-11-09",
+              "friday_et": "2026-11-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W47",
+              "monday_et": "2026-11-16",
+              "friday_et": "2026-11-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W48",
+              "monday_et": "2026-11-23",
+              "friday_et": "2026-11-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W49",
+              "monday_et": "2026-11-30",
+              "friday_et": "2026-12-04",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W50",
+              "monday_et": "2026-12-07",
+              "friday_et": "2026-12-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            }
+          ],
+          "weeks_below_three_trades": 5,
+          "continuous_drawdown_reported": false
+        },
+        "chronological_70_30": {
+          "train_sessions": 157,
+          "first_later_session_et": "2026-08-26",
+          "train": {
+            "sessions": 157,
+            "trades": 145,
+            "wins": 90,
+            "losses": 55,
+            "win_rate_pct": 62.06896551724138,
+            "win_rate_wilson95_interval_pct": [
+              53.95617306166215,
+              69.55878055227932
+            ],
+            "profit_factor": 1.0330857528696826,
+            "net_usd": 735.0,
+            "expectancy_usd_per_trade": 5.068965517241379,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -403.90909090909093,
+            "trades_per_5_sessions": 4.617834394904459,
+            "max_trade_close_drawdown_usd": 5855.0,
+            "exit_reasons": {
+              "target": 90,
+              "stop": 55
+            }
+          },
+          "train_full_et_weeks": [
+            {
+              "iso_week": "2026-W02",
+              "monday_et": "2026-01-05",
+              "friday_et": "2026-01-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W03",
+              "monday_et": "2026-01-12",
+              "friday_et": "2026-01-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W04",
+              "monday_et": "2026-01-19",
+              "friday_et": "2026-01-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W05",
+              "monday_et": "2026-01-26",
+              "friday_et": "2026-01-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W06",
+              "monday_et": "2026-02-02",
+              "friday_et": "2026-02-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W07",
+              "monday_et": "2026-02-09",
+              "friday_et": "2026-02-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W08",
+              "monday_et": "2026-02-16",
+              "friday_et": "2026-02-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W09",
+              "monday_et": "2026-02-23",
+              "friday_et": "2026-02-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W10",
+              "monday_et": "2026-03-02",
+              "friday_et": "2026-03-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W11",
+              "monday_et": "2026-03-09",
+              "friday_et": "2026-03-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W12",
+              "monday_et": "2026-03-16",
+              "friday_et": "2026-03-20",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W13",
+              "monday_et": "2026-03-23",
+              "friday_et": "2026-03-27",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W14",
+              "monday_et": "2026-03-30",
+              "friday_et": "2026-04-03",
+              "observed_rth_sessions": 2,
+              "completed_trades": 1
+            },
+            {
+              "iso_week": "2026-W15",
+              "monday_et": "2026-04-06",
+              "friday_et": "2026-04-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W16",
+              "monday_et": "2026-04-13",
+              "friday_et": "2026-04-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W17",
+              "monday_et": "2026-04-20",
+              "friday_et": "2026-04-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W18",
+              "monday_et": "2026-04-27",
+              "friday_et": "2026-05-01",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W19",
+              "monday_et": "2026-05-04",
+              "friday_et": "2026-05-08",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W20",
+              "monday_et": "2026-05-11",
+              "friday_et": "2026-05-15",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W21",
+              "monday_et": "2026-05-18",
+              "friday_et": "2026-05-22",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W22",
+              "monday_et": "2026-05-25",
+              "friday_et": "2026-05-29",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W23",
+              "monday_et": "2026-06-01",
+              "friday_et": "2026-06-05",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W24",
+              "monday_et": "2026-06-08",
+              "friday_et": "2026-06-12",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W25",
+              "monday_et": "2026-06-15",
+              "friday_et": "2026-06-19",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W26",
+              "monday_et": "2026-06-22",
+              "friday_et": "2026-06-26",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W27",
+              "monday_et": "2026-06-29",
+              "friday_et": "2026-07-03",
+              "observed_rth_sessions": 4,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W28",
+              "monday_et": "2026-07-06",
+              "friday_et": "2026-07-10",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W29",
+              "monday_et": "2026-07-13",
+              "friday_et": "2026-07-17",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W30",
+              "monday_et": "2026-07-20",
+              "friday_et": "2026-07-24",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W31",
+              "monday_et": "2026-07-27",
+              "friday_et": "2026-07-31",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W32",
+              "monday_et": "2026-08-03",
+              "friday_et": "2026-08-07",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W33",
+              "monday_et": "2026-08-10",
+              "friday_et": "2026-08-14",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W34",
+              "monday_et": "2026-08-17",
+              "friday_et": "2026-08-21",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            }
+          ],
+          "train_weeks_below_three_trades": 3,
+          "later": {
+            "sessions": 68,
+            "trades": 59,
+            "wins": 36,
+            "losses": 23,
+            "win_rate_pct": 61.016949152542374,
+            "win_rate_wilson95_interval_pct": [
+              48.26634180541163,
+              72.42063816603203
+            ],
+            "profit_factor": 0.7836107554417413,
+            "net_usd": -2535.0,
+            "expectancy_usd_per_trade": -42.96610169491525,
+            "average_win_usd": 255.0,
+            "average_loss_usd": -509.3478260869565,
+            "trades_per_5_sessions": 4.338235294117647,
+            "max_trade_close_drawdown_usd": 3615.0,
+            "exit_reasons": {
+              "target": 36,
+              "stop": 23
+            }
+          },
+          "later_full_et_weeks": [
+            {
+              "iso_week": "2026-W36",
+              "monday_et": "2026-08-31",
+              "friday_et": "2026-09-04",
+              "observed_rth_sessions": 4,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W37",
+              "monday_et": "2026-09-07",
+              "friday_et": "2026-09-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W38",
+              "monday_et": "2026-09-14",
+              "friday_et": "2026-09-18",
+              "observed_rth_sessions": 4,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W39",
+              "monday_et": "2026-09-21",
+              "friday_et": "2026-09-25",
+              "observed_rth_sessions": 0,
+              "completed_trades": 0
+            },
+            {
+              "iso_week": "2026-W40",
+              "monday_et": "2026-09-28",
+              "friday_et": "2026-10-02",
+              "observed_rth_sessions": 2,
+              "completed_trades": 2
+            },
+            {
+              "iso_week": "2026-W41",
+              "monday_et": "2026-10-05",
+              "friday_et": "2026-10-09",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W42",
+              "monday_et": "2026-10-12",
+              "friday_et": "2026-10-16",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W43",
+              "monday_et": "2026-10-19",
+              "friday_et": "2026-10-23",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W44",
+              "monday_et": "2026-10-26",
+              "friday_et": "2026-10-30",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W45",
+              "monday_et": "2026-11-02",
+              "friday_et": "2026-11-06",
+              "observed_rth_sessions": 5,
+              "completed_trades": 3
+            },
+            {
+              "iso_week": "2026-W46",
+              "monday_et": "2026-11-09",
+              "friday_et": "2026-11-13",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W47",
+              "monday_et": "2026-11-16",
+              "friday_et": "2026-11-20",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W48",
+              "monday_et": "2026-11-23",
+              "friday_et": "2026-11-27",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            },
+            {
+              "iso_week": "2026-W49",
+              "monday_et": "2026-11-30",
+              "friday_et": "2026-12-04",
+              "observed_rth_sessions": 5,
+              "completed_trades": 5
+            },
+            {
+              "iso_week": "2026-W50",
+              "monday_et": "2026-12-07",
+              "friday_et": "2026-12-11",
+              "observed_rth_sessions": 5,
+              "completed_trades": 4
+            }
+          ],
+          "later_weeks_below_three_trades": 2
+        },
+        "passes": {
+          "full": false,
+          "train": false,
+          "later": false
+        }
+      }
+    }
+  },
+  "limitations": [
+    "This fixed rule was selected as a mechanism check after an analogous EMA reclaim lost on a 5m MNQ proxy; that proxy is separate from this 1m NQ result.",
+    "The 2025 chain and 2026 contract periods were already inspected; none is an untouched holdout.",
+    "Python OHLC order replay does not establish TradingView compilation or broker-emulator parity."
+  ]
+}

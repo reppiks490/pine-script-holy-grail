@@ -31,6 +31,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_ema_reclaim_screen.py` | Causal EMA, aligned reclaim, and five-bar stop regression checks |
 | `massive_nq_volume_participation_screen.py` | Causal relative-volume gates on the frozen 1m NQ lead |
 | `test_nq_volume_participation_screen.py` | Causal volume ratio, future-data exclusion, and gate-boundary regression checks |
+| `massive_nq_donchian_breakout_screen.py` | Fixed RTH Donchian breakout transfer across 2025 and 2026 NQ contracts |
+| `test_nq_donchian_breakout_screen.py` | Prior-only channel and confirmed HTF breakout regression checks |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -64,3 +66,5 @@ The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_
 `massive_nq_ema_reclaim_screen.py` compares the fixed 1m EMA20 reclaim with EMA and 5-bar swing stops under the same standard-OHLC HTF gate, costs, risk cap, and cooldown.
 
 `massive_nq_volume_participation_screen.py` reads observed Massive 1m volume only. If an input file has no volume column, the corresponding period is explicitly skipped rather than filled with estimates.
+
+`massive_nq_donchian_breakout_screen.py` uses prior RTH OHLC bars only for its breakout channel and structure stop, with confirmed extended-session HTF context.

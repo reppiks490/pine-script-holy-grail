@@ -43,6 +43,10 @@
     {
       "risk_cap_points": 10.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 10.0,
@@ -1458,6 +1462,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 10.0,
@@ -2083,20 +2091,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -2265,20 +2259,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -2349,7 +2329,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -2454,20 +2434,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -2610,7 +2576,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -2654,20 +2620,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -2740,7 +2692,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -2752,6 +2704,10 @@
     {
       "risk_cap_points": 15.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 15.0,
@@ -4166,6 +4122,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 15.0,
@@ -4791,20 +4751,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -4973,20 +4919,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -5057,7 +4989,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -5162,20 +5094,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -5318,7 +5236,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -5362,20 +5280,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -5448,7 +5352,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -5460,6 +5364,10 @@
     {
       "risk_cap_points": 20.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 20.0,
@@ -6874,6 +6782,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 20.0,
@@ -7499,20 +7411,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -7681,20 +7579,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -7765,7 +7649,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -7870,20 +7754,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -8026,7 +7896,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -8070,20 +7940,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -8156,7 +8012,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -8168,6 +8024,10 @@
     {
       "risk_cap_points": 25.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 25.0,
@@ -9582,6 +9442,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 25.0,
@@ -10207,20 +10071,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -10389,20 +10239,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -10473,7 +10309,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -10578,20 +10414,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -10734,7 +10556,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -10778,20 +10600,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -10864,7 +10672,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -10876,6 +10684,10 @@
     {
       "risk_cap_points": 30.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 30.0,
@@ -12290,6 +12102,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 30.0,
@@ -12915,20 +12731,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -13097,20 +12899,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -13181,7 +12969,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -13286,20 +13074,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -13442,7 +13216,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -13486,20 +13260,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -13572,7 +13332,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -13584,6 +13344,10 @@
     {
       "risk_cap_points": 40.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 40.0,
@@ -14998,6 +14762,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 40.0,
@@ -15623,20 +15391,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -15805,20 +15559,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -15889,7 +15629,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -15994,20 +15734,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -16150,7 +15876,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -16194,20 +15920,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -16280,7 +15992,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -16292,6 +16004,10 @@
     {
       "risk_cap_points": 60.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 60.0,
@@ -17706,6 +17422,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 60.0,
@@ -18331,20 +18051,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -18513,20 +18219,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -18597,7 +18289,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -18702,20 +18394,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -18858,7 +18536,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -18902,20 +18580,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -18988,7 +18652,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -19000,6 +18664,10 @@
     {
       "risk_cap_points": 80.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 80.0,
@@ -20414,6 +20082,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 80.0,
@@ -21039,20 +20711,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -21221,20 +20879,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -21305,7 +20949,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -21410,20 +21054,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -21566,7 +21196,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -21610,20 +21240,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -21696,7 +21312,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,
@@ -21708,6 +21324,10 @@
     {
       "risk_cap_points": 100.0,
       "development_2025": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 100.0,
@@ -23122,6 +22742,10 @@
         }
       },
       "cross_contract_2026": {
+        "weekly_coverage_rule": {
+          "minimum_observed_rth_sessions": 3,
+          "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions."
+        },
         "execution_profile": {
           "target_points": 13.0,
           "risk_cap_points": 100.0,
@@ -23747,20 +23371,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
-            },
-            {
               "iso_week": "2026-W15",
               "monday_et": "2026-04-06",
               "friday_et": "2026-04-10",
@@ -23929,20 +23539,6 @@
               "completed_trades": 4
             },
             {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
-            },
-            {
               "iso_week": "2026-W41",
               "monday_et": "2026-10-05",
               "friday_et": "2026-10-09",
@@ -24013,7 +23609,7 @@
               "completed_trades": 4
             }
           ],
-          "weeks_below_three_trades": 8,
+          "weeks_below_three_trades": 4,
           "continuous_drawdown_reported": false
         },
         "chronological_70_30": {
@@ -24118,20 +23714,6 @@
               "friday_et": "2026-03-20",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W13",
-              "monday_et": "2026-03-23",
-              "friday_et": "2026-03-27",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W14",
-              "monday_et": "2026-03-30",
-              "friday_et": "2026-04-03",
-              "observed_rth_sessions": 2,
-              "completed_trades": 1
             },
             {
               "iso_week": "2026-W15",
@@ -24274,7 +23856,7 @@
               "completed_trades": 4
             }
           ],
-          "train_weeks_below_three_trades": 5,
+          "train_weeks_below_three_trades": 3,
           "later": {
             "sessions": 68,
             "trades": 53,
@@ -24318,20 +23900,6 @@
               "friday_et": "2026-09-18",
               "observed_rth_sessions": 4,
               "completed_trades": 4
-            },
-            {
-              "iso_week": "2026-W39",
-              "monday_et": "2026-09-21",
-              "friday_et": "2026-09-25",
-              "observed_rth_sessions": 0,
-              "completed_trades": 0
-            },
-            {
-              "iso_week": "2026-W40",
-              "monday_et": "2026-09-28",
-              "friday_et": "2026-10-02",
-              "observed_rth_sessions": 2,
-              "completed_trades": 2
             },
             {
               "iso_week": "2026-W41",
@@ -24404,7 +23972,7 @@
               "completed_trades": 4
             }
           ],
-          "later_weeks_below_three_trades": 3
+          "later_weeks_below_three_trades": 1
         },
         "passes": {
           "full": false,

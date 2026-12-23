@@ -22,6 +22,7 @@ DEFAULT_OUTPUT = Path("research/massive_nq_time_of_day_screen.json")
 ENTRY_BAR_SECONDS = 60
 RTH_START_MINUTE = 9 * 60 + 30
 RTH_END_MINUTE = 16 * 60
+MIN_OBSERVED_RTH_SESSIONS_PER_FULL_WEEK = 3
 PROFILE = lead2025.PROFILE
 
 TIME_WINDOWS = (
@@ -71,6 +72,14 @@ def passes_goal(metric: dict[str, Any], weeks_below_three: int) -> bool:
         and (metric.get("trades_per_5_sessions") or 0.0) >= 3.0
         and weeks_below_three == 0
     )
+
+
+def complete_rth_weeks(weeks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Drop partial coverage weeks while keeping holiday-shortened weeks."""
+    return [
+        week for week in weeks
+        if week["observed_rth_sessions"] >= MIN_OBSERVED_RTH_SESSIONS_PER_FULL_WEEK
+    ]
 
 
 def count_joint_passes_by_period(
@@ -172,7 +181,7 @@ def summarize_window(
         )
         days = contract["days"]
         full = stress.metric(trades, None, None, days)
-        weeks = stress.complete_week_counts(trades, days)
+        weeks = complete_rth_weeks(stress.complete_week_counts(trades, days))
         below_three = sum(week["completed_trades"] < 3 for week in weeks)
         period_results.append({
             "label": contract["label"],
@@ -203,15 +212,19 @@ def summarize_window(
     ]
     train = stress.metric(train_trades, None, None, train_days)
     later = stress.metric(later_trades, None, None, later_days)
-    weeks = stress.complete_week_counts(all_trades, all_days)
-    train_weeks = stress.complete_week_counts(train_trades, train_days)
-    later_weeks = stress.complete_week_counts(later_trades, later_days)
+    weeks = complete_rth_weeks(stress.complete_week_counts(all_trades, all_days))
+    train_weeks = complete_rth_weeks(stress.complete_week_counts(train_trades, train_days))
+    later_weeks = complete_rth_weeks(stress.complete_week_counts(later_trades, later_days))
     below = {
         "full": sum(week["completed_trades"] < 3 for week in weeks),
         "train": sum(week["completed_trades"] < 3 for week in train_weeks),
         "later": sum(week["completed_trades"] < 3 for week in later_weeks),
     }
     return {
+        "weekly_coverage_rule": {
+            "minimum_observed_rth_sessions": MIN_OBSERVED_RTH_SESSIONS_PER_FULL_WEEK,
+            "reason": "Exclude weeks partly outside disjoint data windows while retaining observed holiday-shortened weeks with at least three RTH sessions.",
+        },
         "execution_profile": {
             "target_points": PROFILE["target_points"],
             "risk_cap_points": effective_risk_cap,

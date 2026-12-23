@@ -15,9 +15,11 @@ Enter on a confirmed RTH 1m close above the immediately preceding observed RTH s
 | NQM6 Q2 2026 | 55 | 43 / 29 | 67.44% (52.52–79.51%) | 0.844 | -$1,365 | 3.91 | 1 |
 | NQU6 Q3 2026 | 63 | 44 / 40 | 90.91% (78.84–96.41%) | 2.414 | +$5,975 | 3.49 | 3 |
 | NQZ6 Q4 2026 | 52 | 37 / 29 | 78.38% (62.80–88.61%) | 1.110 | +$735 | 3.56 | 0 |
-| 2026 pooled, disjoint windows | 225 | 168 / 129 | 76.79% (69.85–82.53%) | 1.204 | +$5,570 | 3.73 | 9 |
+| 2026 pooled, disjoint windows | 225 | 168 / 129 | 76.79% (69.85–82.53%) | 1.204 | +$5,570 | 3.73 | 5 |
 
 No full/train/later or pooled period passed the joint requirements. NQU6 Q3 approached the hit-rate/PF thresholds but had three full weeks below the frequency floor and was still below 92% accuracy.
+
+The pooled 2026 weekly count excludes calendar weeks with fewer than three observed RTH sessions at data-window edges.
 
 ## Reproduction and limits
 

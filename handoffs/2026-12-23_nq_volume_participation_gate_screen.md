@@ -6,6 +6,8 @@ Apply causal relative volume to the frozen NQ 1m Supertrend lead (14/3.0, 10m+20
 
 The predeclared gates were low/high at ratios 0.75, 1.0, 1.25, 1.5, and 2.0, plus the all-signals baseline. The 2025 full sample has 249 sessions, split into 174 training and 75 later sessions.
 
+For pooled disjoint windows, only calendar weeks with at least three observed RTH sessions are counted as full; weeks at data-window edges with zero or two observed sessions are excluded.
+
 ## Results
 
 No gate passed the joint 92% win, PF2.1, three-trades-per-five-sessions, and every-full-week criteria in the 2025 full, train, or later periods, or in the 2026 available-volume transfer.
@@ -26,14 +28,14 @@ No gate passed the joint 92% win, PF2.1, three-trades-per-five-sessions, and eve
 
 The low ≤0.75 gate had the best 2025 full PF among the tested gates, but its average pace was only 1.08 trades per five sessions and 46 full weeks had fewer than three trades. High ≥0.75 preserved pace while reducing both hit rate and PF.
 
-For 2026, NQU6 Q3 and NQZ6 Q4 provide 115 sessions with volume. The baseline returned 79/92 wins (85.87%, Wilson 95% 77.31–91.55%), PF1.150, +$2,620, and 4.00 trades per five sessions, with three full weeks below three trades. The best pooled PF gate was high ≥0.75: 64/73 wins (87.67%, Wilson 95% 78.20–93.38%), PF1.591, +$6,065, and 3.17 trades per five sessions, but eight full weeks were below three.
+For all four 2026 windows (225 sessions), the baseline returned 164/188 wins (87.23%, Wilson 95% 81.71–91.27%), PF1.443, +$12,830, and 4.18 trades per five sessions; two full weeks were below three. The best pooled-PF volume gate was high ≥1.0: 145/164 wins (88.41%, Wilson 95% 82.61–92.46%), PF1.813, +$16,585, and 3.64 trades per five sessions, but seven full weeks were below three. No gate passed the joint requirements.
 
 ## Volume coverage and reproduction
 
-The standardized NQH6 Q1 and NQM6 Q2 files do not contain a volume field and were excluded from the 2026 volume transfer. NQU6 Q3 and NQZ6 Q4 contain aggregated trade volume. The runner records each source path, hash, and the periods it skipped. It does not synthesize volume for missing fields.
+The standardized NQH6 Q1 and NQM6 Q2 OHLC files do not contain volume. Separate sidecars were fetched from the Massive 1m aggregate endpoint and matched every active OHLC timestamp before use. NQH6 Q1 has 75,238 rows and SHA-256 `07465b63d14d9da9fcc42169cf3a039931bda23c922cf2a6d4c7992e360d0b31`; NQM6 Q2 has 77,023 rows and SHA-256 `3c9d67ae9039473f2ee72628266069964044e3b230d6b5663ccde80648fba5ff`. NQU6 Q3 and NQZ6 Q4 use existing aggregated OHLCV files. The final artifact records all price and volume source paths/hashes; no periods are skipped.
 
-An attempt to retrieve NQH6/NQM6 volume-only sidecars from the historical aggregate endpoint hit its rate limit before both periods were complete. Partial sidecars were removed and are not included in the results. Retry after rate limits reset if a complete 2026 volume transfer is needed.
+The first attempt to retrieve the NQH6/NQM6 sidecars hit the provider's rate limit. It was retried after the rate window reset; the final sidecars were checked against the active OHLC timestamps.
 
-Run `python -B research/massive_nq_volume_participation_screen.py` when the 2025 and available-volume 2026 Massive files exist under `/workspace/nq_validation_data`. It writes `research/massive_nq_volume_participation_screen.json` with all gate results, splits, weekly counts, costs, and provenance.
+Run `python -B research/massive_nq_volume_participation_screen.py` when the 2025/2026 Massive files and the two volume sidecars exist under `/workspace/nq_validation_data`. It writes `research/massive_nq_volume_participation_screen.json` with all gate results, splits, weekly counts, costs, and price/volume provenance.
 
 These datasets were already inspected; this is not an untouched holdout. Volume is aggregated trade volume, not full order-book or queue data. No Pine source change was made, and the replay does not establish TradingView compilation or broker-emulator parity.

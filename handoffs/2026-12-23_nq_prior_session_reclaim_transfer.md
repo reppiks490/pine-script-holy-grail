@@ -15,9 +15,11 @@ For each RTH session, use only the immediately preceding observed RTH session's 
 | NQM6 Q2 2026 | 55 | 28 / 16 | 57.14% (39.07–73.49%) | 0.748 | -$1,375 | 2.55 | 5 |
 | NQU6 Q3 2026 | 63 | 27 / 17 | 62.96% (44.23–78.47%) | 0.816 | -$980 | 2.14 | 5 |
 | NQZ6 Q4 2026 | 52 | 18 / 12 | 66.67% (43.75–83.72%) | 0.867 | -$470 | 1.73 | 9 |
-| 2026 pooled, disjoint windows | 225 | 105 / 63 | 60.00% (50.44–68.86%) | 0.721 | -$6,230 | 2.33 | 30 |
+| 2026 pooled, disjoint windows | 225 | 105 / 63 | 60.00% (50.44–68.86%) | 0.721 | -$6,230 | 2.33 | 26 |
 
 No full/train/later or pooled window passed the joint accuracy, PF, and weekly-frequency requirements. The setup also fell below three trades per five sessions on average in the later and 2026 windows.
+
+The pooled 2026 weekly count excludes calendar weeks with fewer than three observed RTH sessions at data-window edges.
 
 ## Reproduction and limits
 

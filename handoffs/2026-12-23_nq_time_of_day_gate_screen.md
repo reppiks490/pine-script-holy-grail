@@ -18,6 +18,8 @@ Does restricting the screened 1m Supertrend lead to fixed ET entry windows impro
 
 No window passed the joint 92% win rate, PF2.1, pace, and every-full-week criteria in 2025 full, train, or later splits. No window passed the pooled criteria across the four 2026 contract periods.
 
+For pooled disjoint windows, a full ET week is counted when at least three RTH sessions are observed. This excludes weeks partly outside data windows with zero or two sessions while retaining holiday-shortened weeks with at least three.
+
 | 2025 window | Trades / wins | Win rate (Wilson 95%) | PF | Net | Trades per 5 sessions | Full weeks below 3 |
 |---|---:|---:|---:|---:|---:|---:|
 | Full RTH, baseline | 221 / 169 | 76.47% (70.46–81.58%) | 1.003 | +$135 | 4.44 | 0 |

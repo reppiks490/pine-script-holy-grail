@@ -15,6 +15,8 @@ Test whether the screened NQ 1m lead improves when entries are limited to a pred
 
 None of the eight volatility gates passed the joint win-rate, PF, pace, and every-full-week criteria in the 2025 full, training, or later split. None passed the pooled 2026 contract transfer.
 
+For pooled disjoint windows, only calendar weeks with at least three observed RTH sessions are counted as full; weeks at data-window edges with zero or two observed sessions are excluded.
+
 | 2025 gate | Trades / wins | Win rate (Wilson 95%) | PF | Net | Trades per 5 sessions | Full weeks below 3 |
 |---|---:|---:|---:|---:|---:|---:|
 | Low, ratio ≤ 0.8 | 45 / 32 | 71.11% (56.63–82.27%) | 1.122 | +$890 | 0.90 | 49 |

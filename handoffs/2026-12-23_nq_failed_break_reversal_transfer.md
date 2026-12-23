@@ -15,9 +15,11 @@ On an RTH 1m bar, use the prior 20 completed RTH bars' high/low. A long signal r
 | NQM6 Q2 2026 | 55 | 50 / 28 | 56.00% (42.31–68.84%) | 1.071 | +$475 | 4.55 | 0 |
 | NQU6 Q3 2026 | 63 | 52 / 28 | 53.85% (40.50–66.66%) | 0.785 | -$1,950 | 4.13 | 1 |
 | NQZ6 Q4 2026 | 52 | 44 / 20 | 45.45% (31.71–59.93%) | 0.384 | -$8,170 | 4.23 | 0 |
-| 2026 pooled, disjoint windows | 225 | 198 / 102 | 51.52% (44.59–58.38%) | 0.694 | -$11,455 | 4.40 | 5 |
+| 2026 pooled, disjoint windows | 225 | 198 / 102 | 51.52% (44.59–58.38%) | 0.694 | -$11,455 | 4.40 | 1 |
 
 The weekly pace is near the goal on average, but accuracy and PF are far below target in all splits and contracts. No joint pass occurred.
+
+For pooled disjoint windows, the weekly floor counts only calendar weeks with at least three observed RTH sessions; data-window edge weeks with fewer sessions are excluded.
 
 ## Reproduction and limits
 

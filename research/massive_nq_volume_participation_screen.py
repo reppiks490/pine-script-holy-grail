@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import math
 from datetime import date
@@ -29,6 +30,15 @@ def has_volume_column(path: Path) -> bool:
     with path.open(newline="", encoding="utf-8") as handle:
         fields = next(csv.reader(handle), [])
     return "volume" in fields
+
+
+def resolve_volume_source(source: Path, sidecar: Path | None = None) -> Path | None:
+    """Prefer native OHLCV; otherwise use a timestamp-aligned volume sidecar."""
+    if source.exists() and has_volume_column(source):
+        return source
+    if sidecar is not None and sidecar.exists() and has_volume_column(sidecar):
+        return sidecar
+    return None
 
 
 def volume_ratio_by_timestamp(
@@ -82,17 +92,24 @@ def prepare_contract(
     load_end,
     *,
     filter_local_dates: bool,
+    volume_source: Path | None = None,
 ) -> dict[str, Any]:
-    if not has_volume_column(source):
-        raise ValueError(f"volume column is missing from {source}")
+    selected_volume_source = resolve_volume_source(source, volume_source)
+    if selected_volume_source is None:
+        raise ValueError(f"volume column is missing from source and sidecar for {source}")
     contract = time_screen.prepare_contract(
         label, ticker, source, active_start, active_end,
         load_start, load_end, filter_local_dates=filter_local_dates,
     )
-    volumes = vwap.load_volumes(source, ticker)
+    volumes = vwap.load_volumes(selected_volume_source, ticker)
     ratios = volume_ratio_by_timestamp(contract["raw"], volumes)
     contract["volume_ratios"] = ratios
     contract["volume_ratio_observations"] = len(ratios)
+    contract["source"]["volume_source_file"] = str(selected_volume_source.resolve())
+    contract["source"]["volume_source_sha256"] = hashlib.sha256(
+        selected_volume_source.read_bytes()
+    ).hexdigest()
+    contract["source"]["volume_ratio_observations"] = len(ratios)
     return contract
 
 
@@ -107,13 +124,19 @@ def prepare_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]], list[
     ]
     transfer: list[dict[str, Any]] = []
     skipped: list[dict[str, str]] = []
+    sidecars = {
+        "NQH6": Path("/workspace/nq_validation_data/nqh6_q1_2026_volume_1m.csv"),
+        "NQM6": Path("/workspace/nq_validation_data/nqm6_q2_2026_volume_1m.csv"),
+    }
     for label, source, ticker, active_start, active_end in lead2026.PERIODS:
-        if not has_volume_column(source):
+        volume_source = resolve_volume_source(source, sidecars.get(ticker))
+        if volume_source is None:
             skipped.append({"label": label, "contract": ticker, "source": str(source)})
             continue
         transfer.append(prepare_contract(
             label, ticker, source, active_start, active_end,
             active_start, active_end, filter_local_dates=False,
+            volume_source=volume_source,
         ))
     return development, transfer, skipped
 
@@ -189,7 +212,7 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
         "skipped_2026_periods_without_volume": skipped,
         "gates": rows,
         "limitations": [
-            "NQH6 Q1 and NQM6 Q2 standardized files do not contain volume; only NQU6 Q3 and NQZ6 Q4 are included in the 2026 volume transfer.",
+            "NQH6 Q1 and NQM6 Q2 volume came from separate Massive 1m aggregate sidecars, verified against all active OHLC timestamps; NQU6 Q3 and NQZ6 Q4 use their existing OHLCV files.",
             "The 2025 chain and available 2026 windows were already inspected; this is not an untouched holdout.",
             "Volume is aggregated trade volume, not full order book or queue information.",
             "Python order simulation does not establish TradingView compilation or broker-emulator parity.",

@@ -29,6 +29,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_volatility_gate_screen.py` | Causal ATR ratio, future-data exclusion, and gate-boundary regression checks |
 | `massive_nq_ema_reclaim_screen.py` | Fixed 1m EMA20 reclaim entry and two stop references across 2025/2026 NQ |
 | `test_nq_ema_reclaim_screen.py` | Causal EMA, aligned reclaim, and five-bar stop regression checks |
+| `massive_nq_volume_participation_screen.py` | Causal relative-volume gates on the frozen 1m NQ lead |
+| `test_nq_volume_participation_screen.py` | Causal volume ratio, future-data exclusion, and gate-boundary regression checks |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -60,3 +62,5 @@ The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_
 `massive_nq_volatility_gate_screen.py` uses the same files and replay runner with ATR ratios computed at signal close from standard OHLC. It writes only aggregate metrics, weekly counts, and source provenance.
 
 `massive_nq_ema_reclaim_screen.py` compares the fixed 1m EMA20 reclaim with EMA and 5-bar swing stops under the same standard-OHLC HTF gate, costs, risk cap, and cooldown.
+
+`massive_nq_volume_participation_screen.py` reads observed Massive 1m volume only. If an input file has no volume column, the corresponding period is explicitly skipped rather than filled with estimates.

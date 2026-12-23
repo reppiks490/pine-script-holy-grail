@@ -18,8 +18,8 @@ CHANNEL_LOOKBACK = 20
 STOP_LOOKBACK = 10
 GATES = (10, 20, 60)
 TARGET_POINTS = 13.0
-RISK_CAP_POINTS = 100.0
 COOLDOWN_MINUTES = 480
+RISK_CAPS = (10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 60.0, 80.0, 100.0)
 
 
 def donchian_levels(
@@ -145,20 +145,37 @@ def prepare_sources() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
 
 def run(output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
     development, transfer = prepare_sources()
-    dev_result = time_screen.summarize_window(
-        development, time_screen.RTH_START_MINUTE, time_screen.RTH_END_MINUTE
-    )
-    transfer_result = time_screen.summarize_window(
-        transfer, time_screen.RTH_START_MINUTE, time_screen.RTH_END_MINUTE
+    candidates = []
+    for risk_cap in RISK_CAPS:
+        candidates.append({
+            "risk_cap_points": risk_cap,
+            "development_2025": time_screen.summarize_window(
+                development, time_screen.RTH_START_MINUTE, time_screen.RTH_END_MINUTE,
+                risk_cap_points=risk_cap,
+            ),
+            "cross_contract_2026": time_screen.summarize_window(
+                transfer, time_screen.RTH_START_MINUTE, time_screen.RTH_END_MINUTE,
+                risk_cap_points=risk_cap,
+            ),
+        })
+    ranked = sorted(
+        candidates,
+        key=lambda row: (
+            row["development_2025"]["passes"]["train"],
+            row["development_2025"]["chronological_70_30"]["train"]["profit_factor"] or 0.0,
+            row["development_2025"]["chronological_70_30"]["train"]["win_rate_pct"] or 0.0,
+            row["development_2025"]["chronological_70_30"]["train"]["net_usd"] or 0.0,
+        ),
+        reverse=True,
     )
     result = {
-        "status": "fixed_rth_donchian_breakout_transfer_screen_not_untouched_validation",
+        "status": "fixed_rth_donchian_risk_cap_screen_not_untouched_validation",
         "profile": {
             "entry": "RTH close beyond the prior 20 completed RTH 1m bars' high/low, with candle body and confirmed 10m/20m/60m Supertrend directions aligned",
-            "initial_stop": "prior 10 completed RTH 1m bars' opposite-side extreme, capped at 100 points",
+            "initial_stop": "prior 10 completed RTH 1m bars' opposite-side extreme, capped at the tested risk limit",
             "trailing_stop": "prior 10-bar opposite-side RTH extreme while HTF directions remain aligned",
             "target_points": TARGET_POINTS,
-            "risk_cap_points": RISK_CAP_POINTS,
+            "risk_caps_points": list(RISK_CAPS),
             "cooldown_minutes": COOLDOWN_MINUTES,
         },
         "costs": {
@@ -166,8 +183,13 @@ def run(output: Path = DEFAULT_OUTPUT) -> dict[str, Any]:
             "adverse_slippage_ticks_per_market_side": time_screen.stress.FILL_COSTS["slippage_ticks"],
             "commission_usd_per_contract_side": time_screen.stress.COMMISSION,
         },
-        "development_2025": dev_result,
-        "cross_contract_2026": transfer_result,
+        "risk_cap_count": len(candidates),
+        "full_joint_passes_2025": sum(row["development_2025"]["passes"]["full"] for row in candidates),
+        "train_joint_passes_2025": sum(row["development_2025"]["passes"]["train"] for row in candidates),
+        "later_joint_passes_2025": sum(row["development_2025"]["passes"]["later"] for row in candidates),
+        "pooled_full_joint_passes_2026": sum(row["cross_contract_2026"]["passes"]["full"] for row in candidates),
+        "training_ranked_risk_caps_points": [row["risk_cap_points"] for row in ranked],
+        "candidates": candidates,
         "limitations": [
             "RTH bars alone define breakout levels; HTF indicators still use their confirmed extended-session source bars.",
             "The 2025 chain and all 2026 windows were already inspected; this is not an untouched holdout.",
@@ -183,10 +205,20 @@ def main() -> None:
     result = run()
     print(json.dumps({
         "status": result["status"],
-        "2025_full": result["development_2025"]["pooled_disjoint_windows"]["full"],
-        "2025_passes": result["development_2025"]["passes"],
-        "2026_pooled": result["cross_contract_2026"]["pooled_disjoint_windows"]["full"],
-        "2026_passes": result["cross_contract_2026"]["passes"],
+        "risk_cap_count": result["risk_cap_count"],
+        "full_joint_passes_2025": result["full_joint_passes_2025"],
+        "train_joint_passes_2025": result["train_joint_passes_2025"],
+        "later_joint_passes_2025": result["later_joint_passes_2025"],
+        "pooled_full_joint_passes_2026": result["pooled_full_joint_passes_2026"],
+        "training_ranked_risk_caps_points": result["training_ranked_risk_caps_points"],
+        "candidates": [
+            {
+                "risk_cap_points": row["risk_cap_points"],
+                "2025_full": row["development_2025"]["pooled_disjoint_windows"]["full"],
+                "2026_pooled": row["cross_contract_2026"]["pooled_disjoint_windows"]["full"],
+            }
+            for row in result["candidates"]
+        ],
         "output": str(DEFAULT_OUTPUT),
     }, indent=2))
 

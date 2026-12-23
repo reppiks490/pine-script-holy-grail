@@ -1,4 +1,4 @@
-# NQ 1m RTH Donchian breakout transfer — 2026-12-23
+# NQ 1m RTH Donchian breakout and risk-cap screen — 2026-12-23
 
 ## Fixed rule
 
@@ -24,6 +24,10 @@ No joint pass cleared 92% wins, PF2.1, and the every-full-week frequency floor i
 | 2026 pooled, disjoint windows | 225 | 183 / 147 | 80.33% (73.97–85.44%) | 1.015 | +$545 | 4.07 | 8 |
 
 The 2026 Q4 result is below both the accuracy and PF targets even though its weekly floor holds. The 2026 Q3 transfer is distinctly weak. No threshold or stop setting was tuned on these periods.
+
+## Initial-risk-cap sensitivity
+
+The entry, prior20 channel, prior10 structure stop, HTF gate, TP13, and 480-minute spacing were then held fixed while the maximum initial risk cap varied over 10, 15, 20, 25, 30, 40, 60, 80, and 100 points. None of the nine caps passed in 2025 full/train/later or on the pooled 2026 windows. The best 2025 training-PF cap was 25 points: training 90/148 wins (60.81%, Wilson 95% 52.77–68.31%), PF0.857, -$3,840; later 45/66 (68.18%, Wilson 95% 56.21–78.15%), PF1.155, +$1,540. Full-year was 135/214 (63.08%, Wilson 95% 56.44–69.27%), PF0.937, and -$2,300; pooled 2026 was 115/183 (62.84%, Wilson 95% 55.64–69.51%), PF0.867, and -$4,495. One full 2025 week and eight pooled 2026 weeks were below three trades for every cap because the signal count is unchanged.
 
 ## Reproduction and limits
 

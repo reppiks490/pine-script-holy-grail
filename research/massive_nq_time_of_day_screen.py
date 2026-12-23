@@ -147,8 +147,14 @@ def prepare_contract(
 
 
 def summarize_window(
-    prepared: list[dict[str, Any]], start_minute: int, end_minute: int
+    prepared: list[dict[str, Any]], start_minute: int, end_minute: int,
+    *, risk_cap_points: float | None = None,
 ) -> dict[str, Any]:
+    effective_risk_cap = (
+        PROFILE["risk_cap_points"] if risk_cap_points is None else risk_cap_points
+    )
+    if effective_risk_cap <= 0:
+        raise ValueError("risk_cap_points must be positive")
     period_results: list[dict[str, Any]] = []
     all_days: list[date] = []
     all_trades: list[rr.Trade] = []
@@ -160,7 +166,7 @@ def summarize_window(
         trades, order_info = stress.simulate_pine_orders(
             contract["raw"], signals, contract["context"],
             target_points=PROFILE["target_points"],
-            max_initial_risk_points=PROFILE["risk_cap_points"],
+            max_initial_risk_points=effective_risk_cap,
             cooldown_minutes=PROFILE["cooldown_minutes"],
             gates=PROFILE["gates_minutes"],
         )
@@ -206,6 +212,12 @@ def summarize_window(
         "later": sum(week["completed_trades"] < 3 for week in later_weeks),
     }
     return {
+        "execution_profile": {
+            "target_points": PROFILE["target_points"],
+            "risk_cap_points": effective_risk_cap,
+            "cooldown_minutes": PROFILE["cooldown_minutes"],
+            "gates_minutes": list(PROFILE["gates_minutes"]),
+        },
         "periods": period_results,
         "pooled_disjoint_windows": {
             "sessions": len(all_days),

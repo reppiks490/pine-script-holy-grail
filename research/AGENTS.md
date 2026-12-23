@@ -31,8 +31,9 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_ema_reclaim_screen.py` | Causal EMA, aligned reclaim, and five-bar stop regression checks |
 | `massive_nq_volume_participation_screen.py` | Causal relative-volume gates on the frozen 1m NQ lead |
 | `test_nq_volume_participation_screen.py` | Causal volume ratio, future-data exclusion, and gate-boundary regression checks |
-| `massive_nq_donchian_breakout_screen.py` | Fixed RTH Donchian breakout transfer across 2025 and 2026 NQ contracts |
+| `massive_nq_donchian_breakout_screen.py` | RTH Donchian breakout with initial risk-cap sensitivity across 2025/2026 NQ |
 | `test_nq_donchian_breakout_screen.py` | Prior-only channel and confirmed HTF breakout regression checks |
+| `test_nq_time_screen_risk_override.py` | Risk-cap override check for fully replayed transfer screens |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents

@@ -66,6 +66,10 @@ A predeclared overnight drift factor used standard OHLC from the prior 18:00 ET 
 
 The stricter gates improve hit rate slightly but fail both PF and the weekly pace floor. The factor is not added to Pine. All mode metrics and chronological splits are in `research/massive_nq_2025_lead_transfer.json`.
 
+## Overnight-range breakout
+
+A 60-case screen used the 18:00–08:29 ET overnight high/low, a first RTH close beyond that range aligned with the selected confirmed HTF direction, TP13, risk caps20–100, and 12:00/14:00/15:00 last-signal cutoffs. Zero rows passed full/train/later. The best full row (10m+20m HA+60m standard, 15:00 cutoff, risk100) returned 165/212 wins (77.83%), PF1.079, +$3,075, and 4.26 trades per five sessions; three full ET weeks were below three. See `research/massive_nq_2025_overnight_range_screen.py` and its JSON result.
+
 ## Direction ablation
 
 Keeping only one Supertrend signal side also reduced the 2025 trade pace below the contract floor. Long-only returned 90/124 wins (72.58%), PF0.857, -$3,830, and 2.49 trades per five sessions; 25 full ET weeks had fewer than three trades. Short-only returned 89/112 wins (79.46%), PF1.149, +$2,915, and 2.25 trades per five sessions; 31 weeks fell below three. The later split weakened short-only PF to 0.669. Neither side is promoted.

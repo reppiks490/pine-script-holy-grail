@@ -32,6 +32,7 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 - A 15m ORB target sweep (13–50 points) also found zero full-window or training passes across 84 combinations; seven passed only on the already-seen later split. The top full/train row still had median 191.5-point initial risk. See `handoffs/2026-12-23_massive_nqz6_orb_target_sensitivity.md`.
 - The 60-case ORB range-length screen had one training-only pass (30m, no gate, outer stop: 96.97% / PF19.429) that collapsed to PF0.230 and -$9,380 later; there was no full-window pass. See `handoffs/2026-12-23_massive_nqz6_orb_range_sensitivity.md`.
 - The 72-case ORB time-exit screen had zero full passes; four training-only and nine later-only passes were split-dependent. Focused tests cover time-exit and target ordering, while native TradingView close-fill parity remains open. See `handoffs/2026-12-23_massive_nqz6_orb_time_exit.md`.
+- The frozen Supertrend candidate's ten maximum-hold settings had zero full, training, or later passes on NQZ6. Best full PF was 1.345 at 15 minutes; the later split was PF0.772. See `handoffs/2026-12-23_nqz6_supertrend_time_exit.md`.
 
 ## Next Probe
 

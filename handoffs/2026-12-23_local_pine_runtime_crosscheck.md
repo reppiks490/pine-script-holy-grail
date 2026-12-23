@@ -24,6 +24,17 @@ Run the current Pine source through a local PineTS runtime and line-based Pine v
 - The 16 closed-trade ledger matched both the checker’s extended-session and RTH-session Python modes exactly for entry/exit times, direction, prices, and P&L.
 - This sample was already used in earlier screening and is not a new holdout.
 
+## Full NQZ6 stress replay
+
+The same local harness was then run on the 52-session NQZ6 stress data. The source Pine hash remained `71253d427d8f20b3a38ecdb50475946b508a0f653f14ea5285505cb049b59dc2`.
+
+- 70,995 standard 1m NQ bars from 2026-10-01 through 2026-12-11; raw export SHA-256 `5af899d350d9bc2a5195882265c12efff34b5f15e2ea5595e9626bcb60dd34f3`.
+- Derived 20m HA and 60m standard series were supplied to the local runtime. Their hashes were `89c11259a63085e03be73cc02ebde7bd6da34793befa92fa4c0808ef48111065` and `98eb17d52aca6e0f02ebec34c0efdd2a272ece300f9c1d7aa1f57dc974ecf57f`; the 1m input hash was `aedad04320bc077a142dd4dc2d0b511e10234c85c029b6f7660c018be584c2f3`.
+- All 283,980 plotted 1m/10m/20m/60m values matched the checker reference, and the 58-trade ledger matched both Python session modes exactly.
+- The harness used the NQZ6 early-close overrides for Nov 26 at 13:00 ET and Nov 27 at 13:15 ET.
+
+This is local PineTS and Python comparison on the same development stress data, not independent TradingView validation. The Python reference is the companion model from `codex/pine-order-tick-parity-20261222` at `f82d3d6f77ce57fa37ac7fa90045f1551f830bbf`. Synthetic collision tests still show different order selection from the research stop-first rule.
+
 ## Limits
 
 TradingView compilation remains unverified. The source validator is line-based, and PineTS is a separate runtime. Synthetic same-bar tests expose different collision handling: PineTS chooses the target or stop according to the bar path heuristic, while the Python research replay conservatively chooses the stop. Exact historical agreement does not establish future fills, queue priority, or TradingView broker-emulator parity.

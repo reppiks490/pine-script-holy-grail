@@ -46,6 +46,7 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 - A 27-case RSI(2) cross-back screen with no/20m/full HTF gates and 20/40/80-point stops had zero full/train/later passes; best full was 74.58% / PF1.009. See `research/massive_nq_2025_rsi2_screen.json`.
 - A 36-case volume-weighted VWAP-reclaim screen had zero full/train/later passes; best full was 86.23% / PF1.405 with 11 full ET weeks below three trades. See `research/massive_nq_2025_vwap_reclaim_screen.json`.
 - A 60-case overnight-range breakout screen had zero full/train/later passes; the best full row was 77.83% / PF1.079 with 4.26 trades per five sessions and three weeks below three. See `research/massive_nq_2025_overnight_range_screen.json`.
+- A predeclared 22-window ET time-of-day gate screen had zero full/train/later joint passes on 2025 and zero pooled four-window 2026 passes. The best training-PF half-hour, 09:30–10:00, returned 63/73 wins (86.30%, Wilson 95% 76.59–92.39%), PF1.581, 1.47 trades per five sessions, and 46 full weeks below three. Four windows passed only on the already-inspected NQZ6 Q4 window. See `handoffs/2026-12-23_nq_time_of_day_gate_screen.md` and `research/massive_nq_time_of_day_screen.json`.
 - A 20-case causal break-even stop grid (trigger4/6/8/10/13, lock0/1/2/4 points) had zero full/train/later passes. Its top training setting (trigger6/lock2) fell to 72.40% / PF0.978 full and 65.71% / PF0.726 later. The manager remains research-only.
 - A 10-case maximum-hold exit grid (none or 5–120 minutes) had zero full/train/later passes; the top training-ranked 30m exit was 76.02% / PF0.979 full and 74.29% / PF0.810 later. No timer is added to Pine.
 - The screened lead and Massive replay calendar now include observed 2025–2026 early closes. The static regression check passes; the default lead settings and measured performance remain unchanged.
@@ -56,4 +57,4 @@ Produce a reliable standard-OHLC 1-minute NQ Pine strategy that meets the contra
 
 ## Next Probe
 
-Explore a distinct causal signal family or predeclared market-state filter using the 2025 and 2026 front-month data, while preserving the current lead as unqualified. Separately retry native TradingView compile/fill parity when a browser device is available; the lead still needs an untouched forward 1-minute holdout.
+Test a predeclared volatility-state gate on the frozen lead using the 2025 and 2026 front-month data; preserve it as exploratory and carry any train-ranked result across later splits without tuning on them. Separately retry native TradingView compile/fill parity when a browser device is available; the lead still needs an untouched forward 1-minute holdout.

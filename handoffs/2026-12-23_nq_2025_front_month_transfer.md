@@ -14,6 +14,8 @@ Replay the screened NQ 1m Supertrend lead across the 2025 front-month chain. Eac
 
 The 2025 period includes 249 observed RTH sessions. Source file hashes, time ranges, and per-contract diagnostics are recorded in `research/massive_nq_2025_lead_transfer.json`.
 
+An attempt to extend training with NQH4 January 2024 and NQZ4 December 2024 Massive 1m aggregates returned zero records for both queries. No 2024 1m result is included; this does not imply a provider-wide retention limit.
+
 The RTH-only ORB input is `/workspace/nq_validation_data/nq_2025_front_month_rth_1m.csv`: 95,253 standard 1m rows, SHA-256 `b72f76d92d0ef7e8d758f4c87ba352e83e5a26bc5cd72cbf461ee63a6c7b9167`.
 
 ## Fixed lead result

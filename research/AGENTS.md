@@ -25,6 +25,8 @@ This directory contains Python research runners, frozen specifications, derived 
 | `test_nq_2025_rsi2_screen.py` | Wilder RSI initialization regression for the exploratory RSI(2) screen |
 | `massive_nq_time_of_day_screen.py` | Fully replayed time-of-day gate screen across 2025 and 2026 front-month NQ |
 | `test_nq_2025_time_of_day_screen.py` | ET entry-window, period-pass, and session-calendar regression checks |
+| `massive_nq_volatility_gate_screen.py` | Causal ATR(14) state-gate screen across 2025 and 2026 front-month NQ |
+| `test_nq_volatility_gate_screen.py` | Causal ATR ratio, future-data exclusion, and gate-boundary regression checks |
 | `test_nq_1m_daily_risk_ratio_diagnostic.py` | Drawdown percentage regression case |
 
 ## For AI Agents
@@ -52,3 +54,5 @@ This directory contains Python research runners, frozen specifications, derived 
 The 2025 front-month transfer uses `massive_nq_2025_lead_transfer.py`, `massive_nq_2025_top_profile_transfer.py`, `massive_nq_2025_orb_transfer.py`, `massive_nq_2025_gap_fade_screen.py`, `massive_nq_2025_rsi2_screen.py`, `massive_nq_2025_vwap_reclaim_screen.py`, and `massive_nq_2025_overnight_range_screen.py`; they require standardized Massive 1m files outside the repo under `/workspace/nq_validation_data` and write aggregate JSON only. The lead runner includes fixed-signal bracket, overnight direction, side, break-even, and time-exit ablations.
 
 `massive_nq_time_of_day_screen.py` requires the same 2025/2026 standardized Massive 1m files outside the repo and fully replays each predeclared ET entry window; its aggregate JSON contains no raw trades or proprietary bars.
+
+`massive_nq_volatility_gate_screen.py` uses the same files and replay runner with ATR ratios computed at signal close from standard OHLC. It writes only aggregate metrics, weekly counts, and source provenance.
